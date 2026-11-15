@@ -28,16 +28,8 @@
                 />
             </x-form.group>
 
-            {{-- Tipo usuario y Nómina --}}
+            {{-- Nómina --}}
             <x-form.group>
-                <x-form.select
-                    name="type_user_id"
-                    label="Tipo usuario"
-                    icon="person-gear"
-                    placeholder="Elige un tipo de usuario"
-                    :options="$type_users->pluck('name', 'id')->toArray()"
-                    :selected="old('type_user_id')"
-                />
                 <x-form.text
                     name="no_nomina"
                     label="Número nómina"

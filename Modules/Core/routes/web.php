@@ -9,7 +9,6 @@ use Modules\Core\Http\Controllers\PermisosController;
 use Modules\Core\Http\Controllers\RolesController;
 use Modules\Core\Http\Controllers\RolesYPermisosController;
 use Modules\Core\Http\Controllers\SistemasController;
-use Modules\Core\Http\Controllers\TipoUsuariosController;
 use Modules\Core\Http\Controllers\TypePermisosController;
 use Modules\Core\Http\Controllers\UserController;
 
@@ -59,5 +58,4 @@ Route::prefix('core')->middleware('verified')->name('datos.')->group(function ()
     Route::resource('permissions', PermisosController::class)->except(['create', 'show', 'edit']); //Eventos
     Route::get('rolesypermisos/navegar', [RolesYPermisosController::class, 'navegar'])->name('rolesypermisos.navegar');
     Route::resource('rolesypermisos', RolesYPermisosController::class)->except(['create', 'show', 'edit']);
-    Route::resource('typeusers', TipoUsuariosController::class)->except(['create', 'show', 'edit']);
 });

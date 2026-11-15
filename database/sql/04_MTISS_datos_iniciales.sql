@@ -3,7 +3,7 @@
     Correr después de 01_MTISS_estructura.sql. Deja lista la navegación, los permisos, los roles y el usuario administrador:
 
         Módulo Core (/core)
-        ├─ Categoría  Auth           Usuarios, Roles, Roles y permisos, Sistemas, Tipos de usuario
+        ├─ Categoría  Auth           Usuarios, Roles, Roles y permisos, Sistemas
         └─ Categoría  Navegación     Módulos, Categorías, Pantallas, Permisos
         Módulo Herramientas (/herramientas)
         └─ Categoría  Apps           MTISS Archivos, MTISS Notas (se abren en su subdominio)
@@ -37,12 +37,6 @@ IF @AdminCorreo = N'' OR @AdminHash NOT LIKE N'$2y$%'
 
 BEGIN TRAN;
 
--- ===================== Tipos de usuario =====================
-INSERT INTO dbo.type_users (name)
-SELECT t.name
-FROM (VALUES (N'Correo empresarial'), (N'Correo compartido'), (N'Correo personal')) t (name)
-WHERE NOT EXISTS (SELECT 1 FROM dbo.type_users x WHERE x.name = t.name);
-
 -- ===================== Módulos =====================
 INSERT INTO dbo.modulos (name, icono, color, route_name, orden, activo, codigo, created_at, updated_at)
 SELECT m.name, m.icono, m.color, m.route_name, m.orden, 1, m.codigo, SYSDATETIME(), SYSDATETIME()
@@ -71,7 +65,6 @@ FROM (VALUES
     ('datos.auth',        N'Roles',             'datos.roles.index',                  N'Catálogo de roles y sus permisos.',                                              '_self',  2, N'purple', 'bi-person-badge-fill'),
     ('datos.auth',        N'Roles y permisos',  'datos.rolesypermisos.index',         N'Asigna permisos a los roles navegando por módulo, categoría y pantalla.',         '_self',  3, N'blue',   'bi-shield-check'),
     ('datos.auth',        N'Sistemas',          'datos.sistemas.index',               N'Sistemas externos a los que se afilian roles y usuarios.',                       '_self',  4, N'gray',   'bi-hdd-network-fill'),
-    ('datos.auth',        N'Tipos de usuario',  'datos.typeusers.index',              N'Administra los tipos de usuario (correo empresarial, compartido, personal).',    '_self',  5, N'teal',   'bi-person-vcard-fill'),
     ('datos.navegacion',  N'Módulos',           'datos.modulos.index',                N'Módulos del sistema: nombre, ícono, color y orden.',                             '_self',  1, N'indigo', 'bi-grid-fill'),
     ('datos.navegacion',  N'Categorías',        'datos.categorytypepermissions.index',N'Categorías de pantallas dentro de cada módulo.',                                  '_self',  2, N'blue',   'bi-folder-fill'),
     ('datos.navegacion',  N'Pantallas',         'datos.typepermissions.index',        N'Pantallas de cada categoría (ruta, destino y orden).',                           '_self',  3, N'teal',   'bi-window-stack'),
@@ -108,10 +101,6 @@ FROM (VALUES
     ('datos.sistemas.index',                'datos.sistemas.store',                  'Crear',                  2),
     ('datos.sistemas.index',                'datos.sistemas.update',                 'Actualizar',             3),
     ('datos.sistemas.index',                'datos.sistemas.destroy',                'Eliminar',               4),
-    ('datos.typeusers.index',               'datos.typeusers.index',                 'Ver todos',              1),
-    ('datos.typeusers.index',               'datos.typeusers.store',                 'Crear',                  2),
-    ('datos.typeusers.index',               'datos.typeusers.update',                'Actualizar',             3),
-    ('datos.typeusers.index',               'datos.typeusers.destroy',               'Eliminar',               4),
     ('datos.modulos.index',                 'datos.modulos.index',                   'Ver todos',              1),
     ('datos.modulos.index',                 'datos.modulos.store',                   'Crear',                  2),
     ('datos.modulos.index',                 'datos.modulos.update',                  'Actualizar',             3),
@@ -181,8 +170,8 @@ WHERE NOT EXISTS (SELECT 1 FROM dbo.role_has_permissions x WHERE x.permission_id
 -- ===================== Usuario administrador =====================
 -- email_verified_at con fecha: las rutas usan el middleware 'verified'
 IF NOT EXISTS (SELECT 1 FROM dbo.users WHERE email = @AdminCorreo)
-    INSERT INTO dbo.users (type_user_id, name, email, email_verified_at, password, activo, created_at, updated_at)
-    SELECT (SELECT TOP 1 id FROM dbo.type_users WHERE name = N'Correo empresarial'),
+    INSERT INTO dbo.users (name, email, email_verified_at, password, activo, created_at, updated_at)
+    SELECT
            @AdminNombre, @AdminCorreo, GETDATE(), @AdminHash, 1, GETDATE(), GETDATE();
 
 INSERT INTO dbo.model_has_roles (role_id, model_type, model_id)

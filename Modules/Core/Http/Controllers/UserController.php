@@ -7,7 +7,6 @@ use App\Http\Requests\UserRequest;
 use App\Mail\VerificationEmail;
 use App\Models\systems;
 use App\Models\systems_has_users;
-use App\Models\type_users;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
@@ -95,12 +94,11 @@ class UserController extends Controller
      */
     public function create()
     {
-        // Obtener todos los roles y tipos de usuarios disponibles
-        $type_users = type_users::get();
+        // Roles disponibles
         $roles = Role::get();
 
         // Retornar la vista para crear un usuario
-        return view('core::user.create', compact('roles', 'type_users'));
+        return view('core::user.create', compact('roles'));
     }
 
     /**
@@ -178,7 +176,6 @@ class UserController extends Controller
     public function show(string $id)
     {
         // Obtener todos los roles disponibles
-        $type_users = type_users::get();
         $roles = Role::get();
         $sistemas = systems::get();
         $afiliaciones = User::leftjoin('systems_has_users', 'systems_has_users.user_id', 'users.id')
@@ -193,7 +190,7 @@ class UserController extends Controller
             ->first();
 
         // Retornar la vista con el usuario y los roles
-        return view('core::user.[id]', compact('user', 'type_users', 'roles', 'sistemas', 'afiliaciones'));
+        return view('core::user.[id]', compact('user', 'roles', 'sistemas', 'afiliaciones'));
     }
 
     /**

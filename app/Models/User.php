@@ -30,7 +30,6 @@ class User extends Authenticatable implements MustVerifyEmail
     public $timestamps = false;
 
     protected $fillable = [
-        'type_user_id',
         'name',
         'no_nomina',
         'extension',

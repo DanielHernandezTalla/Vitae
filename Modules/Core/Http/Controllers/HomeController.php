@@ -5,7 +5,6 @@ namespace Modules\Core\Http\Controllers;
 use App\Helpers\PermissionHelper;
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Models\type_users;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Modules\Core\Entities\CategoryTypePermission;
@@ -275,8 +274,6 @@ class HomeController extends Controller
             return response()->json([]);
         }
 
-        $typeUsers = type_users::pluck('name', 'id');
-
         $users = User::with('roles')
             ->where(function ($q) use ($query) {
                 $q->where('users.name', 'like', '%' . $query . '%')
@@ -286,14 +283,13 @@ class HomeController extends Controller
             ->orderBy('users.name')
             ->limit(8)
             ->get()
-            ->map(function (User $user) use ($typeUsers) {
+            ->map(function (User $user) {
                 return [
                     'id' => $user->id,
                     'name' => $user->name,
                     'no_nomina' => $user->no_nomina,
                     'email' => $user->email,
                     'email_heads' => $user->email_heads,
-                    'type_user' => $typeUsers[$user->type_user_id] ?? 'Sin tipo',
                     'roles' => $user->roles->pluck('name')->values(),
                     'permissions' => $user->getAllPermissions()->pluck('name')->sort()->values(),
                 ];

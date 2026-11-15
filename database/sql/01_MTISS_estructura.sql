@@ -432,28 +432,12 @@ CREATE TABLE [dbo].[type_permissions](
 )WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
 ) ON [PRIMARY]
 GO
-/****** Object:  Table [dbo].[type_users]    Script Date: 11/15/2026 11:14:55 AM ******/
-SET ANSI_NULLS ON
-GO
-SET QUOTED_IDENTIFIER ON
-GO
-CREATE TABLE [dbo].[type_users](
-	[id] [bigint] IDENTITY(1,1) NOT NULL,
-	[name] [nvarchar](255) NOT NULL,
- CONSTRAINT [PK_type_users] PRIMARY KEY CLUSTERED 
-(
-	[id] ASC
-)WITH (PAD_INDEX = OFF, STATISTICS_NORECOMPUTE = OFF, IGNORE_DUP_KEY = OFF, ALLOW_ROW_LOCKS = ON, ALLOW_PAGE_LOCKS = ON, OPTIMIZE_FOR_SEQUENTIAL_KEY = OFF) ON [PRIMARY]
-) ON [PRIMARY]
-GO
-/****** Object:  Table [dbo].[users]    Script Date: 11/15/2026 11:14:55 AM ******/
 SET ANSI_NULLS ON
 GO
 SET QUOTED_IDENTIFIER ON
 GO
 CREATE TABLE [dbo].[users](
 	[id] [bigint] IDENTITY(1,1) NOT NULL,
-	[type_user_id] [bigint] NULL,
 	[name] [nvarchar](255) NOT NULL,
 	[no_nomina] [numeric](18, 0) NULL,
 	[email] [nvarchar](255) NOT NULL,

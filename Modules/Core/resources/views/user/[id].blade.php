@@ -29,20 +29,6 @@
             </div>
 
             <div class="flex flex-col md:flex-row gap-3 mb-3">
-                <div class="col">
-                    <label for="type_user_id" class="form-label">Tipo usuario</label>
-                    <select class="form-select" name="type_user_id" disabled data-undisabled required>
-                        <option value="">Elige un tipo de usuario</option>
-                        @foreach ($type_users as $item)
-                            <option value="{{ $item->id }}"
-                                {{ $item->id == $user->type_user_id ? 'selected' : '' }}>
-                                {{ $item->name }}</option>
-                        @endforeach
-                    </select>
-                    @error('type_user_id')
-                        <span class="text-danger">{{ $message }}</span>
-                    @enderror
-                </div>
                 <div class="xs:col-3">
                     <label for="no_nomina" class="form-label">Numero nomina</label>
                     <input type="text" class="form-control" id="no_nomina" name="no_nomina"
