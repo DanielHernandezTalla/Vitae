@@ -646,3 +646,10 @@ h1, h2, h3, .font-titulo { font-family: "Archivo Variable", "Public Sans Variabl
 .catalogo-cuerpo .dsh-table td:last-child .dsh-btn.solo-icono { padding: .2rem .45rem; }
 .catalogo-cuerpo .dsh-table td:last-child .dsh-btn:hover { border-color: #c93c1e; color: #c93c1e; background: #fff; transform: none; box-shadow: none; }
 .catalogo-cuerpo .dsh-table td:last-child .dsh-btn.dsh-btn-danger:hover { border-color: #b93434; color: #b93434; background: #fdf3f3; }
+
+/* ===== Largo máximo visible de las columnas de un catálogo =====
+   Las celdas no se parten en renglones (nowrap), así que un texto largo (p. ej. una descripción) estiraba su columna
+   y la tabla se salía de la tarjeta. Con un ancho máximo el texto largo se corta con "…": muestra el texto completo
+   en title (como ya hacen las descripciones). Si una columna necesita más, ponle la clase "celda-ancha". */
+.catalogo-cuerpo .dsh-table td:not(:last-child) { max-width: 20rem; overflow: hidden; text-overflow: ellipsis; }
+.catalogo-cuerpo .dsh-table td.celda-ancha { max-width: 32rem; }
