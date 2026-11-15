@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: usuarios-movil
+expected_outcome: |
+  Corrige la vista que realmente devuelve el controlador de usuarios, mejora el responsive (tabla con scroll, filtros apilados, columnas secundarias ocultas en móvil) sin romper el patrón de catálogo ni agregar dependencias.

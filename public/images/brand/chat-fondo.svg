@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">
+  <!--
+    Fondo de las conversaciones de GSK Chat: mosaico de trazos tipo "doodle" (cerditos, hocicos, mazorcas, corazones,
+    huellitas, estrellas, globos de chat). Se repite en cualquier tamaño de pantalla. El color y la opacidad los da
+    el CSS del chat (.chat-fondo), así que aquí todo es negro.
+  -->
+  <defs>
+    <g id="cerdito">
+      <path d="M-14 -16 L-20 -30 L-6 -22 M14 -16 L20 -30 L6 -22"/>
+      <circle r="22"/>
+      <ellipse cx="0" cy="6" rx="10" ry="7"/>
+      <circle cx="-3.5" cy="6" r="1.4" fill="#000"/>
+      <circle cx="3.5" cy="6" r="1.4" fill="#000"/>
+      <circle cx="-8" cy="-6" r="1.8" fill="#000"/>
+      <circle cx="8" cy="-6" r="1.8" fill="#000"/>
+      <path d="M-5 16 Q0 19 5 16"/>
+    </g>
+    <g id="hocico">
+      <ellipse rx="13" ry="9"/>
+      <ellipse cx="-4.5" cy="0" rx="2" ry="3" fill="#000"/>
+      <ellipse cx="4.5" cy="0" rx="2" ry="3" fill="#000"/>
+    </g>
+    <path id="corazon" d="M0 6 C -10 -2, -8 -12, 0 -6 C 8 -12, 10 -2, 0 6 Z"/>
+    <g id="huellas">
+      <ellipse cx="-4" cy="0" rx="3" ry="5"/>
+      <ellipse cx="4" cy="0" rx="3" ry="5"/>
+      <ellipse cx="-4" cy="16" rx="3" ry="5"/>
+      <ellipse cx="4" cy="16" rx="3" ry="5"/>
+    </g>
+    <path id="estrella" d="M0 -9 L2.6 -2.8 L9 -2.8 L3.8 1.2 L5.6 7.6 L0 3.8 L-5.6 7.6 L-3.8 1.2 L-9 -2.8 L-2.6 -2.8 Z"/>
+    <g id="globo">
+      <path d="M-16 -10 h32 a6 6 0 0 1 6 6 v12 a6 6 0 0 1 -6 6 h-20 l-8 7 v-7 h-4 a6 6 0 0 1 -6 -6 v-12 a6 6 0 0 1 6 -6 z"/>
+      <circle cx="-7" cy="2" r="1.5" fill="#000"/>
+      <circle cx="0" cy="2" r="1.5" fill="#000"/>
+      <circle cx="7" cy="2" r="1.5" fill="#000"/>
+    </g>
+    <path id="chispa" d="M0 -8 Q1 -1 8 0 Q1 1 0 8 Q-1 1 -8 0 Q-1 -1 0 -8 Z"/>
+    <g id="mazorca">
+      <ellipse rx="7" ry="14"/>
+      <path d="M-7 -4 h14 M-7 4 h14 M0 -14 v28"/>
+      <path d="M-2 14 q-10 -2 -12 -14 M2 14 q10 -2 12 -14"/>
+    </g>
+  </defs>
+
+  <g fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#cerdito" transform="translate(52 58) rotate(-12)"/>
+    <use href="#cerdito" transform="translate(258 196) rotate(10) scale(.85)"/>
+    <use href="#cerdito" transform="translate(110 330) rotate(-6) scale(.95)"/>
+    <use href="#cerdito" transform="translate(360 352) rotate(16) scale(.8)"/>
+
+    <use href="#hocico" transform="translate(196 44) rotate(14)"/>
+    <use href="#hocico" transform="translate(370 120) rotate(-20) scale(.9)"/>
+    <use href="#hocico" transform="translate(40 214) rotate(8) scale(.85)"/>
+    <use href="#hocico" transform="translate(236 392) rotate(-10) scale(.8)"/>
+
+
+    <use href="#corazon" transform="translate(120 112) rotate(-14) scale(1.1)"/>
+    <use href="#corazon" transform="translate(396 210) rotate(12)"/>
+    <use href="#corazon" transform="translate(186 288) rotate(-6) scale(.9)"/>
+    <use href="#corazon" transform="translate(24 392) rotate(18) scale(.8)"/>
+
+    <use href="#huellas" transform="translate(220 112) rotate(30)"/>
+    <use href="#huellas" transform="translate(60 284) rotate(-24) scale(.9)"/>
+    <use href="#huellas" transform="translate(396 30) rotate(50) scale(.8)"/>
+
+    <use href="#estrella" transform="translate(330 166) rotate(10)"/>
+    <use href="#estrella" transform="translate(166 236) rotate(-8) scale(.8)"/>
+    <use href="#estrella" transform="translate(286 330) rotate(20) scale(.9)"/>
+    <use href="#estrella" transform="translate(92 154) scale(.7)"/>
+
+    <use href="#globo" transform="translate(154 386) rotate(-6) scale(.9)"/>
+    <use href="#globo" transform="translate(340 94) rotate(8) scale(.75)"/>
+    <use href="#globo" transform="translate(212 252) rotate(-4) scale(.8)"/>
+
+    <use href="#chispa" transform="translate(250 22)"/>
+    <use href="#chispa" transform="translate(18 132) scale(.8)"/>
+    <use href="#chispa" transform="translate(300 400) scale(.7)"/>
+    <use href="#chispa" transform="translate(392 300) scale(.9)"/>
+
+    <use href="#mazorca" transform="translate(160 14) rotate(40) scale(.8)"/>
+    <use href="#mazorca" transform="translate(296 128) rotate(-30) scale(.75)"/>
+    <use href="#mazorca" transform="translate(30 340) rotate(20) scale(.7)"/>
+  </g>
+</svg>

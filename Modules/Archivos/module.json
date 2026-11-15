@@ -1,0 +1,11 @@
+{
+    "name": "Archivos",
+    "alias": "archivos",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Archivos\\Providers\\ArchivosServiceProvider"
+    ],
+    "files": []
+}

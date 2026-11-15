@@ -1,0 +1,6 @@
+/* Archivo, la letra del logotipo GSK (manual de identidad, sección 04), desde npm: sin CDN */
+@import '@fontsource-variable/archivo/wdth.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

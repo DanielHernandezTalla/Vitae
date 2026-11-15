@@ -1,0 +1,30 @@
+{
+    "name": "nwidart/notas",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [],
+            "aliases": {
+
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\Notas\\": "app/",
+            "Modules\\Notas\\Database\\Factories\\": "database/factories/",
+            "Modules\\Notas\\Database\\Seeders\\": "database/seeders/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Modules\\Notas\\Tests\\": "tests/"
+        }
+    }
+}

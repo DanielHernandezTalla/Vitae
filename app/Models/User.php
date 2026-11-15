@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Models;
+
+// use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\URL;
+use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Contracts\Role;
+use Spatie\Permission\Traits\HasRoles;
+
+class User extends Authenticatable implements MustVerifyEmail
+{
+    use HasApiTokens, HasFactory, Notifiable, HasRoles;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'type_user_id',
+        'name',
+        'no_nomina',
+        'extension',
+        'email',
+        'email_heads',
+        'password',
+        'activo',
+        'desactivado_at',
+        'desactivado_por',
+    ];
+
+
+    /**
+     * The attributes that should be hidden for serialization.
+     *
+     * @var array<int, string>
+     */
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @var array<string, string>
+     */
+    protected $casts = [
+        'email_verified_at' => 'datetime',
+        'password' => 'hashed',
+        'activo' => 'boolean',
+        'desactivado_at' => 'datetime',
+    ];
+
+    public function verificationUrl()
+    {
+        return URL::temporarySignedRoute(
+            'verification.verify',
+            now()->addMinutes(60),
+            ['id' => $this->id, 'hash' => sha1($this->email)]
+        );
+    }
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    /** Ruta de la foto de perfil en el disco public (no hay columna en users: el archivo se nombra con el id) */
+    public function rutaFoto(): string
+    {
+        return 'avatars/' . $this->id . '.jpg';
+    }
+
+    /** URL de la foto de perfil, o null si no tiene. ?v= evita que el navegador muestre la anterior al cambiarla */
+    public function fotoUrl(): ?string
+    {
+        $disco = Storage::disk('public');
+
+        return $disco->exists($this->rutaFoto())
+            ? asset('storage/' . $this->rutaFoto()) . '?v=' . $disco->lastModified($this->rutaFoto())
+            : null;
+    }
+
+    /**
+     * Puesto del empleado, leído de Vacaciones (DatJefeEmpleados) con su número de nómina; ahí lo
+     * mantiene RH. Se guarda 12 horas en caché por usuario, así que la barra superior no consulta la
+     * base en cada página. Si Vacaciones no responde regresa null sin guardar, para reintentar después.
+     */
+    public function puesto(): ?string
+    {
+        $noNomina = trim((string) $this->no_nomina);
+        if ($noNomina === '') {
+            return null;
+        }
+
+        $clave = 'usuario.puesto.' . $noNomina;
+        if (($puesto = Cache::get($clave)) !== null) {
+            return $puesto ?: null;
+        }
+
+        try {
+            $puesto = trim((string) DB::connection('VACACIONES')
+                ->table('DatJefeEmpleados')
+                ->where('Empleado', $noNomina)
+                ->value('PUESTOS'));
+        } catch (\Throwable $e) {
+            Log::warning('No se pudo leer el puesto en Vacaciones', ['no_nomina' => $noNomina, 'error' => $e->getMessage()]);
+
+            return null;
+        }
+
+        // "" también se guarda (no está en Vacaciones): así no se consulta en cada página
+        Cache::put($clave, $puesto, now()->addHours(12));
+
+        return $puesto ?: null;
+    }
+}

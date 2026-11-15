@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: catalogo-proveedores-alimentos
+expected_outcome: |
+  Vista de catálogo con x-catalogo.pagina, x-catalogo.filtros y x-catalogo.listado, tabla dsh-table, modal x-modal-ajax de alta, sin KPIs ni CDNs, controlador con middleware can:.

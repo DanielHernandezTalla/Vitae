@@ -1,0 +1,594 @@
+/* ============================================
+   ESTILOS GENERALES DEL DASHBOARD
+   ============================================ */
+
+/* ---------- ALPINE ---------- */
+[x-cloak] {
+    display: none !important;
+}
+
+/* ---------- MODALES (Flowbite) ----------
+   Los modales que Flowbite inicializa por data-modal-target usan su fondo por defecto (bg-gray-900/50).
+   Se iguala al de x-modal-ajax / x-modal / eliminar (bg-gray-900/75). */
+body > .bg-gray-900\/50.fixed.inset-0.z-40 {
+    background-color: rgb(17 24 39 / 0.75);
+}
+
+/* ---------- SCROLLBARS ----------
+   Chrome/Edge/Safari: ::-webkit-scrollbar (permite el degradado índigo→Kowi al pasar el mouse).
+   Firefox: scrollbar-width/color. Se aplican solo donde no existe ::-webkit-scrollbar, porque en
+   Chrome 121+ esas propiedades estándar desactivan los estilos ::-webkit-scrollbar. */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #94a3b8;
+    border: 2px solid transparent;
+    border-radius: 9999px;
+    background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-image: linear-gradient(180deg, #6366f1, #d5662f);
+    background-color: #6366f1;
+}
+
+::-webkit-scrollbar-corner {
+    background: transparent;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    * {
+        scrollbar-width: thin;
+        scrollbar-color: #94a3b8 transparent;
+    }
+}
+
+/* ---------- HEADER ---------- */
+.page-header {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+}
+
+.page-header h1 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.page-header p {
+    font-size: 0.8rem;
+}
+
+/* ---------- TABLAS ---------- */
+/* La tabla es layout normal (display: table, 100%). El scroll horizontal
+   lo hace el wrapper .dsh-table-wrap, así la paginación y demás contenido
+   del card quedan fijos, fuera del scroll. */
+.dsh-table-wrap {
+    background: white;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+    /* border-radius: 12px; */
+}
+
+.dsh-table-wrap::-webkit-scrollbar {
+    height: 8px;
+}
+
+.dsh-table-wrap::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 4px;
+}
+
+.dsh-table-wrap::-webkit-scrollbar-track {
+    background-color: #f1f5f9;
+}
+
+.dsh-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.dsh-table thead tr {
+    background: transparent;
+    border-bottom: 2px solid #6366f1;
+    text-wrap: nowrap;
+}
+
+.dsh-table thead th {
+    background: #1e293b;
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: white;
+    border-top: 2px solid #1e293b;
+    border-bottom: 2px solid #1e293b;
+}
+
+.dsh-table thead th:first-child {
+    border-top-left-radius: 8px;
+    border-left: 2px solid #1e293b;
+}
+
+.dsh-table thead th:last-child {
+    border-top-right-radius: 8px;
+    border-right: 2px solid #1e293b;
+}
+
+/* Rayas en el renglón (las filas de grupo con bg-* propio las conservan); sin transición en el renglón: el
+   color del hover vive en la celda, así entra y sale en una sola capa, sin parpadeos */
+.dsh-table tbody tr:nth-child(odd) {
+    background-color: #fff;
+}
+
+.dsh-table tbody tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+/* ---------- HOVER DE RENGLÓN (todas las tablas) ----------
+   El fondo se aclara con calma y una barra índigo crece desde el centro en el borde izquierdo; al salir se
+   regresa rápido. Con el teclado (Tab dentro del renglón) pasa lo mismo. */
+.dsh-table tbody td {
+    transition: background-color 0.35s ease;
+}
+
+.dsh-table tbody tr:hover td,
+.dsh-table tbody tr:focus-within td {
+    background-color: #f4f6ff !important;
+}
+
+@media (hover: hover) {
+    .dsh-table tbody td:first-child {
+        position: relative;
+    }
+
+    .dsh-table tbody td:first-child::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 7px;
+        bottom: 7px;
+        width: 3px;
+        border-radius: 0 3px 3px 0;
+        background: #6366f1;
+        transform: scaleY(0);
+        transition: transform 0.18s ease;
+        pointer-events: none;
+    }
+
+    .dsh-table tbody tr:hover td:first-child::before,
+    .dsh-table tbody tr:focus-within td:first-child::before {
+        transform: scaleY(1);
+        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+}
+
+/* Quien pidió menos movimiento en su sistema: la barra solo aparece */
+@media (hover: hover) and (prefers-reduced-motion: reduce) {
+    .dsh-table tbody td:first-child::before { transform: none !important; opacity: 0; transition: opacity 0.15s ease !important; }
+    .dsh-table tbody tr:hover td:first-child::before,
+    .dsh-table tbody tr:focus-within td:first-child::before { opacity: 1; }
+}
+
+.dsh-table tbody td {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8rem;
+    color: #374151;
+    white-space: nowrap;
+    border-bottom: 1px solid #e5e7eb96;
+}
+
+/* ---------- TARJETAS ---------- */
+.dsh-card {
+    background-color: white;
+    /* background-color: transparent; */
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    padding: 1.5rem;
+    position: relative;
+    /* overflow: hidden; */
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    /* transition: border-color 0.3s ease, box-shadow 0.3s ease; */
+    /* border-top: 3px solid #6366f1; */
+    /* height: 100vh; */
+}
+
+/* .dsh-card::after {
+    z-index: 0;
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    width: 100%;
+    height: 80%;
+    max-height: 750px;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300' viewBox='0 0 900 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='blurSmall' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.7'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='%23999999' stroke-linecap='round' stroke-linejoin='round' filter='url(%23blurSmall)'%3E%3Cpath d='M0 180 L60 150 L120 175 L180 130 L240 165 L300 145 L360 170 L420 140 L480 175 L540 155 L600 130 L660 165 L720 145 L780 170 L840 155 L900 180' stroke-width='2' opacity='0.2'/%3E%3Cpath d='M0 200 L70 175 L140 195 L210 160 L280 190 L350 170 L420 200 L490 175 L560 195 L630 165 L700 190 L770 175 L840 195 L900 200' stroke-width='3' opacity='0.35'/%3E%3Cpath d='M0 220 L80 200 L160 215 L240 190 L320 210 L400 195 L480 215 L560 195 L640 210 L720 190 L800 210 L900 220' stroke-width='4' opacity='0.55'/%3E%3Cpath d='M0 240 L90 220 L180 235 L270 215 L360 230 L450 220 L540 235 L630 215 L720 230 L810 220 L900 240' stroke-width='5' opacity='0.75'/%3E%3Cpath d='M0 260 L100 245 L200 258 L300 240 L400 255 L500 245 L600 260 L700 245 L800 255 L900 260' stroke-width='6' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: bottom;
+    background-size: 900px 300px;
+    opacity: 0.4;
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to top, black 0%, transparent 95%);
+    mask-image: linear-gradient(to top, black 0%, transparent 95%);
+} */
+
+.dsh-card > * {
+    position: relative;
+    /* z-index: 1; */
+}
+
+@keyframes gradient-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.dsh-card-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.dsh-card-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+/* ---------- BOTONES ---------- */
+.dsh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.4rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    border: none;
+}
+
+.dsh-btn:disabled,
+.dsh-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    pointer-events: none;
+    box-shadow: none;
+    transform: none;
+}
+
+/* Botón primario (más destacado) */
+button.dsh-btn-primary,
+.dsh-btn-primary {
+    background: #6366f1;
+    color: #ffffff;
+    box-shadow: 0 1px 3px rgba(99, 102, 241, 0.3);
+}
+
+.dsh-btn-primary:hover {
+    background: #4f46e5;
+    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+}
+
+.dsh-btn-primary:disabled,
+.dsh-btn-primary.disabled {
+    background: #c7d2fe;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+/* Botón secundario (más suave) */
+.dsh-btn.dsh-btn-secondary {
+    background: #eef2ff;
+    color: #6366f1;
+}
+
+.dsh-btn.dsh-btn-secondary:hover {
+    background: #e0e7ff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(99, 102, 241, 0.2);
+}
+
+.dsh-btn.dsh-btn-secondary:disabled,
+.dsh-btn.dsh-btn-secondary.disabled {
+    background: #f3f4f6;
+    color: #9ca3af;
+    box-shadow: none;
+}
+
+/* Botón de editar (azul) */
+.dsh-btn.dsh-btn-edit {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.dsh-btn.dsh-btn-edit:hover {
+    background: #bfdbfe;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
+}
+
+/* Botón de contraseña (ámbar/naranja) */
+.dsh-btn-amber {
+    background: #fef3c7;
+    color: #d97706;
+}
+
+.dsh-btn-amber:hover {
+    background: #fde68a;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(217, 119, 6, 0.2);
+}
+
+/* Botón de eliminar (rojo) */
+.dsh-btn.dsh-btn-danger {
+    background: #fee2e2;
+    color: #dc2626;
+    box-shadow: 0 1px 2px rgba(220, 38, 38, 0.1);
+}
+
+.dsh-btn.dsh-btn-danger:hover {
+    background: #fecaca;
+    color: #b91c1c;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+}
+
+/* Botón de ver (verde) */
+.dsh-btn.dsh-btn-view {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.dsh-btn.dsh-btn-view:hover {
+    background: #a7f3d0;
+    color: #065f46;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(4, 120, 87, 0.2);
+}
+
+/* ---------- BADGES ---------- */
+.dsh-badge {
+    display: inline-block;
+    padding: 0.15rem 0.4rem;
+    border-radius: 9999px;
+    font-size: 0.65rem;
+    font-weight: 500;
+}
+
+.dsh-badge-blue {
+    background-color: #dbeafe;
+    color: #1d4ed8;
+}
+
+.dsh-badge-green {
+    background-color: #d1fae5;
+    color: #047857;
+}
+
+.dsh-badge-red {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.dsh-badge-yellow {
+    background-color: #fef3c7;
+    color: #d97706;
+}
+
+.dsh-badge-indigo {
+    background-color: #f0f5ff;
+    color: #4f46e5;
+}
+
+.dsh-badge-orange {
+    background-color: #ffedd5;
+    color: #c2410c;
+}
+
+.dsh-badge-purple {
+    background-color: #f3e8ff;
+    color: #7e22ce;
+}
+
+.dsh-badge-gray {
+    background-color: #f3f4f6;
+    color: #6b7280;
+}
+
+/* ---------- FORMULARIOS ---------- */
+.dsh-input {
+    width: 100%;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    color: #374151;
+    transition: all 0.2s ease;
+}
+
+.dsh-input:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.dsh-select {
+    padding: 0.4rem 0.65rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.4rem;
+    font-size: 0.8rem;
+    color: #374151;
+}
+
+/* ---------- LABELS ---------- */
+.form-label {
+    font-size: 0.65rem;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+}
+
+/* ---------- UTILIDADES ---------- */
+.dsh-flex {
+    display: flex;
+    align-items: center;
+}
+
+.dsh-flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dsh-gap-1 {
+    gap: 0.25rem;
+}
+
+.dsh-gap-2 {
+    gap: 0.5rem;
+}
+
+.dsh-gap-3 {
+    gap: 0.75rem;
+}
+
+.dsh-gap-4 {
+    gap: 1rem;
+}
+
+.dsh-mb-2 {
+    margin-bottom: 0.5rem;
+}
+
+.dsh-mb-4 {
+    margin-bottom: 1rem;
+}
+
+.dsh-mt-2 {
+    margin-top: 0.5rem;
+}
+
+.dsh-mt-4 {
+    margin-top: 1rem;
+}
+
+/* ---------- FILTROS DE CATÁLOGO (x-catalogo.filtros) ----------
+   Mismo estilo que los filtros de reportes (x-molecules.form-filter layout="grid"): etiqueta en texto normal,
+   campos de 36px y el campo con valor resaltado (data-lleno, lo pone el script de x-catalogo.filtros).
+   Solo aplica dentro de .filtros-catalogo: los x-form.* de los formularios de alta no cambian. */
+.filtros-catalogo .form-grupo {
+    column-gap: 0.75rem;
+    row-gap: 0.75rem;
+}
+.filtros-catalogo label {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    margin-bottom: 0.25rem;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: normal;
+    text-transform: none;
+    color: #4b5563;
+}
+.filtros-catalogo label > i {
+    margin-right: 0;
+    color: #9ca3af;
+}
+.filtros-catalogo input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+.filtros-catalogo select {
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    border-color: #cbd5e1;
+    background-color: #fff;
+    color: #1f2937;
+    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    transition: border-color .15s, background-color .15s, box-shadow .15s;
+}
+.filtros-catalogo input:not([type="checkbox"]):not([type="radio"]):hover,
+.filtros-catalogo select:hover {
+    border-color: #94a3b8;
+}
+.filtros-catalogo input:not([type="checkbox"]):not([type="radio"]):focus,
+.filtros-catalogo select:focus {
+    border-color: #6875f5;
+    box-shadow: 0 0 0 3px rgb(104 117 245 / 0.2);
+    outline: none;
+}
+.filtros-catalogo [data-lleno] {
+    border-color: #b4c6fc;
+    background-color: rgb(240 245 255 / 0.6);
+}
+.filtros-catalogo button[type="submit"],
+.filtros-catalogo .form-grupo > a {
+    height: 2.25rem;
+    border-radius: 0.5rem;
+}
+
+/* ===== Menú lateral (x-navegacion.lateral) =====
+   Aquí y no dentro del componente: en el <head> se aplican antes del primer pintado (sin parpadeo). */
+.nl-mod { position: relative; display: flex; height: 2.75rem; width: 2.75rem; flex: none; align-items: center; justify-content: center; border-radius: .75rem; color: #94a3b8; transition: background-color .15s; }
+.nl-mod:hover, .nl-mod.nl-on { background: rgb(255 255 255 / .08); }
+.nl-dot { display: flex; height: 2rem; width: 2rem; align-items: center; justify-content: center; border-radius: .6rem; font-size: 1rem;
+    background: color-mix(in srgb, var(--c) 22%, transparent); color: color-mix(in srgb, var(--c) 45%, #fff); transition: background-color .15s, color .15s, box-shadow .15s; }
+.nl-mod:hover .nl-dot { background: color-mix(in srgb, var(--c) 40%, transparent); color: #fff; }
+.nl-mod.nl-on .nl-dot { background: var(--c); color: #fff; box-shadow: 0 2px 8px color-mix(in srgb, var(--c) 50%, transparent); }
+/* Módulo de la pantalla actual: marca a la izquierda */
+.nl-mod.nl-aqui::before, .nl-mod.nl-on::before { content: ''; position: absolute; left: -.6rem; top: .6rem; bottom: .6rem; width: 4px; border-radius: 0 4px 4px 0; background: var(--c); }
+.nl-tip { pointer-events: none; position: absolute; left: calc(100% + .6rem); top: 50%; z-index: 60; transform: translateY(-50%); white-space: nowrap;
+    border-radius: .5rem; background: #111827; padding: .3rem .6rem; font-size: .75rem; font-weight: 600; color: #fff; opacity: 0; transition: opacity .12s;
+    box-shadow: 0 4px 12px rgb(0 0 0 / .25); }
+.nl-mod:hover .nl-tip { opacity: 1; }
+/* Con el panel asomado, los nombres ya se ven ahí: sin globo encima del panel */
+.nl-con-panel .nl-tip { display: none; }
+.nl-item { position: relative; display: flex; height: 2.25rem; align-items: center; gap: .6rem; border-radius: .55rem; padding: 0 .6rem;
+    font-size: .84rem; color: #374151; text-decoration: none; transition: background-color .12s; }
+.nl-item > i:first-child { width: 1.1rem; flex: none; text-align: center; color: #9ca3af; }
+.nl-item:hover { background: #f3f4f6; }
+.nl-item-on { background: color-mix(in srgb, var(--c) 10%, #fff); color: color-mix(in srgb, var(--c) 75%, #000); font-weight: 600; }
+.nl-item-on:hover { background: color-mix(in srgb, var(--c) 14%, #fff); }
+.nl-item-on > i:first-child { color: var(--c); }
+/* Estrella de favorito: aparece al pasar el mouse; fija (ámbar) si ya es favorito */
+.nl-estrella { margin-left: auto; display: flex; height: 1.6rem; width: 1.6rem; flex: none; align-items: center; justify-content: center;
+    border-radius: .4rem; font-size: .8rem; color: #9ca3af; opacity: 0; transition: opacity .12s, background-color .12s; }
+.nl-item:hover .nl-estrella, .nl-estrella:focus-visible { opacity: 1; }
+.nl-estrella:hover { background: #fef3c7; color: #d97706; }
+.nl-estrella-on { opacity: 1; color: #f59e0b; }
+@media (hover: none) { .nl-estrella { opacity: 1; } }
+.nl-item-on::before { content: ''; position: absolute; left: -.6rem; top: .5rem; bottom: .5rem; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); }
+
+/* ===== Íconos (Bootstrap Icons) sin brincos al cargar =====
+   La fuente de íconos usa font-display: block: mientras llega, cada ícono es invisible y casi sin ancho, y al
+   llegar todo lo que lo rodea se recorre (p. ej. el breadcrumb "Corte › Capturas › …" se alarga). Todos los
+   íconos miden 1em de ancho, así que se aparta ese espacio desde el inicio; ya cargados se ven igual. */
+.bi::before,
+[class^="bi-"]::before,
+[class*=" bi-"]::before {
+    width: 1em;
+}
+
+/* Íconos en SVG en línea (App\Support\IconoSvg): mismo tamaño y alineación que el ícono de fuente */
+.nl-svg { display: inline-block; flex: none; vertical-align: -.125em; }

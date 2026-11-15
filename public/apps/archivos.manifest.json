@@ -1,0 +1,51 @@
+{
+    "id": "/",
+    "name": "MTISS Archivos",
+    "short_name": "MTISS Archivos",
+    "description": "Documentos compartidos",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "orientation": "any",
+    "background_color": "#57534E",
+    "theme_color": "#FFFFFF",
+    "lang": "es",
+    "dir": "ltr",
+    "categories": [
+        "business",
+        "productivity"
+    ],
+    "icons": [
+        {
+            "src": "/images/apps/archivos/icon-192.png?v=1",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/apps/archivos/icon-512.png?v=1",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "/images/apps/archivos/maskable-192.png?v=1",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "/images/apps/archivos/maskable-512.png?v=1",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "/images/apps/archivos/icon.svg?v=1",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        }
+    ],
+    "prefer_related_applications": false
+}

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: reporte-mermas-produccion
+expected_outcome: |
+  Vista de reporte con encabezado oscuro, fondo cuadrícula, x-molecules.form-filter layout grid con rango de fechas y exportExcel, fila de x-molecules.kpi, tabla dsh-table; fechas a SQL Server en formato Ymd.

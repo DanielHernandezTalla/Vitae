@@ -1,0 +1,57 @@
+.calendar-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.list-days {
+    position: relative;
+    padding-left: 20px; /* Espacio para el cuadrado */
+}
+
+.list-days::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px; /* Ancho del cuadrado */
+    height: 10px; /* Alto del cuadrado */
+    background-color: #475569; /* Color del cuadrado */
+}
+
+.hidden-content {
+    position: relative;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.5s ease, opacity 0.5s ease;
+}
+
+.show-soli {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.calendar-map tr:hover {
+    background: white !important;
+}
+
+.calendar-map th,
+.calendar-map td {
+    padding: 6px;
+    text-align: center;
+    vertical-align: top;
+    min-width: 20px;
+    height: 20px;
+
+    /* height: 20px;
+    border-radius: 3px;
+    text-align: center;
+    font-size: 9px;
+    background: red; */
+}
+
+.calendar-map .month-col {
+    font-weight: bold;
+    text-align: right;
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Notas",
+    "alias": "notas",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Notas\\Providers\\NotasServiceProvider"
+    ],
+    "files": []
+}

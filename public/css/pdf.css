@@ -1,0 +1,42 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Helvetica, sans-serif; /* Fuente legible */
+    margin: 20px;
+    padding: 20px;
+    font-size: 12px; /* Tamaño de fuente estándar */
+    color: #333; /* Color de texto oscuro */
+}
+
+.header {
+    margin-bottom: 20px;
+}
+
+.header h2 {
+    font-size: 18px; /* Tamaño del título */
+    font-weight: normal;
+    margin: 0;
+    text-align: center;
+}
+
+.header p {
+    margin: 5px 0;
+    line-height: 1.4; /* Espaciado entre líneas */
+    text-align: center;
+}
+
+h1 {
+    font-size: 24px; /* Tamaño del encabezado principal */
+    text-align: center; /* Centrar título */
+    margin-bottom: 20px;
+    font-weight: 400;
+    letter-spacing: 4px;
+}
+
+p {
+    margin: 5px 0; /* Espaciado entre párrafos */
+}
