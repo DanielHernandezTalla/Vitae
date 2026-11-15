@@ -4,7 +4,7 @@
     icon="bi bi-person-badge"
     action="{{ route('datos.typeusers.update', $type_user->id) }}"
     method="PUT"
-    headerGradient="from-indigo-600 to-blue-600"
+    headerGradient="from-mtiss-600 to-mtiss-700"
     submitText="Guardar cambios"
     submitIcon="bi bi-check-lg"
 >

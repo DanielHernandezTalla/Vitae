@@ -21,7 +21,7 @@
             <div class="flex min-w-0 flex-col gap-4">
                 {{-- Información del rol --}}
                 <div class="rounded-2xl border border-slate-300/70 bg-white shadow-sm">
-                    <div class="flex items-center justify-between gap-3 rounded-t-2xl border-b border-indigo-100 bg-gradient-to-r from-indigo-50 to-blue-50 px-4 py-3">
+                    <div class="flex items-center justify-between gap-3 rounded-t-2xl border-b border-indigo-100 bg-[#f6f8fa] px-4 py-3">
                         <h2 class="m-0 flex items-center gap-2.5 text-sm font-bold text-gray-800">
                             <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
                                 <i class="bi bi-person-badge"></i>

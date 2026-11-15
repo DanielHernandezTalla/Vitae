@@ -17,15 +17,15 @@
     'regresar' => null,
 ])
 
-<div class="relative flex min-h-full flex-col bg-[#e7ecf2]">
+<div class="relative flex min-h-full flex-col bg-fondo">
     @if ($boton)
         <x-page-header variante="oscuro" :title="$titulo" :subtitle="$subtitulo" :button="$boton" :regresar="$regresar" />
     @else
         <x-page-header variante="oscuro" :title="$titulo" :subtitle="$subtitulo" :regresar="$regresar" />
     @endif
 
-    {{-- Contenido: fondo gris con cuadrícula tenue (igual que el inicio) --}}
-    <div class="relative flex-1" style="background-image: linear-gradient(to right, rgba(15,23,42,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,.06) 1px, transparent 1px); background-size: 40px 40px;">
+    {{-- Contenido: fondo claro con cuadrícula tenue (identidad MTISS, igual que el inicio) --}}
+    <div class="mtiss-cuadricula-clara relative flex-1">
         <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6">
             {{ $slot }}
         </div>

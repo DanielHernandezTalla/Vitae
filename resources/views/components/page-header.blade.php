@@ -2,7 +2,7 @@
 {{--
     Variantes:
     - 'claro' (por defecto): dentro de un dsh-card, barrita índigo + breadcrumb de la URL.
-    - 'oscuro': franja a todo el ancho con la foto de Kowi (como el inicio y el login), ícono de la
+    - 'oscuro': franja a todo el ancho con el fondo MTISS (grafito y cuadrícula, como el inicio y el login), ícono de la
       pantalla y breadcrumb Módulo › Categoría › Pantalla. Va fuera del dsh-card.
     Opcionales: icon (bi-*, por defecto el de la pantalla en type_permissions);
     regresar (URL del botón Regresar; por defecto el inicio del módulo).
@@ -21,7 +21,7 @@
 
     // Mapeo de colores para botones (Tailwind, estilo moderno del header)
     $buttonStyles = [
-        'primary' => 'bg-blue-600 text-white shadow-sm hover:bg-blue-700 hover:shadow-md',
+        'primary' => 'bg-mtiss-600 text-white shadow-sm hover:bg-mtiss-700 hover:shadow-md',
         'secondary' => 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
         'success' => 'bg-green-600 text-white shadow-sm hover:bg-green-700',
         'danger' => 'bg-red-600 text-white shadow-sm hover:bg-red-700',
@@ -76,13 +76,12 @@
 
 @if ($oscuro)
     <section class="relative shrink-0">
+        <x-fondo-mtiss />
         <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-            <img src="{{ asset('images/kowi.jpg') }}" alt="" class="absolute inset-0 h-full w-full object-cover object-[60%_35%]">
-            <div class="absolute inset-0 bg-gradient-to-r from-gray-900/90 via-gray-900/80 to-indigo-950/75"></div>
             @if ($moduloActual)
                 {{-- Toque del módulo: su color entra desde la derecha y en la franja inferior --}}
-                <div class="absolute inset-0" style="background: linear-gradient(100deg, transparent 40%, {{ $moduloActual->color_hex }}59)"></div>
-                <span class="absolute inset-x-0 bottom-0 h-1" style="background: linear-gradient(90deg, #5850ec, {{ $moduloActual->color_hex }})"></span>
+                <div class="absolute inset-0" style="background: linear-gradient(100deg, transparent 55%, {{ $moduloActual->color_hex }}33)"></div>
+                <span class="absolute inset-x-0 bottom-0 h-1" style="background: linear-gradient(90deg, #c93c1e, {{ $moduloActual->color_hex }})"></span>
             @else
                 <span class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-600 via-indigo-500 to-kowi-500"></span>
             @endif
@@ -90,19 +89,19 @@
         <div class="relative mx-auto max-w-7xl px-4 pb-5 pt-3.5 sm:px-6">
             {{-- Breadcrumb: Módulo › Categoría › Pantalla --}}
             @if ($moduloActual)
-                <nav class="mb-2 flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-400" aria-label="Ruta">
+                <nav class="mb-2 flex flex-wrap items-center gap-1.5 text-xs font-medium text-grafito-400" aria-label="Ruta">
                     <x-modulo-sello :de="$moduloActual" :icono="true" class="h-5 w-5" tamano-icono="text-[10px]" />
                     @if ($homeModuloHref)
-                        <a href="{{ $homeModuloHref }}" class="text-slate-300 no-underline transition-colors hover:text-white">{{ $moduloActual->name }}</a>
+                        <a href="{{ $homeModuloHref }}" class="text-grafito-300 no-underline transition-colors hover:text-white">{{ $moduloActual->name }}</a>
                     @else
-                        <span class="text-slate-300">{{ $moduloActual->name }}</span>
+                        <span class="text-grafito-300">{{ $moduloActual->name }}</span>
                     @endif
                     @if ($categoriaActual)
                         <i class="bi bi-chevron-right text-[9px] text-slate-500"></i>
                         <span>{{ $categoriaActual->name }}</span>
                     @endif
                     <i class="bi bi-chevron-right text-[9px] text-slate-500"></i>
-                    <span class="text-kowi-300">{{ $pantallaActual->name ?? $title }}</span>
+                    <span class="font-semibold text-mtiss-400">{{ $pantallaActual->name ?? $title }}</span>
                 </nav>
             @endif
 @else
@@ -119,14 +118,14 @@
     <div @class(['flex flex-wrap justify-between gap-4', 'items-center' => $oscuro, 'items-end' => !$oscuro])>
         <div @class(['flex min-w-0 items-center gap-3.5'])>
             @if ($oscuro)
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-white shadow-sm backdrop-blur">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mtiss-600 text-white shadow-sm">
                     <i class="bi {{ $icono }} text-xl"></i>
                 </span>
             @else
                 @if ($moduloActual)
                     <span class="h-11 w-1.5 shrink-0 rounded-full" style="background: {{ $moduloActual->color_hex }}"></span>
                 @else
-                    <span class="h-11 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-indigo-500 to-blue-500"></span>
+                    <span class="h-11 w-1.5 shrink-0 rounded-full bg-gradient-to-b from-mtiss-500 to-mtiss-600"></span>
                 @endif
             @endif
             <div class="min-w-0">

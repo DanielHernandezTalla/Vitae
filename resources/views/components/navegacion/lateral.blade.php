@@ -95,16 +95,16 @@
     ></div>
 
     {{-- ===== Riel de módulos ===== --}}
-    <nav class="nl-riel flex w-16 flex-col items-center gap-1 border-r border-white/10 bg-gradient-to-b from-slate-800 via-slate-900 to-gray-900 py-3" aria-label="Módulos" :class="asomado && !abierto && 'nl-con-panel'">
+    <nav class="nl-riel flex w-16 flex-col items-center gap-1 border-r border-white/10 bg-grafito-900 py-3" aria-label="Módulos" :class="asomado && !abierto && 'nl-con-panel'">
         <a href="{{ route('home.home') }}" class="mb-2 flex h-10 w-10 items-center justify-center" title="Inicio">
-            <img src="{{ asset('images/brand/gsk-mark-white.svg') }}" alt="ERP MTISS" width="36" height="36" class="h-9 w-9">
+            <img src="{{ asset('images/brand/mtiss-mark.svg') }}" alt="ERP MTISS" width="36" height="36" class="h-9 w-9">
         </a>
 
         <a
             href="{{ route('home.home') }}"
             @class(['nl-mod group', 'nl-on' => !$moduloActualSlug])
             :class="{ 'nl-on': !actual && !seleccion }"
-            style="--c: #5850ec"
+            style="--c: #c93c1e"
             aria-label="Inicio"
         >
             <span class="nl-dot">{{ \App\Support\IconoSvg::html('bi bi-house-door') }}</span>
@@ -118,7 +118,7 @@
             aria-label="Buscar pantalla"
         >
             <span class="nl-dot !bg-transparent">{{ \App\Support\IconoSvg::html('bi bi-search') }}</span>
-            <span class="nl-tip">Buscar pantalla <span class="ml-1 rounded border border-white/20 px-1 text-[10px] text-slate-300">Ctrl K</span></span>
+            <span class="nl-tip">Buscar pantalla <span class="ml-1 rounded border border-white/20 px-1 text-[10px] text-grafito-300">Ctrl K</span></span>
         </button>
         <span class="my-1 h-px w-7 bg-white/10"></span>
 
@@ -159,7 +159,7 @@
                     {{-- Tres puntos + cuántos módulos hay dentro --}}
                     <span class="nl-dot relative !h-7 !w-7 !bg-transparent">{{ \App\Support\IconoSvg::html('bi bi-three-dots', 'text-lg') }}</span>
                     <span
-                        class="pointer-events-none absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-slate-600 px-1 text-[9px] font-bold leading-none text-white ring-2 ring-slate-900"
+                        class="pointer-events-none absolute right-0.5 top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-indigo-600 px-1 text-[9px] font-bold leading-none text-white ring-2 ring-grafito-900"
                         x-text="ocultos.length"
                         data-nl-mas-total
                     ></span>
@@ -235,7 +235,7 @@
                 @if ($fotoUsuario = $usuarioActual->fotoUrl())
                     <img src="{{ $fotoUsuario }}" alt="" width="36" height="36" class="h-9 w-9 rounded-full object-cover ring-2 ring-white/20">
                 @else
-                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-blue-500 text-sm font-bold text-white ring-2 ring-white/20">
+                    <span class="flex h-9 w-9 items-center justify-center rounded-full bg-grafito-600 text-sm font-bold text-white ring-2 ring-white/20">
                         {{ strtoupper(mb_substr($usuarioActual->name ?? 'U', 0, 1)) }}
                     </span>
                 @endif
@@ -311,7 +311,7 @@
         x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100 translate-x-0"
         x-transition:leave-end="opacity-0 -translate-x-3"
-        @class(['nl-panel flex w-64 flex-col border-r border-gray-200 bg-white', 'absolute inset-y-0 left-16 z-40 shadow-2xl' => !$panelFijo])
+        @class(['nl-panel flex w-64 flex-col border-r border-black/20 bg-grafito-800 text-grafito-100', 'absolute inset-y-0 left-16 z-40 shadow-2xl' => !$panelFijo])
         :class="{ 'absolute inset-y-0 left-16 z-40 shadow-2xl': !abierto && !movil }"
         aria-label="Pantallas"
     >
@@ -323,33 +323,33 @@
                 x-show="moduloSel?.slug === @js($m['slug'])"
                 @if ($m['slug'] !== $moduloActualSlug) style="display: none" @endif
             >
-                <div class="border-b border-gray-100 px-3.5 pb-3 pt-3.5">
+                <div class="border-b border-white/10 px-3.5 pb-3 pt-3.5">
                     <div class="flex items-center gap-2.5">
                         <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white shadow-sm" style="background: {{ $m['color'] }}">
                             {{ \App\Support\IconoSvg::html($m['icono']) }}
                         </span>
                         <div class="min-w-0 flex-1 leading-tight">
-                            <p class="m-0 truncate text-[15px] font-bold text-gray-900">{{ $m['nombre'] }}</p>
-                            <p class="m-0 text-xs text-gray-500">{{ $totalPantallas }} {{ $totalPantallas === 1 ? 'pantalla' : 'pantallas' }}</p>
+                            <p class="m-0 truncate text-[15px] font-bold text-white">{{ $m['nombre'] }}</p>
+                            <p class="m-0 text-xs text-grafito-300">{{ $totalPantallas }} {{ $totalPantallas === 1 ? 'pantalla' : 'pantallas' }}</p>
                         </div>
                         @if ($m['url'])
                             <a
                                 href="{{ $m['url'] }}"
-                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 text-gray-500 transition hover:border-gray-300 hover:bg-gray-50 hover:text-gray-700"
+                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 text-grafito-300 transition hover:border-white/25 hover:bg-white/5 hover:text-grafito-100"
                                 title="Inicio del módulo"
                             >
                                 <i class="bi bi-grid"></i>
                             </a>
                         @endif
                     </div>
-                    <label class="mt-3 flex h-9 items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-2.5 text-gray-400 focus-within:border-indigo-300 focus-within:bg-white focus-within:ring-2 focus-within:ring-indigo-100">
+                    <label class="mt-3 flex h-9 items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-2.5 text-grafito-400 focus-within:border-indigo-400 focus-within:bg-white/10 focus-within:ring-2 focus-within:ring-indigo-500/30">
                         <i class="bi bi-search text-xs"></i>
                         <input
                             type="search"
                             x-model="filtro"
                             @blur="$root.matches(':hover') || salir()"
                             placeholder="Buscar en {{ $m['nombre'] }}"
-                            class="h-full w-full border-0 bg-transparent p-0 text-[13px] text-gray-700 placeholder:text-gray-400 focus:outline-none focus:ring-0"
+                            class="h-full w-full border-0 bg-transparent p-0 text-[13px] text-grafito-100 placeholder:text-grafito-400 focus:outline-none focus:ring-0"
                         >
                     </label>
                 </div>
@@ -360,7 +360,7 @@
                         <div data-nl-cat="{{ $c['nombre'] }}" x-show="!filtro.trim() || @js($nombresCat).some(n => coincide(n))">
                             <button
                                 type="button"
-                                class="flex w-full items-center gap-2 px-2 pb-1.5 pt-3 text-left text-[11px] font-bold uppercase tracking-wider text-gray-400 hover:text-gray-600"
+                                class="flex w-full items-center gap-2 px-2 pb-1.5 pt-3 text-left text-[11px] font-bold uppercase tracking-wider text-grafito-400 hover:text-white"
                                 @click="plegar(@js($c['nombre']))"
                             >
                                 <i class="{{ $c['icono'] }}"></i>
@@ -404,7 +404,7 @@
                             </div>
                         </div>
                     @endforeach
-                    <p class="m-0 px-2 py-6 text-center text-xs text-gray-400" x-show="filtro.trim() && !hayCoincidencias(@js($m['slug']))" x-cloak>
+                    <p class="m-0 px-2 py-6 text-center text-xs text-grafito-400" x-show="filtro.trim() && !hayCoincidencias(@js($m['slug']))" x-cloak>
                         Sin pantallas con “<span x-text="filtro.trim()"></span>”
                     </p>
                 </div>
@@ -419,17 +419,17 @@
             x-effect="visible && !moduloSel && $store.favoritos.cargar()"
             @if ($moduloActualSlug) style="display: none" @endif
         >
-            <div class="border-b border-gray-100 px-3.5 py-3.5">
+            <div class="border-b border-white/10 px-3.5 py-3.5">
                 <div class="flex items-center gap-2.5">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm"><i class="bi bi-house-door"></i></span>
                     <div class="leading-tight">
-                        <p class="m-0 text-[15px] font-bold text-gray-900">Inicio</p>
-                        <p class="m-0 text-xs text-gray-500">Elige un módulo a la izquierda</p>
+                        <p class="m-0 text-[15px] font-bold text-white">Inicio</p>
+                        <p class="m-0 text-xs text-grafito-300">Elige un módulo a la izquierda</p>
                     </div>
                 </div>
             </div>
             <div class="min-h-0 flex-1 overflow-y-auto px-2.5 pb-3">
-                <p class="m-0 flex items-center gap-2 px-2 pb-1.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-gray-400"><i class="bi bi-star-fill text-amber-400"></i>Favoritos</p>
+                <p class="m-0 flex items-center gap-2 px-2 pb-1.5 pt-3 text-[11px] font-bold uppercase tracking-wider text-grafito-400"><i class="bi bi-star-fill text-amber-400"></i>Favoritos</p>
                 <template x-for="f in $store.favoritos.lista" :key="f.id">
                     <a :href="f.url" :target="f.target" class="nl-item" :style="`--c: ${colorDe(f.modulo)}`" :title="f.name + ' · ' + f.modulo">
                         <i :class="ico(f.icon)" :style="`color: ${colorDe(f.modulo)}`"></i>
@@ -443,28 +443,28 @@
                         ><i class="bi bi-star-fill"></i></button>
                     </a>
                 </template>
-                <p class="m-0 px-2 py-2 text-xs leading-relaxed text-gray-400" x-show="$store.favoritos.cargado && !$store.favoritos.lista.length" x-cloak>
+                <p class="m-0 px-2 py-2 text-xs leading-relaxed text-grafito-400" x-show="$store.favoritos.cargado && !$store.favoritos.lista.length" x-cloak>
                     Marca con <i class="bi bi-star text-amber-500"></i> una pantalla del panel para tenerla aquí.
                 </p>
 
-                <p class="m-0 flex items-center gap-2 px-2 pb-1.5 pt-4 text-[11px] font-bold uppercase tracking-wider text-gray-400"><i class="bi bi-clock-history"></i>Recientes</p>
+                <p class="m-0 flex items-center gap-2 px-2 pb-1.5 pt-4 text-[11px] font-bold uppercase tracking-wider text-grafito-400"><i class="bi bi-clock-history"></i>Recientes</p>
                 <template x-for="r in recientes" :key="r.id">
                     <a :href="r.url" class="nl-item" :style="`--c: ${r.color}`" :title="r.nombre + ' · ' + r.modulo">
                         <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-xs text-white" :style="`background: ${r.color}`"><i :class="r.icono"></i></span>
                         <span class="min-w-0 flex-1 truncate" x-text="r.nombre"></span>
-                        <span class="shrink-0 text-[11px] text-gray-400" x-text="hace(r.t)"></span>
+                        <span class="shrink-0 text-[11px] text-grafito-400" x-text="hace(r.t)"></span>
                     </a>
                 </template>
-                <p class="m-0 px-2 py-4 text-xs text-gray-400" x-show="!recientes.length" x-cloak>Aquí aparecerán las últimas pantallas que abras.</p>
+                <p class="m-0 px-2 py-4 text-xs text-grafito-400" x-show="!recientes.length" x-cloak>Aquí aparecerán las últimas pantallas que abras.</p>
             </div>
         </div>
 
         {{-- Última pantalla de otro módulo: regresar de un clic --}}
         <template x-if="moduloSel && otroReciente">
-            <a :href="otroReciente.url" class="flex items-center gap-2 border-t border-gray-100 px-3.5 py-2.5 text-xs text-gray-500 no-underline transition hover:bg-gray-50">
+            <a :href="otroReciente.url" class="flex items-center gap-2 border-t border-white/10 px-3.5 py-2.5 text-xs text-grafito-300 no-underline transition hover:bg-white/5">
                 <i class="bi bi-clock-history"></i>
                 <span class="shrink-0">Reciente:</span>
-                <span class="min-w-0 truncate font-semibold text-gray-700" x-text="otroReciente.nombre + ' · ' + otroReciente.modulo"></span>
+                <span class="min-w-0 truncate font-semibold text-grafito-100" x-text="otroReciente.nombre + ' · ' + otroReciente.modulo"></span>
             </a>
         </template>
     </aside>
@@ -599,7 +599,7 @@
 
                 // Estrella en una pantalla del panel (con la forma de home.favoritos para verla al instante)
                 estrella(p) { this.$store.favoritos.alternar(p); },
-                colorDe(modulo) { return this.menu.find(m => m.nombre === modulo)?.color || '#5850ec'; },
+                colorDe(modulo) { return this.menu.find(m => m.nombre === modulo)?.color || '#c93c1e'; },
                 ico(i) { i = (i || '').trim(); return !i ? 'bi bi-file-earmark' : (i.startsWith('bi ') ? i : 'bi ' + i); },
 
                 plegada(nombre) { return this.plegadas.includes(nombre); },

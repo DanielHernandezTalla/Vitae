@@ -1,11 +1,11 @@
 /*
- * Service worker de GSK (PWA).
+ * Service worker de ERP MTISS (PWA).
  * No guarda páginas de Laravel (son dinámicas y dependen de la sesión): solo muestra offline.html
  * cuando una navegación falla por falta de red. CSS, JS, imágenes, AJAX y formularios pasan directo al servidor.
  * Al cambiar los archivos de ARCHIVOS, subir VERSION para que se reemplace la caché anterior.
  */
-const VERSION = "gsk-v1";
-const ARCHIVOS = ["/offline.html", "/images/brand/gsk-mark-white.svg"];
+const VERSION = "mtiss-v1";
+const ARCHIVOS = ["/offline.html", "/images/brand/mtiss-mark.svg"];
 
 self.addEventListener("install", (event) => {
     event.waitUntil(caches.open(VERSION).then((cache) => cache.addAll(ARCHIVOS)));

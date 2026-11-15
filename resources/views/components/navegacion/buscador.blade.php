@@ -195,7 +195,7 @@
                     this.cerrar();
                 },
 
-                colorDe(modulo) { return colores[modulo] || '#5850ec'; },
+                colorDe(modulo) { return colores[modulo] || '#c93c1e'; },
                 ico(i) { i = (i || '').trim(); return !i ? 'bi bi-file-earmark' : (i.startsWith('bi ') ? i : 'bi ' + i); },
             };
         }

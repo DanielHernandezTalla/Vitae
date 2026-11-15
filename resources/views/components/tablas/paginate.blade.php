@@ -32,7 +32,7 @@
                 @for ($page = 1; $page <= $maxPages; $page++)
                     @if ($page === 1 || $page === $maxPages || abs($page - $currentPage) <= 1)
                         @if ($page === $currentPage)
-                            <span class="inline-flex items-center rounded-md bg-gradient-to-r from-indigo-600 to-blue-600 px-2 py-1.5 text-xs font-medium text-white shadow-sm">
+                            <span class="inline-flex items-center rounded-md bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-2 py-1.5 text-xs font-medium text-white shadow-sm">
                                 {{ $page }}
                             </span>
                         @else
@@ -113,7 +113,7 @@
                     <span class="inline-flex items-center px-1.5 py-1.5 text-xs text-gray-400">…</span>
                 @elseif ($page == $actual)
                     <span
-                        class="inline-flex items-center rounded-md bg-gradient-to-r from-indigo-600 to-blue-600 px-2 py-1.5 text-xs font-medium text-white shadow-sm"
+                        class="inline-flex items-center rounded-md bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-2 py-1.5 text-xs font-medium text-white shadow-sm"
                         aria-current="page"
                     >
                         {{ $page }}

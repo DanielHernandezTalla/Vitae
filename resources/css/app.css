@@ -1,5 +1,7 @@
-/* Archivo, la letra del logotipo GSK (manual de identidad, sección 04), desde npm: sin CDN */
+/* Tipografías MTISS desde npm (sin CDN): Archivo (títulos y marca), Public Sans (texto), JetBrains Mono (folios y cuentas) */
 @import '@fontsource-variable/archivo/wdth.css';
+@import '@fontsource-variable/public-sans/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
 
 @tailwind base;
 @tailwind components;

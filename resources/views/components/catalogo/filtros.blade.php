@@ -13,13 +13,13 @@
     'opcionales' => null,
 ])
 
-<div class="rounded-2xl border border-slate-300/70 bg-white shadow-sm" @if ($opcionales) x-data="filtrosOpcionales(@js($opcionales))" @endif>
-    <div class="flex items-center gap-3 rounded-t-2xl border-b border-indigo-100 bg-gradient-to-r from-indigo-50 to-blue-50 px-4 py-2">
+<div class="rounded-xl border border-[#d9e0e7] bg-white shadow-sm" @if ($opcionales) x-data="filtrosOpcionales(@js($opcionales))" @endif>
+    <div class="flex items-center gap-3 rounded-t-xl border-b border-[#d9e0e7] bg-[#f6f8fa] px-4 py-2">
         <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-sm text-white shadow-sm">
             <i class="bi bi-funnel"></i>
         </span>
         <div class="min-w-0 flex-1">
-            <h5 class="m-0 text-sm font-bold text-gray-800">Filtros</h5>
+            <h5 class="m-0 text-sm font-bold text-grafito-900">Filtros</h5>
             <small class="block text-xs leading-4 text-gray-500">{{ $subtitulo }}</small>
         </div>
 

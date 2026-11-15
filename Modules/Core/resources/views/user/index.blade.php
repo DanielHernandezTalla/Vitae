@@ -105,7 +105,7 @@
                                 <td>
                                     <div class="flex items-center gap-2.5">
                                         <span
-                                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-blue-500 text-[11px] font-bold text-white"
+                                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-mtiss-500 to-mtiss-600 text-[11px] font-bold text-white"
                                         >
                                             {{ $iniciales($user->name) }}
                                         </span>

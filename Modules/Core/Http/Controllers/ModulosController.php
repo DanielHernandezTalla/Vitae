@@ -54,7 +54,7 @@ class ModulosController extends Controller
             'route_name.required' => 'El nombre de la ruta es obligatorio.',
             'route_name.unique' => 'Esta ruta ya está registrada.',
             'icono.max' => 'El icono no debe exceder 100 caracteres.',
-            'color.regex' => 'El color debe ir en formato #RRGGBB (p. ej. #4338CA).',
+            'color.regex' => 'El color debe ir en formato #RRGGBB (p. ej. #c93c1e).',
             'codigo.alpha' => 'El código solo lleva letras.',
             'codigo.size' => 'El código debe tener 2 letras.',
             'orden.integer' => 'El orden debe ser un número entero.',

@@ -47,8 +47,8 @@ WHERE NOT EXISTS (SELECT 1 FROM dbo.type_users x WHERE x.name = t.name);
 INSERT INTO dbo.modulos (name, icono, color, route_name, orden, activo, codigo, created_at, updated_at)
 SELECT m.name, m.icono, m.color, m.route_name, m.orden, 1, m.codigo, SYSDATETIME(), SYSDATETIME()
 FROM (VALUES
-    (N'Core',         N'bi bi-gear-fill', N'#4338CA', N'home.index',         900, N'CR'),
-    (N'Herramientas', N'bi bi-tools',     N'#334155', N'herramientas.index', 910, N'HR')
+    (N'Core',         N'bi bi-gear-fill', N'#c93c1e', N'home.index',         900, N'CR'),
+    (N'Herramientas', N'bi bi-tools',     N'#4a4a4a', N'herramientas.index', 910, N'HR')
 ) m (name, icono, color, route_name, orden, codigo)
 WHERE NOT EXISTS (SELECT 1 FROM dbo.modulos x WHERE LOWER(x.name) = LOWER(m.name));
 

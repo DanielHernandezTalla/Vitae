@@ -56,16 +56,15 @@
 {{-- La barra de módulos va integrada en la franja (variante oscura), no la pinta el layout --}}
 <x-app-module-layout title="Inicio - ERP MTISS" :modulos="$modulos" :carousel="false">
     <div
-        class="relative flex min-h-full flex-col bg-[#e7ecf2]"
+        class="relative flex min-h-full flex-col bg-fondo"
         x-data="inicioGsk({ colores: @js($colores), storageKey: 'gsk:accesos:{{ Auth::id() }}', searchUrl: @js(route('home.searchScreens')), shortcutsUrl: @js(route('home.shortcuts')) })"
         @keydown.window="atajo($event)"
     >
-        {{-- ===== Franja de encabezado: foto de Kowi + capa gris/índigo (como el login) ===== --}}
+        {{-- ===== Franja de encabezado: fondo MTISS (grafito con cuadrícula, como el login) ===== --}}
         <section class="relative z-20 shrink-0">
             {{-- Fondo recortado aparte para no cortar los resultados del buscador --}}
+            <x-fondo-mtiss />
             <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-                <img src="{{ asset('images/kowi.jpg') }}" alt="" class="absolute inset-0 h-full w-full object-cover object-[60%_35%]">
-                <div class="absolute inset-0 bg-gradient-to-r from-gray-900/90 via-gray-900/75 to-indigo-950/70"></div>
                 <span class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-600 via-indigo-500 to-kowi-500"></span>
             </div>
 
@@ -107,7 +106,7 @@
                             @keydown.arrow-up.prevent="mover(-1)"
                             @keydown.enter.prevent="entrar()"
                             @keydown.escape="cerrar(); $el.blur()"
-                            placeholder="Buscar pantalla… (usuarios, vacaciones, reportes)"
+                            placeholder="Buscar pantalla… (usuarios, roles, permisos)"
                             autocomplete="off"
                             aria-label="Buscar pantalla"
                             class="block h-12 w-full rounded-xl border border-transparent bg-white pl-11 pr-20 text-sm text-gray-900 shadow-lg shadow-black/20 transition placeholder:text-gray-400 focus:border-indigo-300 focus:outline-none focus:ring-0"
@@ -177,7 +176,7 @@
 
         {{-- ===== Contenido: fondo gris claro con cuadrícula tenue ===== --}}
         {{-- flex-1: ocupa el resto del alto para que la cuadrícula llegue hasta abajo --}}
-        <div class="relative flex-1" style="background-image: linear-gradient(to right, rgba(15,23,42,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,.06) 1px, transparent 1px); background-size: 40px 40px;">
+        <div class="mtiss-cuadricula-clara relative flex-1">
         <div class="mx-auto max-w-7xl px-4 pb-6 pt-8 sm:px-6">
             {{-- ===== Módulo elegido en el carrusel (se muestra sin recargar) ===== --}}
             <div x-show="moduloActual" x-cloak>

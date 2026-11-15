@@ -23,7 +23,7 @@
         'violeta' => ['bg' => 'linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%)', 'circulo' => 'rgba(139, 92, 246, .12)', 'texto' => '#7c3aed', 'borde' => '#ddd6fe'],
         'verde' => ['bg' => 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)', 'circulo' => 'rgba(20, 184, 166, .12)', 'texto' => '#0d9488', 'borde' => '#bbf7d0'],
         'naranja' => ['bg' => 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)', 'circulo' => 'rgba(249, 115, 22, .12)', 'texto' => '#ea580c', 'borde' => '#fed7aa'],
-        'indigo' => ['bg' => 'linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%)', 'circulo' => 'rgba(99, 102, 241, .12)', 'texto' => '#4f46e5', 'borde' => '#c7d2fe'],
+        'indigo' => ['bg' => 'linear-gradient(135deg, #fdf3f0 0%, #fbe6e1 100%)', 'circulo' => 'rgba(201, 60, 30, .10)', 'texto' => '#c93c1e', 'borde' => '#f6c9bd'],
         'ambar' => ['bg' => 'linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%)', 'circulo' => 'rgba(245, 158, 11, .14)', 'texto' => '#b45309', 'borde' => '#fde68a'],
         'rosa' => ['bg' => 'linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%)', 'circulo' => 'rgba(244, 63, 94, .12)', 'texto' => '#e11d48', 'borde' => '#fecdd3'],
         'cielo' => ['bg' => 'linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%)', 'circulo' => 'rgba(14, 165, 233, .12)', 'texto' => '#0284c7', 'borde' => '#bae6fd'],

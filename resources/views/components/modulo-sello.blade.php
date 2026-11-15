@@ -34,5 +34,5 @@
             font-family="system-ui, 'Segoe UI', sans-serif" font-weight="800" font-size="31" letter-spacing="1">{{ $modulo->codigo_sello }}</text>
     </svg>
 @else
-    <img src="{{ asset('images/brand/gsk-mark-white-simple.svg') }}" alt="" aria-hidden="true" {{ $attributes->merge(['class' => 'shrink-0']) }}>
+    <img src="{{ asset('images/brand/mtiss-mark-white.svg') }}" alt="" aria-hidden="true" {{ $attributes->merge(['class' => 'shrink-0']) }}>
 @endif

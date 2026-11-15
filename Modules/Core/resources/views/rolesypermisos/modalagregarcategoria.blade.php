@@ -7,7 +7,7 @@
 >
     <div class="relative mx-auto mt-[5vh] w-full max-w-md">
         <div class="relative overflow-hidden rounded-2xl bg-transparent shadow-2xl">
-            <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-4 pb-3 pt-3">
+            <div class="bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-4 pb-3 pt-3">
                 <div class="flex items-center justify-between">
                     <h5 class="mb-0 text-lg font-semibold text-white">
                         <div class="flex items-center gap-3 pb-1">

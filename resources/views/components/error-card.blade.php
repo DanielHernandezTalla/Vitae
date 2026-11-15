@@ -10,9 +10,7 @@
 
 <div class="relative flex min-h-screen flex-col overflow-hidden">
     {{-- Fondo --}}
-    <img src="{{ asset('images/kowi.jpg') }}" alt="" aria-hidden="true" fetchpriority="high"
-        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-[60%_40%]">
-    <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-gray-900/85 via-gray-900/70 to-indigo-950/80"></div>
+    <x-fondo-mtiss />
 
     <div class="relative flex flex-1 items-center justify-center px-4 py-10 sm:px-6">
         <div class="w-full max-w-[480px]">
@@ -68,12 +66,12 @@
 
                 {{-- Pie: marca + sesión --}}
                 <div class="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50/70 px-7 py-3.5 sm:px-9">
-                    <img src="{{ asset('images/brand/logo-kowi-96.png') }}" alt="Kowi" width="58" height="32" class="h-7 w-auto">
+                    <span class="flex items-center gap-2"><img src="{{ asset('images/brand/mtiss-mark.svg') }}" alt="" width="28" height="28" class="h-7 w-7"><span class="font-marca text-sm font-extrabold tracking-wide text-grafito-800">MTISS</span></span>
                     <span class="truncate text-xs text-gray-400">
                         @auth
                             {{ Auth::user()->name }}
                         @else
-                            &copy; {{ date('Y') }} Grupo Kowi
+                            &copy; {{ date('Y') }} MTISS
                         @endauth
                     </span>
                 </div>

@@ -5,21 +5,27 @@
         "descripcion": "ERP MTISS",
         "modulo": null,
         "codigo": null,
-        "color": "#1E293B",
+        "color": "#333333",
         "claro": "#A5B4FC",
         "glifo": null,
         "subdominio": null,
         "inicio": "/",
         "alcance": "/",
-        "tema": "#1E293B",
+        "tema": "#333333",
         "sw": "sw.js",
-        "categorias": ["business", "productivity"],
+        "categorias": [
+            "business",
+            "productivity"
+        ],
         "login": {
             "etiqueta": "ERP MTISS",
-            "titulo": ["Todos los sistemas de MTISS,", "en un solo lugar."],
+            "titulo": [
+                "Todos los sistemas de MTISS,",
+                "en un solo lugar."
+            ],
             "texto": "Entra con tu cuenta para ver los módulos que tienes asignados."
         },
-        "version": 1
+        "version": 2
     },
     "archivos": {
         "nombre": "MTISS Archivos",
@@ -35,13 +41,19 @@
         "alcance": "/",
         "tema": "#FFFFFF",
         "sw": null,
-        "categorias": ["business", "productivity"],
+        "categorias": [
+            "business",
+            "productivity"
+        ],
         "login": {
             "etiqueta": "Documentos",
-            "titulo": ["Los documentos del equipo,", "siempre a la mano."],
+            "titulo": [
+                "Los documentos del equipo,",
+                "siempre a la mano."
+            ],
             "texto": "Sube, comparte y encuentra los archivos de tu área desde cualquier equipo."
         },
-        "version": 1
+        "version": 2
     },
     "notas": {
         "nombre": "MTISS Notas",
@@ -57,12 +69,18 @@
         "alcance": "/",
         "tema": "#FFFFFF",
         "sw": null,
-        "categorias": ["business", "productivity"],
+        "categorias": [
+            "business",
+            "productivity"
+        ],
         "login": {
             "etiqueta": "Notas y minutas",
-            "titulo": ["Lo que no quieres olvidar,", "guardado en un solo lugar."],
+            "titulo": [
+                "Lo que no quieres olvidar,",
+                "guardado en un solo lugar."
+            ],
             "texto": "Escribe notas, listas y minutas, y compártelas con quien las necesite."
         },
-        "version": 1
+        "version": 2
     }
 }

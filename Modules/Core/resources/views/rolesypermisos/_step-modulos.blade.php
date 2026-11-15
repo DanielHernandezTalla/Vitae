@@ -286,14 +286,14 @@
                 data-modulo-id="${modulo.id}"
                 data-modulo-name="${modulo.name}"
                 data-modulo-icono="${modulo.icono || ''}"
-                data-modulo-color="${modulo.color || '#4338CA'}"
+                data-modulo-color="${modulo.color || '#c93c1e'}"
                 data-modulo-codigo="${modulo.codigo || ''}"
                 data-modulo-route="${modulo.route_name || ''}"
                 data-modulo-orden="${modulo.orden || ''}"
                 data-modulo-activo="${modulo.activo ? '1' : '0'}"
                 oncontextmenu="showContextMenuModulo(event, this)"
             >
-                <span class="explorer-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style="background: ${modulo.color || '#4338CA'}1A; color: ${modulo.color || '#4338CA'}" data-modulo-chip>
+                <span class="explorer-icon flex h-9 w-9 shrink-0 items-center justify-center rounded-xl" style="background: ${modulo.color || '#c93c1e'}1A; color: ${modulo.color || '#c93c1e'}" data-modulo-chip>
                     <i class="${modulo.icono || 'bi bi-box'} text-sm"></i>
                 </span>
                 <div class="min-w-0 flex-1">
@@ -317,7 +317,7 @@
         if (!boton) return;
         boton.dataset.moduloName = modulo.name;
         boton.dataset.moduloIcono = modulo.icono || '';
-        boton.dataset.moduloColor = modulo.color || '#4338CA';
+        boton.dataset.moduloColor = modulo.color || '#c93c1e';
         boton.dataset.moduloCodigo = modulo.codigo || '';
         boton.dataset.moduloRoute = modulo.route_name || '';
         boton.dataset.moduloOrden = modulo.orden || '';
@@ -325,7 +325,7 @@
         const icono = boton.querySelector('i');
         if (icono) icono.className = `${modulo.icono || 'bi bi-box'} text-sm`;
         const spanIcono = boton.querySelector('[data-modulo-chip]');
-        if (spanIcono) { spanIcono.style.background = `${modulo.color || '#4338CA'}1A`; spanIcono.style.color = modulo.color || '#4338CA'; }
+        if (spanIcono) { spanIcono.style.background = `${modulo.color || '#c93c1e'}1A`; spanIcono.style.color = modulo.color || '#c93c1e'; }
         const nombre = boton.querySelector('p[title]');
         if (nombre) { nombre.textContent = modulo.name; nombre.title = modulo.name; }
         const ruta = boton.querySelectorAll('p[title]')[1];

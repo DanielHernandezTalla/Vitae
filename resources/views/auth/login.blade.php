@@ -7,7 +7,7 @@
         <form method="POST" action="{{ route('login') }}">
             @csrf
 
-            <x-auth.input name="email" type="email" label="Correo electrónico" icon="mail" placeholder="correo@kowi.com.mx"
+            <x-auth.input name="email" type="email" label="Correo electrónico" icon="mail" placeholder="correo@mtiss.mx"
                 required autocomplete="email" autofocus />
 
             <x-auth.input name="password" type="password" label="Contraseña" icon="lock" placeholder="Escribe tu contraseña"

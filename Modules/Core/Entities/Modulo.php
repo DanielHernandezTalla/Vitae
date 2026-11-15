@@ -23,7 +23,7 @@ class Modulo extends Model
     // Color del manual de identidad cuando la base todavía guarda el nombre de Tailwind (antes del script
     // database/scripts/2026-11-03_01_modulos_color_codigo.sql) o no tiene color
     private const COLOR_POR_NOMBRE = [
-        'indigo' => '#4338CA', 'purple' => '#7C3AED', 'violet' => '#7C3AED', 'orange' => '#C2410C', 'pink' => '#BE185D',
+        'indigo' => '#c93c1e', 'purple' => '#7C3AED', 'violet' => '#7C3AED', 'orange' => '#C2410C', 'pink' => '#BE185D',
         'blue' => '#1D4ED8', 'red' => '#B91C1C', 'emerald' => '#047857', 'green' => '#15803D', 'amber' => '#B45309',
         'slate' => '#475569', 'teal' => '#0F766E', 'cyan' => '#0E7490', 'sky' => '#0369A1', 'rose' => '#E11D48',
     ];
@@ -36,7 +36,7 @@ class Modulo extends Model
             return strtoupper($color);
         }
 
-        return self::COLOR_POR_NOMBRE[explode('-', strtolower($color))[0]] ?? '#4338CA';
+        return self::COLOR_POR_NOMBRE[explode('-', strtolower($color))[0]] ?? '#c93c1e';
     }
 
     /** Código de dos letras del sello; si falta, las dos primeras letras del nombre */

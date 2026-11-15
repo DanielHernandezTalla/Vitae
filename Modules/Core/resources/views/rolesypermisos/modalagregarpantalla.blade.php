@@ -9,7 +9,7 @@
         <!-- Contenido del modal -->
         <div class="relative rounded-2xl bg-white shadow-2xl"> {{-- Quitar overflow-hidden --}}
             <!-- Header con gradiente -->
-            <div class="rounded-t-2xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 pb-3 pt-3">
+            <div class="rounded-t-2xl bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-4 pb-3 pt-3">
                 <div class="flex items-center justify-between">
                     <h5 class="mb-0 text-lg font-semibold text-white">
                         <div class="flex items-center gap-3 pb-1">

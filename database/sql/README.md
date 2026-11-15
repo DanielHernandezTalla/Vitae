@@ -9,6 +9,7 @@ Scripts para crear desde cero las 3 bases de SQL Server. Se hicieron a partir de
 | 2 | `02_MTISS_ARCHIVOS_estructura.sql` | MTISS_ARCHIVOS | Tablas de Archivos y el filegroup `FG_CONTENIDO` (contenido de los archivos). |
 | 3 | `03_MTISS_NOTAS_estructura.sql` | MTISS_NOTAS | Tablas de Notas. |
 | 4 | `04_MTISS_datos_iniciales.sql` | MTISS | Módulos Core y Herramientas, sus pantallas y permisos, roles y el usuario administrador. |
+| 5 | `05_MTISS_colores_marca.sql` | MTISS | Solo si corriste el 04 antes del 2026-11-15 (tarde): pasa Core y Herramientas a los colores de la identidad MTISS. |
 
 - Los scripts 01 a 03 crean la base y se detienen sin hacer nada si ya existe. Los archivos `.mdf`/`.ldf`/`.ndf` quedan
   en la carpeta de datos por defecto del servidor.

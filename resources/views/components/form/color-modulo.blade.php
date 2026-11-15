@@ -10,7 +10,7 @@
 
 <div class="mb-3 grid grid-cols-[auto_minmax(0,1fr)_5rem] items-end gap-2" data-color-modulo>
     <svg viewBox="0 0 100 100" class="mb-0.5 h-9 w-9" aria-hidden="true">
-        <path d="M50 3 90.7 26.5V73.5L50 97 9.3 73.5V26.5Z" fill="#4338CA" data-sello-fondo />
+        <path d="M50 3 90.7 26.5V73.5L50 97 9.3 73.5V26.5Z" fill="#c93c1e" data-sello-fondo />
         <path d="M50 12 83 31V69L50 88 17 69V31Z" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2.5" />
         <text x="50" y="51" text-anchor="middle" dominant-baseline="central" fill="#fff" font-family="system-ui, 'Segoe UI', sans-serif"
             font-weight="800" font-size="31" letter-spacing="1" data-sello-codigo></text>
@@ -18,9 +18,9 @@
     <div>
         <label class="mb-1 block text-xs font-medium text-gray-600">Color</label>
         <div class="flex">
-            <input type="color" value="#4338CA" aria-label="Elegir color" data-color-muestra
+            <input type="color" value="#c93c1e" aria-label="Elegir color" data-color-muestra
                 class="h-[34px] w-10 shrink-0 cursor-pointer rounded-l-md border border-gray-300 bg-white p-0.5">
-            <input type="text" name="color" value="{{ $color ?? old('color') }}" placeholder="#4338CA" maxlength="7" data-color-texto
+            <input type="text" name="color" value="{{ $color ?? old('color') }}" placeholder="#c93c1e" maxlength="7" data-color-texto
                 class="w-full rounded-e-md border border-l-0 border-gray-300 px-3 py-2 font-mono text-xs uppercase text-gray-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100">
         </div>
     </div>
@@ -43,7 +43,7 @@
                 const codigo = caja.querySelector('[data-color-codigo]');
                 const esHex = (v) => /^#[0-9a-f]{6}$/i.test(v || '');
                 const pintar = () => {
-                    const color = esHex(texto.value) ? texto.value : '#4338CA';
+                    const color = esHex(texto.value) ? texto.value : '#c93c1e';
                     muestra.value = color.toLowerCase();
                     caja.querySelector('[data-sello-fondo]').setAttribute('fill', color);
                     caja.querySelector('[data-sello-codigo]').textContent = (codigo.value || '').toUpperCase();

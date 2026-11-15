@@ -142,7 +142,7 @@
     >
         <div class="relative w-full max-w-lg overflow-hidden rounded-2xl bg-transparent shadow-2xl ring-1 ring-black/5" x-show="abierto" x-transition>
             {{-- Encabezado (mismos toques que x-modal-ajax: círculos y línea de acento índigo → Kowi) --}}
-            <div class="relative overflow-hidden bg-gradient-to-r from-indigo-600 to-blue-600 px-4 pb-4 pt-3">
+            <div class="relative overflow-hidden bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-4 pb-4 pt-3">
                 <span class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/10" aria-hidden="true"></span>
                 <span class="pointer-events-none absolute -bottom-12 right-20 h-20 w-20 rounded-full bg-white/10" aria-hidden="true"></span>
                 <span class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-300/70 via-blue-200/60 to-kowi-400" aria-hidden="true"></span>

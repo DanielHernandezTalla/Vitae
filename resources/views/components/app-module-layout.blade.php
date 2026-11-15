@@ -59,7 +59,7 @@
 
 </head>
 
-<body class="bg-gray-100">
+<body class="bg-fondo font-sans text-grafito-900">
 
     {{-- <x-das --}}
 

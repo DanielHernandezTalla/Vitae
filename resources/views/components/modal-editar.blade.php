@@ -15,7 +15,7 @@
     <div class="relative mx-auto mt-[1vh] w-full max-w-lg">
         <div class="bg-gradient relative overflow-hidden rounded-2xl shadow-2xl">
             {{-- Header --}}
-            <div class="bg-gradient-to-r from-indigo-600 to-blue-600 px-4 pb-3 pt-3">
+            <div class="bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-4 pb-3 pt-3">
                 <h5 class="mb-0 text-lg font-semibold text-white">
                     <div class="flex items-center gap-3 pb-1">
                         <div class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">

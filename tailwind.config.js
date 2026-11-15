@@ -4,6 +4,9 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 // Tonos que ponía el flowbite.min.css del CDN (cargado después de app.css, así que ganaba).
 // Ya no se carga el CDN: se fijan aquí para que la interfaz conserve exactamente los mismos colores.
 // Los tonos que no aparecen se quedan con el valor por defecto de Tailwind.
+// Acento MTISS (prototipo ERP MTISS V1): 600 = botones y activo, 500 = color del logotipo, 50/100 = fondos suaves
+const acentoMtiss = { 50: "#fdf3f0", 100: "#fbe6e1", 200: "#f6c9bd", 300: "#f0a691", 400: "#ea7a5f", 500: "#e5502f", 600: "#c93c1e", 700: "#a8321a", 800: "#872917", 900: "#6b2314", 950: "#3a1209" };
+
 const tonosFlowbite = {
     red: { 50: "#fdf2f2", 100: "#fde8e8", 200: "#fbd5d5", 300: "#f8b4b4", 400: "#f98080", 500: "#f05252", 600: "#e02424", 700: "#c81e1e", 800: "#9b1c1c", 900: "#771d1d" },
     orange: { 50: "#fff8f1", 100: "#feecdc", 300: "#fdba8c", 500: "#ff5a1f", 600: "#d03801", 800: "#8a2c0d" },
@@ -11,7 +14,8 @@ const tonosFlowbite = {
     green: { 50: "#f3faf7", 100: "#def7ec", 200: "#bcf0da", 300: "#84e1bc", 400: "#31c48d", 500: "#0e9f6e", 600: "#057a55", 700: "#046c4e", 800: "#03543f", 900: "#014737" },
     teal: { 50: "#edfafa", 100: "#d5f5f6", 500: "#0694a2", 600: "#047481" },
     blue: { 50: "#ebf5ff", 100: "#e1effe", 200: "#c3ddfd", 300: "#a4cafe", 400: "#76a9fa", 500: "#3f83f8", 600: "#1c64f2", 700: "#1a56db", 800: "#1e429f", 900: "#233876" },
-    indigo: { 50: "#f0f5ff", 100: "#e5edff", 200: "#cddbfe", 300: "#b4c6fc", 400: "#8da2fb", 500: "#6875f5", 600: "#5850ec", 700: "#5145cd", 800: "#42389d", 900: "#362f78" },
+    // Identidad MTISS: "indigo" es el color de acento de toda la interfaz (rojo MTISS #c93c1e en 600). Ver también "mtiss".
+    indigo: acentoMtiss,
     purple: { 50: "#f6f5ff", 100: "#edebfe", 200: "#dcd7fe", 300: "#cabffd", 400: "#ac94fa", 500: "#9061f9", 600: "#7e3af2", 700: "#6c2bd9", 800: "#5521b5", 900: "#4a1d96" },
     pink: { 100: "#fce8f3", 200: "#fad1e8", 300: "#f8b4d9", 400: "#f17eb8", 500: "#e74694", 600: "#d61f69", 700: "#bf125d", 800: "#99154b", 900: "#751a3d" },
 };
@@ -322,23 +326,20 @@ module.exports = {
         extend: {
             colors: {
                 ...paletasFlowbite,
-                // Familia Kowi (logo corporativo: naranja #D5662F, café #573921)
-                kowi: {
-                    50: "#FDF4EE",
-                    100: "#FBE5D6",
-                    200: "#F5C8AA",
-                    300: "#EDA57B",
-                    400: "#E2824F",
-                    500: "#D5662F",
-                    600: "#B65222",
-                    700: "#8F401D",
-                    800: "#6B3520",
-                    900: "#573921",
-                },
+                // Familia MTISS: acento (= indigo) y grafito de la barra lateral y encabezados
+                mtiss: acentoMtiss,
+                // "kowi" era el naranja de GSK; en MTISS es el mismo acento (las clases kowi-* siguen funcionando)
+                kowi: acentoMtiss,
+                grafito: { 50: "#f6f6f6", 100: "#e7e7e7", 200: "#d1d1d1", 300: "#b0b0b0", 400: "#888888", 500: "#6d6d6d", 600: "#5d5d5d", 700: "#4a4a4a", 800: "#333333", 900: "#2a2a2a", 950: "#1f1f1f" },
+                fondo: "#eef2f5",
             },
-            // Archivo (manual de identidad, sección 04): por ahora solo el logotipo GSK (font-marca); se importa en resources/css/app.css
+            // Tipografías MTISS (desde npm, sin CDN; se importan en resources/css/app.css):
+            // Public Sans = texto, Archivo = títulos y marca, JetBrains Mono = folios, cuentas y RFC
             fontFamily: {
+                sans: ['"Public Sans Variable"', ...defaultTheme.fontFamily.sans],
                 marca: ['"Archivo Variable"', ...defaultTheme.fontFamily.sans],
+                titulo: ['"Archivo Variable"', ...defaultTheme.fontFamily.sans],
+                mono: ['"JetBrains Mono Variable"', ...defaultTheme.fontFamily.mono],
             },
         },
     },

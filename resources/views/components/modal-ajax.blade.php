@@ -6,7 +6,7 @@
     'action' => '',
     'method' => 'POST',
     'maxWidth' => 'max-w-lg',
-    'headerGradient' => 'from-indigo-600 to-blue-600',
+    'headerGradient' => 'from-mtiss-600 to-mtiss-700',
     'submitText' => 'Guardar',
     'submitIcon' => 'bi bi-check-lg',
     'cancelText' => 'Cancelar',

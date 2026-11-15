@@ -129,8 +129,7 @@
     </script>
 
     <div
-        class="relative min-h-full bg-[#e7ecf2]"
-        style="background-image: linear-gradient(to right, rgba(15,23,42,.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(15,23,42,.06) 1px, transparent 1px); background-size: 40px 40px;"
+        class="mtiss-cuadricula-clara relative min-h-full"
         x-data="perfilPagina(@js($tabInicial), @js($permisosPorModulo))"
     >
         <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-5 sm:px-6">
@@ -145,7 +144,7 @@
                     <div class="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-blue-400/30 blur-3xl"></div>
                     <div class="absolute -left-10 -top-20 h-56 w-56 rounded-full bg-indigo-400/20 blur-3xl"></div>
                     <img
-                        src="{{ asset('images/brand/gsk-mark-white.svg') }}"
+                        src="{{ asset('images/brand/mtiss-mark.svg') }}"
                         alt=""
                         class="absolute -bottom-6 right-6 h-36 w-36 opacity-10 max-sm:hidden"
                     >
@@ -179,7 +178,7 @@
                                     @if ($fotoUrl)
                                         <img src="{{ $fotoUrl }}" alt="{{ $user->name }}" class="h-full w-full object-cover">
                                     @else
-                                        <span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-indigo-500 to-blue-500 text-4xl font-bold text-white">
+                                        <span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-mtiss-500 to-mtiss-600 text-4xl font-bold text-white">
                                             {{ $iniciales ?: 'U' }}
                                         </span>
                                     @endif
@@ -400,7 +399,7 @@
                                 href="{{ route($m->route_name) }}"
                                 class="group flex items-center gap-3 rounded-xl border border-gray-200 p-4 no-underline transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
                             >
-                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-blue-500 text-lg text-white shadow-sm">
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mtiss-500 to-mtiss-600 text-lg text-white shadow-sm">
                                     <i class="bi {{ $m->icono ?: 'bi-grid' }}"></i>
                                 </span>
                                 <span class="min-w-0 flex-1">

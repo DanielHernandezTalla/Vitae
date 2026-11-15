@@ -14,16 +14,16 @@
     $chips = array_filter((array) $chips);
 @endphp
 
-<div {{ $attributes->merge(['class' => 'min-w-0 rounded-2xl border border-slate-300/70 bg-white p-4 shadow-sm']) }}>
+<div {{ $attributes->merge(['class' => 'min-w-0 rounded-xl border border-[#d9e0e7] bg-white p-4 shadow-sm']) }}>
     <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="m-0 flex items-center gap-2 text-sm font-bold text-slate-800">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600"><i class="bi {{ $icono }} text-sm"></i></span>
+        <h2 class="m-0 flex items-center gap-2 text-[15px] font-bold text-grafito-900">
+            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-mtiss-50 text-mtiss-600"><i class="bi {{ $icono }} text-sm"></i></span>
             {{ $titulo }}
         </h2>
         @if ($chips || isset($acciones))
             <div class="flex flex-wrap items-center gap-1.5">
                 @foreach ($chips as $chip)
-                    <span class="rounded-full border border-kowi-200 bg-kowi-50 px-2.5 py-0.5 text-xs font-semibold text-kowi-700">{{ $chip }}</span>
+                    <span class="rounded-full bg-mtiss-100 px-2.5 py-0.5 text-xs font-semibold text-mtiss-700">{{ $chip }}</span>
                 @endforeach
                 {{-- Botones opcionales a la derecha del título (<x-slot:acciones>) --}}
                 {{ $acciones ?? '' }}

@@ -42,7 +42,7 @@
         <div class="mb-2 flex justify-end"><x-catalogo.menu-filtros /></div>
     @endif
     @if ($isGrid)
-        <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-xl border-b border-indigo-100 bg-gradient-to-r from-indigo-50 to-blue-50 px-4 py-2">
+        <div class="flex flex-wrap items-center justify-between gap-3 rounded-t-xl border-b border-indigo-100 bg-[#f6f8fa] px-4 py-2">
             <div class="flex items-center gap-3">
                 <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-sm text-white shadow-sm">
                     <i class="bi bi-{{ $icon }}"></i>

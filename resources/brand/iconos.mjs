@@ -1,12 +1,12 @@
-// Genera los íconos, favicons y manifests de las apps instalables de GSK a partir de resources/brand/apps.json.
+// Genera los íconos, favicons y manifests de las apps instalables de ERP MTISS a partir de resources/brand/apps.json.
 // Uso: npm run iconos            (todas las apps)
 //      npm run iconos -- notas   (solo las que se indiquen)
 //
 // Cada app queda en public/images/apps/{clave}/ y su manifest en public/apps/{clave}.manifest.json.
 // En las vistas se usan con @include('partials.app-head', ['pwa' => clave]) y <x-auth.shell pwa="clave">.
-// Ícono: fondo del color de la app, símbolo GSK blanco arriba a la izquierda e insignia con el glifo abajo a la derecha,
+// Ícono: fondo del color de la app, símbolo MTISS blanco arriba a la izquierda e insignia con el glifo abajo a la derecha,
 // todo dentro del círculo seguro del 80 % (sirve para "maskable"). Favicon: glifo blanco sobre un hexágono del color.
-// Las apps sin glifo (GSK general) usan los SVG de public/images/brand que genera generar-logo.php.
+// Las apps sin glifo (la app principal) usan los SVG de public/images/brand que genera marca.mjs.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,7 +23,7 @@ for (const clave of elegidas) {
 
 // Contenido interno de un SVG (sin la etiqueta <svg> que lo envuelve), para anidarlo con otra posición y tamaño
 const interior = (svg) => svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-const simboloBlanco = interior(await marca('gsk-mark-white-simple.svg'));
+const simboloBlanco = interior(await marca('mtiss-mark-white.svg'));
 
 // Glifos en una caja de 100 × 100: fg = figura, bg = recortes (el color de lo que queda detrás)
 const glifos = {
@@ -117,7 +117,7 @@ for (const [clave, app] of Object.entries(apps)) {
 
     const fuentes = app.glifo
         ? { redondeado: icono(app, true), completo: icono(app, false), favicon: favicon(app) }
-        : { redondeado: await marca('gsk-icon.svg'), completo: await marca('gsk-icon-maskable.svg'), favicon: await marca('gsk-icon.svg') };
+        : { redondeado: await marca('mtiss-icon.svg'), completo: await marca('mtiss-icon-maskable.svg'), favicon: await marca('mtiss-icon.svg') };
 
     const carpeta = path.join(raiz, 'public/images/apps', clave);
     await mkdir(carpeta, { recursive: true });
@@ -130,8 +130,8 @@ for (const [clave, app] of Object.entries(apps)) {
         await escribir(`maskable-${lado}.png`, await png(fuentes.completo, lado));
     }
     await escribir('apple-touch-icon.png', await png(fuentes.completo, 180, app.color));
-    // Insignia de las notificaciones de Android: solo se usa su silueta (canal alfa), así que va el símbolo GSK blanco
-    await escribir('badge-96.png', await png(await marca('gsk-mark-white-simple.svg'), 96));
+    // Insignia de las notificaciones de Android: solo se usa su silueta (canal alfa), así que va el símbolo MTISS blanco
+    await escribir('badge-96.png', await png(await marca('mtiss-mark-white.svg'), 96));
     await escribir('favicon-32.png', await png(fuentes.favicon, 32));
     await escribir('favicon.ico', ico(await Promise.all([16, 32, 48].map(async (lado) => ({ lado, datos: await png(fuentes.favicon, lado) })))));
 

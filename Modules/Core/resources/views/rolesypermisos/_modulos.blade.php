@@ -408,7 +408,7 @@
                     data-modulo-id="${modulo.id}"
                     data-modulo-name="${modulo.name}"
                     data-modulo-icono="${modulo.icono || ''}"
-                    data-modulo-color="${modulo.color || '#4338CA'}"
+                    data-modulo-color="${modulo.color || '#c93c1e'}"
                     data-modulo-codigo="${modulo.codigo || ''}"
                     data-modulo-route="${modulo.route_name || ''}"
                     data-modulo-orden="${modulo.orden || ''}"
@@ -416,7 +416,7 @@
                     oncontextmenu="showContextMenuModulo(event, this)"
                 >
                     <div class="flex items-center gap-2">
-                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white" style="background: ${modulo.color || '#4338CA'}" data-modulo-chip>
+                        <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-white" style="background: ${modulo.color || '#c93c1e'}" data-modulo-chip>
                             <i class="${modulo.icono || 'bi bi-box'} text-sm"></i>
                         </span>
                         <div class="min-w-0 flex-1">
@@ -458,7 +458,7 @@
             // Actualizar datasets
             boton.dataset.moduloName = modulo.name;
             boton.dataset.moduloIcono = modulo.icono || '';
-            boton.dataset.moduloColor = modulo.color || '#4338CA';
+            boton.dataset.moduloColor = modulo.color || '#c93c1e';
             boton.dataset.moduloCodigo = modulo.codigo || '';
             boton.dataset.moduloRoute = modulo.route_name || '';
             boton.dataset.moduloOrden = modulo.orden || '';
@@ -473,7 +473,7 @@
             // Actualizar span del color
             const spanIcono = boton.querySelector('[data-modulo-chip]');
             if (spanIcono) {
-                spanIcono.style.background = modulo.color || '#4338CA';
+                spanIcono.style.background = modulo.color || '#c93c1e';
             }
 
             // Actualizar nombre

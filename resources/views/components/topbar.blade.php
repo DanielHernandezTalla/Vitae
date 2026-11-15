@@ -10,16 +10,16 @@
         : route('home.home');
 
     // En el inicio general, o en un módulo cuya página principal abre el inicio (HomeController::MODULOS_EN_INICIO),
-    // la barra lleva el logotipo GSK; dentro de una pantalla de módulo, el sello y el nombre del módulo
+    // la barra lleva el logotipo MTISS; dentro de una pantalla de módulo, el sello y el nombre del módulo
     $enInicio = !$modulo || (
         in_array(mb_strtolower($modulo->name), \Modules\Core\Http\Controllers\HomeController::MODULOS_EN_INICIO, true)
         && !empty($modulo->route_name) && request()->routeIs($modulo->route_name)
     );
-    $colorLinea = $enInicio ? '#4338CA' : $modulo->color_hex;
+    $colorLinea = $enInicio ? '#c93c1e' : $modulo->color_hex;
 @endphp
 
 <header @class([
-    'relative z-40 flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-gradient-to-r from-slate-800 via-slate-900 to-gray-900 px-4 py-2.5 shadow-md',
+    'relative z-40 flex shrink-0 items-center justify-between gap-3 border-b border-white/10 bg-grafito-900 px-4 py-2.5 shadow-md',
     'lg:hidden' => $lateral,
 ])>
     @if ($lateral)
@@ -40,22 +40,13 @@
         class="mr-auto flex min-w-0 items-center gap-3"
         title="{{ $modulo ? 'Ir al inicio de ' . $modulo->name : 'Ir al inicio' }}"
     >
-        {{-- El logo corporativo está hecho para fondo claro (contorno naranja/blanco): va sobre un recuadro blanco --}}
-        <span class="flex shrink-0 items-center rounded-lg bg-white px-2 py-1 shadow-sm ring-1 ring-white/20">
-            <img
-                src="{{ asset('images/brand/logo-kowi-96.png') }}"
-                alt="Kowi"
-                class="h-7 w-auto object-contain"
-            >
-        </span>
-        <span class="h-8 w-px shrink-0 bg-white/15"></span>
         @if ($enInicio)
-        {{-- Logotipo GSK en negativo (manual de identidad, sección 01) --}}
+        {{-- Logotipo MTISS: símbolo rojo sobre grafito --}}
         <span class="flex shrink-0 items-center gap-2.5">
-            <img src="{{ asset('images/brand/gsk-mark-white.svg') }}" alt="" class="h-8 w-8">
+            <img src="{{ asset('images/brand/mtiss-mark.svg') }}" alt="" class="h-8 w-8">
             <span class="flex flex-col justify-center gap-[5px]">
                 <span class="block font-marca text-lg font-extrabold leading-none tracking-[0.02em] text-white [font-stretch:125%]">MTISS</span>
-                <span class="block font-marca text-[8px] font-semibold leading-none uppercase tracking-[0.26em] text-indigo-200 [font-stretch:110%] max-sm:hidden">ERP MTISS</span>
+                <span class="block font-marca text-[8px] font-semibold leading-none uppercase tracking-[0.26em] text-grafito-300 [font-stretch:110%] max-sm:hidden">Mayo · TI Solutions &amp; Services</span>
             </span>
         </span>
         @else
@@ -110,7 +101,7 @@
             @if ($fotoUsuario = Auth::user()->fotoUrl())
                 <img src="{{ $fotoUsuario }}" alt="" class="h-8 w-8 shrink-0 rounded-full object-cover">
             @else
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-blue-500 text-sm font-bold text-white">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-grafito-600 text-sm font-bold text-white">
                     {{ strtoupper(substr(Auth::user()->name ?? 'U', 0, 1)) }}
                 </span>
             @endif
