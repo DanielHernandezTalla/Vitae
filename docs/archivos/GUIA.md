@@ -282,8 +282,8 @@ lo de módulos no cuenta. Módulos: por omisión sin límite y modo aviso (CHAT:
 
 Permisos spatie: `archivos.index` (rol "Archivos") y `archivos.admin` (rol "Archivos - Administrador").
 
-Scripts SQL (los corre el usuario en cada servidor, son repetibles): `Modules/Archivos/database/scripts/`
-(`01_base_archivos`, `02_fase1`, `03_gsk_registro` (base GSK), `04_fase3`).
+Scripts SQL: la base nueva se crea con `database/sql/02_MTISS_ARCHIVOS_estructura.sql` y la navegación/permisos con
+`database/sql/04_MTISS_datos_iniciales.sql`. Los cambios posteriores van en `Modules/Archivos/database/scripts/` (repetibles).
 
 ---
 

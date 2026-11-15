@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ERP MTISS: Laravel 11 + Blade + SQL Server (multiple connections), PHP ^8.2. The UI is entirely in Spanish. See also `AGENTS.md`, which covers the same conventions.
 
-This project started as a copy of GSK (Gestor de Servicios Kowi, `C:inetpubwwwrootGSK`) on 2026-11-15, keeping only the Core, Archivos and Notas modules plus the shared layout, components, roles/permissions and navigation. Internal keys such as the PWA key `gsk`, `gsk-mark*.svg` and the localStorage prefix `gsk:` were left as they are.
+This project started as a copy of GSK (Gestor de Servicios Kowi, `C:\inetpub\wwwroot\GSK`) on 2026-11-15, keeping only the Core, Archivos and Notas modules plus the shared layout, components, roles/permissions and navigation. Internal keys such as the PWA key `gsk`, `gsk-mark*.svg` and the localStorage prefix `gsk:` were left as they are.
 
 ## Commands
 - Assets: `npm run dev` (Vite) / `npm run build`. A build is REQUIRED after adding or changing Tailwind classes. Tailwind only emits classes it can find, so many arbitrary, `!` and state classes must be added to `safelist` in `tailwind.config.js`. Vite entry points are listed in the root `vite.config.js`.
