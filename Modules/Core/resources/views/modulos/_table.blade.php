@@ -74,6 +74,7 @@
                                     title="Editar módulo"
                                 >
                                     <i class="bi bi-pencil"></i>
+                                    <span>Editar</span>
                                 </button>
                             @endif
 

@@ -96,6 +96,7 @@
                                                 title="Editar"
                                             >
                                                 <i class="bi bi-pencil"></i>
+                                                <span>Editar</span>
                                             </a>
                                         @endif
 

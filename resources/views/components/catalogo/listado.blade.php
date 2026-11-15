@@ -18,10 +18,11 @@
     $region = $region ?? 'catalogo-' . \Illuminate\Support\Str::slug($titulo);
 @endphp
 
-<div id="{{ $region }}" data-catalogo-region {{ $attributes->merge(['class' => 'min-w-0 rounded-xl border border-[#d9e0e7] bg-white p-4 shadow-sm']) }}>
-    <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <h2 class="m-0 flex items-center gap-2 text-[15px] font-bold text-grafito-900">
-            <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-mtiss-50 text-mtiss-600"><i class="bi {{ $icono }} text-sm"></i></span>
+{{-- La tabla va de orilla a orilla de la tarjeta (sin margen): encabezado arriba, paginado abajo (.catalogo-cuerpo en dashboard.css) --}}
+<div id="{{ $region }}" data-catalogo-region {{ $attributes->merge(['class' => 'min-w-0 overflow-hidden rounded-xl border border-[#d9e0e7] bg-white shadow-sm']) }}>
+    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
+        <h2 class="m-0 flex items-center gap-2 text-[17px] font-bold text-grafito-900">
+            <i class="bi {{ $icono }} text-base text-mtiss-600"></i>
             {{ $titulo }}
         </h2>
         @if ($chips || isset($acciones))
@@ -35,5 +36,7 @@
         @endif
     </div>
 
-    {{ $slot }}
+    <div class="catalogo-cuerpo">
+        {{ $slot }}
+    </div>
 </div>

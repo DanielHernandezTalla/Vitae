@@ -174,6 +174,7 @@
                                                 title="Editar pantalla"
                                             >
                                                 <i class="bi bi-pencil"></i>
+                                                <span>Editar</span>
                                             </button>
                                         @endif
 

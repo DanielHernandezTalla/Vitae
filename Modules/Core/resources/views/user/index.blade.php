@@ -170,11 +170,12 @@
                                                 title="Editar"
                                             >
                                                 <i class="bi bi-pencil"></i>
+                                                <span>Editar</span>
                                             </button>
                                         @endif
                                         @if (in_array('datos.users.password', $permissions->toArray()))
                                             <button
-                                                class="dsh-btn dsh-btn-amber"
+                                                class="dsh-btn dsh-btn-amber solo-icono"
                                                 data-abrir-modal="modalcambiarcontraseña{{ $user->id }}"
                                                 title="Cambiar contraseña"
                                             >
@@ -186,7 +187,7 @@
                                             <button
                                                 type="button"
                                                 x-data
-                                                class="dsh-btn dsh-btn-view relative"
+                                                class="dsh-btn dsh-btn-view solo-icono relative"
                                                 title="Afiliaciones"
                                                 @click="$dispatch('abrir-afiliaciones', { id: {{ $user->id }}, nombre: @js($user->name) })"
                                             >
@@ -203,7 +204,7 @@
                                             @if ($user->activo)
                                                 <button
                                                     type="button"
-                                                    class="dsh-btn dsh-btn-danger"
+                                                    class="dsh-btn dsh-btn-danger solo-icono"
                                                     data-abrir-modal="modalEstadoUsuario{{ $user->id }}"
                                                     title="Dar de baja"
                                                 >
@@ -212,7 +213,7 @@
                                             @else
                                                 <button
                                                     type="button"
-                                                    class="dsh-btn dsh-btn-view"
+                                                    class="dsh-btn dsh-btn-view solo-icono"
                                                     data-abrir-modal="modalEstadoUsuario{{ $user->id }}"
                                                     title="Reactivar"
                                                 >

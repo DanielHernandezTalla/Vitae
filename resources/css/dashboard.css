@@ -615,3 +615,34 @@ button.dsh-btn-primary,
 .mtiss-mono { font-family: "JetBrains Mono Variable", ui-monospace, Consolas, monospace; font-size: .8em; white-space: nowrap; }
 /* Títulos con la letra de la marca */
 h1, h2, h3, .font-titulo { font-family: "Archivo Variable", "Public Sans Variable", ui-sans-serif, system-ui, sans-serif; letter-spacing: -.01em; }
+
+/* ===== Tabla de un catálogo de orilla a orilla (x-catalogo.listado) =====
+   Sin margen ni esquinas propias: la tarjeta pone el borde redondeado; el encabezado oscuro va pegado a los lados,
+   la primera y última columna se alinean con el título y el paginado queda como pie de la tarjeta. */
+.catalogo-cuerpo .dsh-table-wrap { border-radius: 0 !important; border: 0; margin: 0; }
+.catalogo-cuerpo .dsh-table thead th { border-top: 0; border-bottom: 0; }
+.catalogo-cuerpo .dsh-table thead th:first-child,
+.catalogo-cuerpo .dsh-table thead th:last-child { border-radius: 0; border-left: 0; border-right: 0; }
+.catalogo-cuerpo .dsh-table thead tr { border-bottom: 0; }
+.catalogo-cuerpo .dsh-table th:first-child,
+.catalogo-cuerpo .dsh-table td:first-child { padding-left: 1rem; }
+.catalogo-cuerpo .dsh-table th:last-child,
+.catalogo-cuerpo .dsh-table td:last-child { padding-right: 1rem; }
+.catalogo-cuerpo .dsh-table tbody tr:last-child td { border-bottom: 0; }
+.catalogo-cuerpo [data-paginacion] { border-top: 1px solid #d9e0e7; padding-left: 1rem; padding-right: 1rem; }
+
+/* ===== Botones de las filas de un catálogo (estilo del prototipo) =====
+   Última columna: siempre pegada a la derecha y tan angosta como sus botones. Botones compactos con borde y solo
+   texto ("Editar", "Eliminar"…); el ícono se oculta aquí y se sigue viendo en otras pantallas. */
+.catalogo-cuerpo .dsh-table td:last-child:not([colspan]) { width: 1%; white-space: nowrap; text-align: right; }
+.catalogo-cuerpo .dsh-table td:last-child > .dsh-flex { justify-content: flex-end; gap: .25rem; flex-wrap: nowrap; }
+.catalogo-cuerpo .dsh-table td:last-child .dsh-btn {
+    background: #fff; color: #14212e; border: 1px solid #d9e0e7; border-radius: .375rem;
+    padding: .2rem .55rem; font-size: .78rem; font-weight: 600; line-height: 1.25; box-shadow: none; transform: none;
+    text-decoration: none;
+}
+.catalogo-cuerpo .dsh-table td:last-child .dsh-btn:not(.solo-icono) > i:first-child { display: none; }
+/* Acciones secundarias sin texto (p. ej. Contraseña, Afiliaciones): mismo botón, solo ícono; el nombre va en title */
+.catalogo-cuerpo .dsh-table td:last-child .dsh-btn.solo-icono { padding: .2rem .45rem; }
+.catalogo-cuerpo .dsh-table td:last-child .dsh-btn:hover { border-color: #c93c1e; color: #c93c1e; background: #fff; transform: none; box-shadow: none; }
+.catalogo-cuerpo .dsh-table td:last-child .dsh-btn.dsh-btn-danger:hover { border-color: #b93434; color: #b93434; background: #fdf3f3; }

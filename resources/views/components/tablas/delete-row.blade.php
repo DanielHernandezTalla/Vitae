@@ -5,7 +5,7 @@
     values (opcional, [['campo' => valor], ...] como inputs ocultos), label (opcional, qué se eliminará).
     Opcionales para rutas con varios parámetros o sin permiso propio:
     url (URL ya armada, en lugar de route + id) y permiso (permiso a validar, en lugar de route).
-    texto (opcional): texto junto al ícono, p. ej. texto="Eliminar".
+    texto (opcional): texto del botón (por defecto "Eliminar"; en la tabla de un catálogo se muestra sin ícono).
 --}}
 @php
     use App\Helpers\PermissionHelper;
@@ -30,9 +30,7 @@
         title="Eliminar"
     >
         <i class="bi bi-trash"></i>
-        @isset($texto)
-            {{ $texto }}
-        @endisset
+        <span>{{ $texto ?? 'Eliminar' }}</span>
     </button>
 @endif
 
