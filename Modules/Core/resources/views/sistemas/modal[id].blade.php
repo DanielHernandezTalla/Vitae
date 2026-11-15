@@ -1,4 +1,4 @@
-<x-modal
+<x-modal-ajax
     id="modalEditarSistema{{ $sistema->id }}"
     title="Modificar Sistema"
     icon="bi bi-hdd-network"
@@ -58,4 +58,4 @@
             @enderror
         </div>
     </div>
-</x-modal>
+</x-modal-ajax>

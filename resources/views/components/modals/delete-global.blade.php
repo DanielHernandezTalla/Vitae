@@ -132,11 +132,41 @@
             abrirModal();
         });
 
-        // Evitar doble envío y mostrar que se está procesando
-        formEliminar.addEventListener('submit', function() {
-            btnEliminar.disabled = true;
-            btnEliminar.querySelector('i').className = 'bi bi-arrow-repeat animate-spin me-1';
-            btnEliminar.querySelector('span').textContent = 'Eliminando…';
+        function estadoBoton(enviando) {
+            btnEliminar.disabled = enviando;
+            btnEliminar.querySelector('i').className = enviando ? 'bi bi-arrow-repeat animate-spin me-1' : 'bi bi-trash me-1';
+            btnEliminar.querySelector('span').textContent = enviando ? 'Eliminando…' : 'Eliminar';
+        }
+
+        // Evitar doble envío y mostrar que se está procesando.
+        // En un catálogo con regiones (catalogo-ajax.js) se elimina por fetch y solo se refresca la tabla;
+        // en otras pantallas el formulario se envía normal y recarga.
+        formEliminar.addEventListener('submit', async function(e) {
+            estadoBoton(true);
+            if (!window.hayCatalogoAjax?.()) return;
+
+            e.preventDefault();
+            try {
+                const respuesta = await fetch(this.action, {
+                    method: 'POST',
+                    body: new FormData(this),
+                    headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+                    credentials: 'same-origin',
+                });
+                const datos = await respuesta.json().catch(() => ({}));
+                estadoBoton(false);
+                if (respuesta.ok && datos.success !== false) {
+                    cerrarModal();
+                    showAlert('success', datos.message || 'Registro eliminado correctamente.');
+                    window.refrescarCatalogo();
+                } else {
+                    showAlert('error', datos.message || 'No se pudo eliminar el registro.');
+                }
+            } catch (error) {
+                console.error(error);
+                estadoBoton(false);
+                showAlert('error', 'Ocurrió un problema al eliminar. Intenta de nuevo.');
+            }
         });
 
         // Cerrar al hacer clic en el fondo

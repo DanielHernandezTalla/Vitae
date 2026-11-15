@@ -3,6 +3,8 @@ import './sin-autofocus-tactil';
 import './bootstrap';
 // Favoritos del usuario (Alpine.store('favoritos')): se registra antes de Alpine.start()
 import './favoritos';
+// Catálogos con AJAX (agregar, editar, eliminar, paginar y filtrar sin recargar): window.refrescarCatalogo
+import './catalogo-ajax';
 
 // Flowbite: solo desde aquí (sin CDN). Registra window.Modal, window.Dropdown, etc. y se
 // inicializa en window 'load', después de los DOMContentLoaded de x-modal-ajax / x-modal-editar.

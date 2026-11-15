@@ -1,5 +1,5 @@
 {{-- @if ($data->withQueryString()->lastPage() != 1)
-    <div class="section-min">
+    <div class="section-min" data-paginacion>
         {!! $data->withQueryString()->links('pagination::bootstrap-5') !!}
     </div>
 @endif --}}
@@ -13,7 +13,7 @@
 
 @if ($manual)
     @if ($maxPages > 1)
-        <nav class="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+        <nav class="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between" data-paginacion>
             <p class="m-0 text-xs text-gray-700">
                 Página <span class="font-medium">{{ $currentPage }}</span>
                 de <span class="font-medium">{{ $maxPages }}</span>
@@ -60,7 +60,7 @@
         </nav>
     @endif
 @elseif ($data && $data->hasPages())
-    <nav class="flex items-center justify-between px-4 py-3 sm:px-6">
+    <nav class="flex items-center justify-between px-4 py-3 sm:px-6" data-paginacion>
         {{-- Información de resultados --}}
         <div class="hidden sm:block">
             <p class="text-xs text-gray-700">

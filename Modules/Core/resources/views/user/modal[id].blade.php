@@ -5,7 +5,6 @@
     action="{{ route('datos.users.update', $user->id) }}"
     method="PUT"
     submitText="Guardar cambios"
-    :reload-on-success="true"
 >
     <div class="bg-white">
         {{-- Campo oculto para el ID y página --}}

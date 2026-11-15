@@ -13,7 +13,7 @@
     'opcionales' => null,
 ])
 
-<div class="rounded-xl border border-[#d9e0e7] bg-white shadow-sm" @if ($opcionales) x-data="filtrosOpcionales(@js($opcionales))" @endif>
+<div id="catalogo-filtros" data-catalogo-region class="rounded-xl border border-[#d9e0e7] bg-white shadow-sm" @if ($opcionales) x-data="filtrosOpcionales(@js($opcionales))" @endif>
     <div class="flex items-center gap-3 rounded-t-xl border-b border-[#d9e0e7] bg-[#f6f8fa] px-4 py-2">
         <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-sm text-white shadow-sm">
             <i class="bi bi-funnel"></i>
@@ -28,7 +28,7 @@
         @endif
     </div>
     {{-- .filtros-catalogo: estilo de los campos en resources/css/dashboard.css (igual que los filtros de reportes) --}}
-    <form action="{{ $action }}" method="GET" {{ $attributes->merge(['class' => 'filtros-catalogo m-0 rounded-b-2xl bg-gray-50/60 px-4 py-3']) }}>
+    <form action="{{ $action }}" method="GET" data-catalogo-filtros {{ $attributes->merge(['class' => 'filtros-catalogo m-0 rounded-b-2xl bg-gray-50/60 px-4 py-3']) }}>
         {{ $slot }}
     </form>
 </div>

@@ -166,11 +166,11 @@
                                 </td>
                                 <td>
                                     <div class="dsh-flex dsh-gap-2">
-                                        @if (in_array('datos.typepermissions.show', $permissions->toArray()))
+                                        @if (in_array('datos.typepermissions.update', $permissions->toArray()))
                                             <button
                                                 type="button"
                                                 class="dsh-btn dsh-btn-edit"
-                                                data-modal-toggle="modalEditarPantalla{{ $type->id }}"
+                                                data-abrir-modal="modalEditarPantalla{{ $type->id }}"
                                                 title="Editar pantalla"
                                             >
                                                 <i class="bi bi-pencil"></i>
@@ -201,9 +201,12 @@
     </x-catalogo.pagina>
 
     @include('core::typepermisos.modalcreate')
-    @foreach ($type_permissions as $type_permission)
-        @include('core::typepermisos.modal[id]')
-    @endforeach
+    {{-- Modales de las filas: se refrescan junto con la tabla (catalogo-ajax.js) --}}
+    <x-catalogo.modales>
+        @foreach ($type_permissions as $type_permission)
+            @include('core::typepermisos.modal[id]')
+        @endforeach
+    </x-catalogo.modales>
 
     <script>
         document.addEventListener('DOMContentLoaded', function() {

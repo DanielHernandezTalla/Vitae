@@ -166,7 +166,7 @@
                                                 type="button"
                                                 class="dsh-btn dsh-btn-edit"
                                                 {{-- data-modal-target="modalEditarUsuario{{ $user->id }}" --}}
-                                                data-modal-toggle="modalEditarUsuario{{ $user->id }}"
+                                                data-abrir-modal="modalEditarUsuario{{ $user->id }}"
                                                 title="Editar"
                                             >
                                                 <i class="bi bi-pencil"></i>
@@ -175,7 +175,7 @@
                                         @if (in_array('datos.users.password', $permissions->toArray()))
                                             <button
                                                 class="dsh-btn dsh-btn-amber"
-                                                data-modal-toggle="modalcambiarcontraseña{{ $user->id }}"
+                                                data-abrir-modal="modalcambiarcontraseña{{ $user->id }}"
                                                 title="Cambiar contraseña"
                                             >
                                                 <i class="bi bi-person-lock"></i>
@@ -204,7 +204,7 @@
                                                 <button
                                                     type="button"
                                                     class="dsh-btn dsh-btn-danger"
-                                                    data-modal-toggle="modalEstadoUsuario{{ $user->id }}"
+                                                    data-abrir-modal="modalEstadoUsuario{{ $user->id }}"
                                                     title="Dar de baja"
                                                 >
                                                     <i class="bi bi-person-x"></i>
@@ -213,7 +213,7 @@
                                                 <button
                                                     type="button"
                                                     class="dsh-btn dsh-btn-view"
-                                                    data-modal-toggle="modalEstadoUsuario{{ $user->id }}"
+                                                    data-abrir-modal="modalEstadoUsuario{{ $user->id }}"
                                                     title="Reactivar"
                                                 >
                                                     <i class="bi bi-person-check"></i>
@@ -242,11 +242,14 @@
     @if (in_array('datos.users.update', $permissions->toArray()))
         @include('core::user.modalafiliaciones')
     @endif
-    @foreach ($users as $user)
-        @include('core::user.modal[id]')
-        @include('core::user.modalcambiarcontraseña')
-        @if (in_array('datos.users.destroy', $permissions->toArray()))
-            @include('core::user.modalestado')
-        @endif
-    @endforeach
+    {{-- Modales de las filas: se refrescan junto con la tabla (catalogo-ajax.js) --}}
+    <x-catalogo.modales>
+        @foreach ($users as $user)
+            @include('core::user.modal[id]')
+            @include('core::user.modalcambiarcontraseña')
+            @if (in_array('datos.users.destroy', $permissions->toArray()))
+                @include('core::user.modalestado')
+            @endif
+        @endforeach
+    </x-catalogo.modales>
 </x-app-module-layout>

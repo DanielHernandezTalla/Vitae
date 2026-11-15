@@ -4,7 +4,6 @@
     icon="bi bi-person-plus"
     action="{{ route('datos.users.store') }}"
     method="POST"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">

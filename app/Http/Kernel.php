@@ -39,6 +39,8 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
             \App\Http\Middleware\CerrarSesionInactivos::class,
+            // Catálogos con AJAX: redirect con mensaje -> JSON cuando el formulario se envió por fetch
+            \App\Http\Middleware\RespuestaAjax::class,
         ],
 
         'api' => [

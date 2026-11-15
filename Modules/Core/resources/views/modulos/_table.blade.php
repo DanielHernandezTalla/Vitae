@@ -58,7 +58,7 @@
                     </td>
                     <td>
                         <div class="dsh-flex dsh-gap-2">
-                            @if (in_array('datos.modulos.show', $userPermissions->toArray()))
+                            @if (in_array('datos.modulos.update', $userPermissions->toArray()))
                                 <button
                                     type="button"
                                     class="dsh-btn dsh-btn-edit"

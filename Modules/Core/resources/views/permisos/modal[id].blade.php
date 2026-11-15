@@ -18,7 +18,6 @@
     icon="bi bi-calendar-event"
     action="{{ route('datos.permissions.update', $permission->id) }}"
     method="PUT"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">

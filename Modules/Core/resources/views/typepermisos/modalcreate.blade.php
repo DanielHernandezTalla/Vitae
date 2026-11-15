@@ -4,7 +4,6 @@
     icon="bi bi-window-stack"
     action="{{ route('datos.typepermissions.store') }}"
     method="POST"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">

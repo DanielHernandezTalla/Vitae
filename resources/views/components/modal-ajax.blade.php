@@ -9,6 +9,7 @@
     'headerGradient' => 'from-mtiss-600 to-mtiss-700',
     'submitText' => 'Guardar',
     'submitIcon' => 'bi bi-check-lg',
+    'submitClass' => 'dsh-btn-primary',
     'cancelText' => 'Cancelar',
     'cancelIcon' => 'bi bi-x-lg',
     'showCloseButton' => false,
@@ -32,10 +33,10 @@
         <div class="relative overflow-hidden rounded-2xl bg-transparent shadow-2xl ring-1 ring-black/5">
             <!-- Header -->
             <div class="{{ $headerGradient }} relative overflow-hidden bg-gradient-to-r px-4 pb-4 pt-3">
-                {{-- Toques sutiles: círculos decorativos y línea de acento índigo → Kowi (como el hero del inicio) --}}
+                {{-- Toques sutiles: círculos decorativos y línea de acento --}}
                 <span class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/10" aria-hidden="true"></span>
                 <span class="pointer-events-none absolute -bottom-12 right-20 h-20 w-20 rounded-full bg-white/10" aria-hidden="true"></span>
-                <span class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-300/70 via-blue-200/60 to-kowi-400" aria-hidden="true"></span>
+                <span class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-white/40 via-white/20 to-mtiss-300" aria-hidden="true"></span>
 
                 <h5 class="relative mb-0 text-lg font-semibold text-white">
                     <div class="flex items-center gap-3 pb-1">
@@ -97,7 +98,7 @@
                             </button>
                             <button
                                 type="submit"
-                                class="dsh-btn dsh-btn-primary submit-btn"
+                                class="dsh-btn {{ $submitClass }} submit-btn"
                             >
                                 <i class="{{ $submitIcon }}"></i>
                                 <span class="btn-text">{{ $submitText }}</span>
@@ -119,23 +120,25 @@
             // Se declara la variable fuera para mantener el scope accesible
             window.modalesAjaxInstancias = window.modalesAjaxInstancias || {};
 
-            document.addEventListener('DOMContentLoaded', function() {
-                // Inicializar todos los modales AJAX (Flowbite)
-                document.querySelectorAll('.modal-ajax-generico').forEach(modalEl => {
-                    const modalId = modalEl.id;
-
-                    if (typeof Modal !== 'undefined') {
-                        window.modalesAjaxInstancias[modalId] = new Modal(modalEl, {
-                            placement: 'center',
-                            backdrop: 'dynamic',
-                            backdropClasses: 'bg-gray-900/75 fixed inset-0 z-40',
-                            closable: true,
-                            onHide: () => {
-                                if (document.activeElement) document.activeElement.blur();
-                            }
-                        });
-                    }
+            // Crea la instancia de Flowbite de cada modal AJAX dentro de raiz (también los que llegan al refrescar
+            // un catálogo: catalogo-ajax.js la llama con cada región nueva). override: reemplaza la del mismo id.
+            window.inicializarModalesAjax = function(raiz = document) {
+                if (typeof Modal === 'undefined') return;
+                raiz.querySelectorAll('.modal-ajax-generico').forEach(modalEl => {
+                    window.modalesAjaxInstancias[modalEl.id] = new Modal(modalEl, {
+                        placement: 'center',
+                        backdrop: 'dynamic',
+                        backdropClasses: 'bg-gray-900/75 fixed inset-0 z-40',
+                        closable: true,
+                        onHide: () => {
+                            if (document.activeElement) document.activeElement.blur();
+                        }
+                    }, { id: modalEl.id, override: true });
                 });
+            };
+
+            document.addEventListener('DOMContentLoaded', function() {
+                window.inicializarModalesAjax(document);
 
                 // Delegación de eventos para formularios AJAX
                 document.addEventListener('submit', function(e) {
@@ -210,8 +213,9 @@
                                 data = await response.text();
                             }
 
+                            // Algunos controladores responden 200 con success: false (p. ej. "tiene registros asignados")
                             return {
-                                ok: response.ok,
+                                ok: response.ok && data?.success !== false,
                                 status: response.status,
                                 data
                             };
@@ -230,13 +234,14 @@
                                 showAlert(result.data?.tipo || 'success', result.data?.message ||
                                     'El registro se ha guardado correctamente.');
 
+                                const redirectUrl = form.getAttribute('data-redirect');
                                 if (form.getAttribute('data-reload-on-success') === 'true') {
                                     setTimeout(() => window.location.reload(), 1500);
-                                }
-
-                                const redirectUrl = form.getAttribute('data-redirect');
-                                if (redirectUrl) {
+                                } else if (redirectUrl) {
                                     setTimeout(() => window.location.href = redirectUrl, 1000);
+                                } else if (window.hayCatalogoAjax?.()) {
+                                    // Catálogo: solo se refrescan la tabla, el paginado y los modales de las filas
+                                    window.refrescarCatalogo();
                                 }
 
                                 // Ejecutar callback si existe
@@ -245,8 +250,11 @@
                                     window[callbackName](result.data);
                                 }
                             } else {
-                                if (result.data?.errors) {
+                                if (result.data?.errors && Object.keys(result.data.errors).length) {
                                     showFieldErrors(form, result.data.errors);
+                                    if (result.status !== 422 || result.data?.message) {
+                                        showAlert('error', result.data.message || 'Revisa los campos marcados.');
+                                    }
                                 } else {
                                     showAlert('error', result.data?.message ||
                                         'Ocurrió un error al guardar.');

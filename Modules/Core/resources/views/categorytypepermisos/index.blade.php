@@ -114,11 +114,11 @@
                                 </td>
                                 <td>
                                     <div class="dsh-flex dsh-gap-2">
-                                        @if (in_array('datos.categorytypepermissions.show', $permissions->toArray()))
+                                        @if (in_array('datos.categorytypepermissions.update', $permissions->toArray()))
                                             <button
                                                 type="button"
                                                 class="dsh-btn dsh-btn-edit"
-                                                data-modal-toggle="modalEditarCategoria{{ $type->id }}"
+                                                data-abrir-modal="modalEditarCategoria{{ $type->id }}"
                                                 title="Editar categoría"
                                             >
                                                 <i class="bi bi-pencil"></i>
@@ -149,7 +149,10 @@
     </x-catalogo.pagina>
 
     @include('core::categorytypepermisos.modalcreate')
-    @foreach ($type_permissions as $type_permission)
-        @include('core::categorytypepermisos.modal[id]')
-    @endforeach
+    {{-- Modales de las filas: se refrescan junto con la tabla (catalogo-ajax.js) --}}
+    <x-catalogo.modales>
+        @foreach ($type_permissions as $type_permission)
+            @include('core::categorytypepermisos.modal[id]')
+        @endforeach
+    </x-catalogo.modales>
 </x-app-module-layout>

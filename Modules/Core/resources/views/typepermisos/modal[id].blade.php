@@ -11,7 +11,6 @@
     method="PUT"
     submitText="Guardar cambios"
     submitIcon="bi bi-check-lg"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">

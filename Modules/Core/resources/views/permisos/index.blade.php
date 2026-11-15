@@ -127,11 +127,11 @@
                                 </td>
                                 <td>
                                     <div class="dsh-flex dsh-gap-2">
-                                        @if (in_array('datos.permissions.show', $userPermissions->toArray()))
+                                        @if (in_array('datos.permissions.update', $userPermissions->toArray()))
                                             <button
                                                 type="button"
                                                 class="dsh-btn dsh-btn-edit"
-                                                data-modal-toggle="modalEditarEvento{{ $item->id }}"
+                                                data-abrir-modal="modalEditarEvento{{ $item->id }}"
                                                 title="Editar permiso"
                                             >
                                                 <i class="bi bi-pencil"></i>
@@ -162,9 +162,12 @@
     </x-catalogo.pagina>
 
     @include('core::permisos.modalcreate')
-    @foreach ($permissions as $permission)
-        @include('core::permisos.modal[id]')
-    @endforeach
+    {{-- Modales de las filas: se refrescan junto con la tabla (catalogo-ajax.js) --}}
+    <x-catalogo.modales>
+        @foreach ($permissions as $permission)
+            @include('core::permisos.modal[id]')
+        @endforeach
+    </x-catalogo.modales>
 
     <script>
     document.addEventListener('DOMContentLoaded', function() {

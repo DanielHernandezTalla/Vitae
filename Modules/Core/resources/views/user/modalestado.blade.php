@@ -1,6 +1,6 @@
 {{-- Dar de baja (se desactiva, no se borra) o reactivar a un usuario --}}
 @if ($user->activo)
-    <x-modal
+    <x-modal-ajax
         id="modalEstadoUsuario{{ $user->id }}"
         title="Dar de baja"
         icon="bi bi-person-x"
@@ -19,9 +19,9 @@
             <li>No se borra: conserva sus roles e historial (en el chat aparece como inactivo).</li>
             <li>Se puede reactivar después desde el filtro "Dados de baja".</li>
         </ul>
-    </x-modal>
+    </x-modal-ajax>
 @else
-    <x-modal
+    <x-modal-ajax
         id="modalEstadoUsuario{{ $user->id }}"
         title="Reactivar usuario"
         icon="bi bi-person-check"
@@ -35,5 +35,5 @@
             ¿Reactivar a <span class="font-semibold">{{ $user->name }}</span> ({{ $user->email }})?
             Podrá volver a iniciar sesión con sus mismos roles.
         </p>
-    </x-modal>
+    </x-modal-ajax>
 @endif

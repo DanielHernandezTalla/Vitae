@@ -4,7 +4,6 @@
     icon="bi bi-box"
     action="{{ route('datos.modulos.store') }}"
     method="POST"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">

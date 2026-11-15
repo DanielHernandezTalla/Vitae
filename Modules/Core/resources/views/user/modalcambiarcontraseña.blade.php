@@ -4,7 +4,6 @@
     icon="bi bi-person-lock"
     action="{{ route('datos.users.password', $user->id) }}"
     method="PUT"
-    :reload-on-success="true"
 >
     <div class="bg-white">
         <!-- Contraseña -->

@@ -4,7 +4,6 @@
     icon="bi bi-calendar-event"
     action="{{ route('datos.permissions.store') }}"
     method="POST"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">

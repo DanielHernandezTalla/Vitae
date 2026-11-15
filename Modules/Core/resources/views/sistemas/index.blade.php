@@ -62,11 +62,11 @@
                                 </td>
                                 <td>
                                     <div class="dsh-flex dsh-gap-2">
-                                        @if (in_array('datos.sistemas.show', $permissions->toArray()))
+                                        @if (in_array('datos.sistemas.update', $permissions->toArray()))
                                             <button
                                                 type="button"
                                                 class="dsh-btn dsh-btn-edit"
-                                                data-modal-toggle="modalEditarSistema{{ $item->id }}"
+                                                data-abrir-modal="modalEditarSistema{{ $item->id }}"
                                                 title="Editar"
                                             >
                                                 <i class="bi bi-pencil"></i>
@@ -97,7 +97,10 @@
     </x-catalogo.pagina>
 
     @include('core::sistemas.modalcreate')
-    @foreach ($sistemas as $sistema)
-        @include('core::sistemas.modal[id]')
-    @endforeach
+    {{-- Modales de las filas: se refrescan junto con la tabla (catalogo-ajax.js) --}}
+    <x-catalogo.modales>
+        @foreach ($sistemas as $sistema)
+            @include('core::sistemas.modal[id]')
+        @endforeach
+    </x-catalogo.modales>
 </x-app-module-layout>

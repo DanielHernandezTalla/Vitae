@@ -4,7 +4,6 @@
     icon="bi bi-person-badge"
     action="{{ route('datos.roles.store') }}"
     method="POST"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">

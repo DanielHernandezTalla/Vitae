@@ -4,7 +4,6 @@
     icon="bi bi-hdd-network"
     action="{{ route('datos.sistemas.store') }}"
     method="POST"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">

@@ -143,6 +143,8 @@
                                         cerrarModalEditarId(parentModalId);
                                         showAlert('success', data.message ||
                                             'El registro se ha guardado correctamente.');
+                                        // Catálogo con regiones: refrescar solo la tabla
+                                        if (!(data.html && containerTarget)) window.refrescarCatalogo?.();
                                     } else {
                                         // Manejar errores de validación
                                         if (data.errors) {

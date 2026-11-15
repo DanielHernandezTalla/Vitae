@@ -4,7 +4,6 @@
     icon="bi bi-collection"
     action="{{ route('datos.categorytypepermissions.store') }}"
     method="POST"
-    :reload-on-success="true"
 >
     <!-- Body -->
     <div class="bg-white">
