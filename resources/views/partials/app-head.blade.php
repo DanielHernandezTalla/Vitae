@@ -11,17 +11,18 @@
 <link rel="icon" href="{{ asset($carpetaApp . 'favicon.ico') . $versionApp }}" sizes="32x32">
 <link rel="icon" href="{{ asset($carpetaApp . 'favicon.svg') . $versionApp }}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{{ asset($carpetaApp . 'apple-touch-icon.png') . $versionApp }}">
-<link rel="manifest" href="{{ asset('apps/' . ($pwa ?? 'gsk') . '.manifest.json') . $versionApp }}">
+<link rel="manifest" href="{{ '/apps/' . ($pwa ?? 'gsk') . '.manifest.json' . $versionApp }}">
 <meta name="theme-color" content="{{ $datosApp['tema'] }}">
 {{-- iPhone: al agregarla a la pantalla de inicio abre como app, con este nombre --}}
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="{{ $datosApp['corto'] }}">
 @if ($datosApp['sw'])
-    {{-- Service worker de la app (requiere HTTPS o localhost), limitado a su alcance --}}
+    {{-- Service worker de la app (requiere HTTPS o localhost), limitado a su alcance. Ruta relativa al sitio, no
+         asset(): si APP_URL apunta a otro host o puerto, el navegador rechaza un service worker de otro origen. --}}
     <script>
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => navigator.serviceWorker.register(@js(asset($datosApp['sw'])), { scope: @js($datosApp['alcance']) }).catch(() => {}));
+            window.addEventListener('load', () => navigator.serviceWorker.register(@js('/' . ltrim($datosApp['sw'], '/')), { scope: @js($datosApp['alcance']) }).catch(() => {}));
         }
     </script>
 @endif

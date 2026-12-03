@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-MX">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#1e293b">
-    <title>Sin conexión - ERP MTISS</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#172033">
+    <title>Sin conexión · Vitae</title>
     <style>
         * { box-sizing: border-box; }
         body {
@@ -13,35 +13,38 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 16px;
-            background: #1e293b;
-            color: #e2e8f0;
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            padding: 24px 16px;
+            background: #172033 url('/images/brand/vitae-noche.svg') center / cover no-repeat;
+            color: #E6EBF3;
+            font-family: "Nunito Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
             text-align: center;
         }
-        .caja { max-width: 360px; }
-        img { width: 72px; height: 72px; margin-bottom: 20px; }
-        h1 { margin: 0 0 8px; font-size: 20px; color: #fff; }
-        p { margin: 0 0 24px; font-size: 14px; line-height: 1.5; color: #94a3b8; }
+        .caja { max-width: 340px; }
+        img { width: 72px; height: 72px; margin-bottom: 20px; border-radius: 18px; }
+        h1 { margin: 0 0 8px; font-size: 24px; color: #fff; letter-spacing: .01em; }
+        p { margin: 0 0 24px; font-size: 15px; line-height: 1.5; color: #98A3B8; }
         button {
+            min-height: 48px;
             border: 0;
-            border-radius: 6px;
-            padding: 10px 20px;
-            background: #4338ca;
-            color: #fff;
-            font-size: 14px;
-            font-weight: 600;
+            border-radius: 999px;
+            padding: 12px 28px;
+            background: #E5A93B;
+            color: #1E2A44;
+            font: inherit;
+            font-size: 15px;
+            font-weight: 800;
             cursor: pointer;
         }
-        button:hover { background: #3730a3; }
+        button:hover { background: #F0BC55; }
+        button:focus-visible { outline: 3px solid #F0BC55; outline-offset: 3px; }
     </style>
 </head>
 <body>
-    <div class="caja">
-        <img src="/images/brand/mtiss-mark.svg" alt="ERP MTISS">
+    <main class="caja">
+        <img src="/images/brand/vitae-icon.svg" alt="Vitae">
         <h1>Sin conexión</h1>
-        <p>No se pudo conectar con el servidor de ERP MTISS. Revisa tu conexión a la red o VPN e intenta de nuevo.</p>
+        <p>Vitae necesita internet para traer tu día. Revisa tu conexión y vuelve a intentarlo; lo que ya guardaste sigue a salvo.</p>
         <button type="button" onclick="location.reload()">Reintentar</button>
-    </div>
+    </main>
 </body>
 </html>

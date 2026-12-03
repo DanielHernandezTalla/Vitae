@@ -113,6 +113,10 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - **Patrón de módulo (Tareas es el modelo):** servicio en `Modules/<M>/Services` (reglas y forma JSON), Form Request en
   `Http/Requests`, Policy registrada con `Gate::policy` en el ServiceProvider (`App\Policies\DuenoPolicy` sirve para cualquier modelo con `user_id`), controlador que responde
   JSON con `wantsJson()` y redirige si no, y tests de feature con el aislamiento entre usuarios. Formularios funcionan sin JS (POST y redirect); Alpine los intercepta.
+- **Hoy:** `Modules\Vitae\Services\Hoy` arma los bloques (null sin permiso) para la vista y para `GET /` con JSON;
+  `resources/js/vitae/hoy.js` (`hoyApp`) los actualiza sin recargar y los vuelve a pedir al regresar a la app.
+- **PWA:** manifest e íconos de `npm run iconos` (`resources/brand/apps.json`, clave `gsk`); `public/sw.js` a mano (páginas
+  del servidor con `offline.html` sin red; `/build/`, `/images/`, `/fonts/` de caché). Al cambiarlo, sube `VERSION`.
 - **Sin CDN:** todo desde npm vía Vite; nada de `<script src="https://…">` ni Google Fonts.
 - Las pantallas heredadas del Core (administración) conservan sus componentes; la paleta `indigo`/`grafito` de
   `tailwind.config.js` ahora es el marino de Vitae.

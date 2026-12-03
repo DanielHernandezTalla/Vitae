@@ -102,3 +102,27 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   23:59, pero con corridas cada 5 minutos la ventana 23:55–23:59 asegura que se tome).
 - **Pantallas en el menú:** Inversiones (`finanzas.plazos`) y Acciones (`finanzas.acciones`) en
   `03_finanzas_fase4b.sql`. Capturar precios (`finanzas.precios`) se abre desde Acciones, sin entrada propia.
+
+## Fase 5 · Hoy y PWA
+
+- **Datos de Hoy:** `Modules\Vitae\Services\Hoy` arma cada bloque solo si el usuario tiene el permiso del módulo (si no,
+  el bloque es `null` y la página ni siquiera incluye sus rutas). `GET /` con JSON regresa lo mismo.
+- **Rutina del momento:** el bloque sale de `RoutineBoard::bloqueDelMomento` (Mañana hasta las 12:00, Durante el día
+  hasta las 19:00, Noche después), igual que en la rutina; el encabezado usa sol o luna con otra regla (sol de 5:00 a
+  19:00), así que a la 1:00 se ve la luna con el bloque Mañana. Debajo, el avance de toda la rutina del día.
+- **Lo que sigue (Mi semana):** actividades de hoy planeadas que aún no terminan (o sin hora), máximo 4; la que está
+  pasando se marca "Ahora". Lo hecho u omitido no se muestra. En escritorio va en la columna derecha, como en el diseño.
+- **Pendientes:** atrasados, de hoy y sin fecha, en ese orden y con la prioridad de Tareas; máximo 7. El campo agrega
+  con fecha de hoy. Completar deja ver la palomita y quita la fila, con Deshacer.
+- **Finanzas:** gastado hoy, patrimonio neto, inversiones por liquidar, intereses por cobrar y pagos de tarjeta de los
+  próximos 10 días (en rojo a 3 días o menos).
+- **Sin recargar:** cada acción es optimista; además, al volver a la app después de 5 minutos se piden los datos de
+  nuevo, y si cambió el día (la PWA abierta desde ayer) la página se recarga.
+- **Service worker:** las páginas siempre del servidor (con `offline.html` sin red); CSS, JS, fuentes e íconos de
+  `/build/`, `/images/` y `/fonts/` de la caché primero. Nada de AJAX ni datos personales en la caché. Se registra con
+  ruta relativa (`/sw.js`), no con `asset()`: con `APP_URL` en otro puerto el navegador lo rechazaba ("An unknown error
+  occurred when fetching the script").
+- **Manifest:** se conserva el que genera `npm run iconos` (`/apps/gsk.manifest.json`, `display: standalone`, íconos de
+  192 y 512, maskable y `apple-touch-icon` de 180) en vez de un `manifest.webmanifest` aparte.
+- Pendiente de Daniel: la prueba de instalación en el celular (requiere HTTPS en el servidor) y medir la carga de Hoy
+  con un año de datos.

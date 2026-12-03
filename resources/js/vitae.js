@@ -11,6 +11,7 @@ import { tareasApp } from './vitae/tareas';
 import { rutinaApp, rutinaSemanaApp } from './vitae/rutina';
 import { semanaApp, plantillaApp } from './vitae/semana';
 import { diarioApp } from './vitae/diario';
+import { hoyApp } from './vitae/hoy';
 import { capturaDinero, cuentaForm, dinero, avisoTrasRecargar, mostrarAvisoPendiente } from './vitae/finanzas';
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
@@ -131,6 +132,7 @@ Alpine.data('rutinaSemanaApp', rutinaSemanaApp);
 Alpine.data('semanaApp', semanaApp);
 Alpine.data('plantillaApp', plantillaApp);
 Alpine.data('diarioApp', diarioApp);
+Alpine.data('hoyApp', hoyApp);
 Alpine.data('capturaDinero', capturaDinero);
 Alpine.data('cuentaForm', cuentaForm);
 

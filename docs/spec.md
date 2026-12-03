@@ -80,8 +80,8 @@ Resume el día actual en la zona horaria del usuario, en este orden:
 4. **Pendientes:** atrasados (en rojo), los de hoy y los sin fecha; máximo 7, con enlace "Ver todos". Campo para agregar uno con fecha de hoy.
 5. **Finanzas:** gastado hoy, patrimonio neto, inversiones por liquidar y pagos de tarjeta próximos.
 
-- [ ] Todo se calcula con la fecha local del usuario, no la del servidor
-- [ ] Cada bloque se actualiza sin recargar la página
+- [x] Todo se calcula con la fecha local del usuario, no la del servidor
+- [x] Cada bloque se actualiza sin recargar la página
 - [ ] Carga en menos de 1 segundo con 1 año de datos
 
 ### Tareas
@@ -664,7 +664,7 @@ Son 7 fases para tener la v1 en producción hacia el 28 de diciembre, usarla y a
 
 **Fase 5 — Hoy, PWA y despliegue (23, 26 y 27 de diciembre)**
 
-- [ ] Pantalla Hoy completa
+- [x] Pantalla Hoy completa
 - [ ] Manifest, íconos, service worker y prueba de instalación en tu celular
 - [ ] Servidor, HTTPS, cron, respaldos y una restauración de prueba
 - [ ] Asignarte el rol con los 5 permisos y probar un usuario con permisos limitados
