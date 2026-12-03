@@ -10,6 +10,7 @@ import Alpine from 'alpinejs';
 import { tareasApp } from './vitae/tareas';
 import { rutinaApp, rutinaSemanaApp } from './vitae/rutina';
 import { semanaApp, plantillaApp } from './vitae/semana';
+import { diarioApp } from './vitae/diario';
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
@@ -128,3 +129,4 @@ Alpine.data('rutinaApp', rutinaApp);
 Alpine.data('rutinaSemanaApp', rutinaSemanaApp);
 Alpine.data('semanaApp', semanaApp);
 Alpine.data('plantillaApp', plantillaApp);
+Alpine.data('diarioApp', diarioApp);

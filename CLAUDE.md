@@ -88,7 +88,7 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
   distintos por lugar: Constelación (encabezados), Órbitas (Hoy), Puntos de la semana (vacíos), amanecer (login) y
   noche (errores).
 - **Componentes Vitae:** `x-bottom-sheet` (hoja inferior en celular, modal en escritorio; abrir con
-  `$dispatch('hoja:abrir', 'nombre')`), `x-destello`, `x-estado-vacio` (`ilustracion` para pantallas completas). Pendientes por fase: `x-mood-picker`,
+  `$dispatch('hoja:abrir', 'nombre')`), `x-destello`, `x-estado-vacio` (`ilustracion` para pantallas completas). Pendientes por fase: <x-mood-picker> (ya hecho), 
   `x-task-row`, `x-habit-week`, `x-money`, aviso con "Deshacer".
 - **Colores** como variables CSS en `resources/css/app.css`, conectadas a Tailwind: `ink`, `muted`, `canvas` (el `bg`
   del diseño), `surface`, `soft`, `gold`, `gain`, `loss` (con opacidad: `bg-gold/20`). Modo oscuro por clase (`dark`),
@@ -105,7 +105,7 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
   (p. ej. `tareasApp`), importado y registrado en `vitae.js`: los datos llegan del servidor como JSON (`@js`) y cada
   cambio es optimista (se ve al instante, se revierte con aviso si el servidor falla).
 - **Patrón de módulo (Tareas es el modelo):** servicio en `Modules/<M>/Services` (reglas y forma JSON), Form Request en
-  `Http/Requests`, Policy registrada con `Gate::policy` en el ServiceProvider (`AppPoliciesDuenoPolicy` sirve para cualquier modelo con `user_id`), controlador que responde
+  `Http/Requests`, Policy registrada con `Gate::policy` en el ServiceProvider (`App\Policies\DuenoPolicy` sirve para cualquier modelo con `user_id`), controlador que responde
   JSON con `wantsJson()` y redirige si no, y tests de feature con el aislamiento entre usuarios. Formularios funcionan sin JS (POST y redirect); Alpine los intercepta.
 - **Sin CDN:** todo desde npm vía Vite; nada de `<script src="https://…">` ni Google Fonts.
 - Las pantallas heredadas del Core (administración) conservan sus componentes; la paleta `indigo`/`grafito` de

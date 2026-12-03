@@ -32,3 +32,16 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   `php artisan vitae:cargar-anexo <correo>` (repetible: no toca lo que el usuario ya tenga).
 - **Policy compartida:** los modelos con `user_id` usan `App\Policies\DuenoPolicy` (dueño = puede), registrada por
   modelo en cada módulo. `TaskPolicy` se queda como estaba.
+
+## Fase 3 · Diario
+
+- **Guardado parcial:** `PUT /diario/{fecha}` guarda solo lo que llega (`mood` y/o `body`); así Hoy podrá guardar el
+  ánimo sin tocar el texto. Sin ánimo ni texto, la entrada se borra.
+- **Lista de entradas** al lado del editor (debajo en celular), de 20 en 20 con "Ver más antiguas"; la búsqueda por
+  fecha es un selector de fecha que lleva a ese día.
+- **Tira de ánimo:** cuadrícula de 7 × 4 con los últimos 28 días hasta hoy; un punto indica que ese día escribiste.
+- **Ánimo con caritas** propias en SVG con los colores de la escala (`<x-mood-picker>`), reutilizable en Hoy.
+- **Salir con algo pendiente:** los enlaces de la página esperan el guardado; al cerrar la pestaña se manda con
+  `keepalive`.
+- **Fechas inválidas en la URL** (2026-13-01) dan 404 en Diario, Rutina semanal y Mi semana (`UserClock::deRuta`).
+- **Mi semana** muestra un punto con el color del ánimo del diario de cada día (si tienes el permiso de Diario).

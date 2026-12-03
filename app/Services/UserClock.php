@@ -73,6 +73,18 @@ class UserClock
         return CarbonImmutable::parse($dia, $this->timezone())->startOfDay();
     }
 
+    /** Para fechas que llegan en la URL: Y-m-d de verdad (no 2026-13-01). Si no, 404. */
+    public function deRuta(?string $fecha): ?CarbonImmutable
+    {
+        if ($fecha === null) {
+            return null;
+        }
+        $partes = explode('-', $fecha);
+        abort_unless(count($partes) === 3 && checkdate((int) $partes[1], (int) $partes[2], (int) $partes[0]), 404);
+
+        return $this->parse($fecha);
+    }
+
     /** Un instante (p. ej. completed_at, guardado en UTC) en la hora local del usuario. */
     public function local(DateTimeInterface $instante): CarbonImmutable
     {

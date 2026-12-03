@@ -45,7 +45,7 @@ class RoutineController extends Controller
     public function week(?string $monday = null): View|RedirectResponse
     {
         $reloj = $this->rutina->reloj();
-        $lunes = $reloj->mondayOf($monday);
+        $lunes = $reloj->mondayOf($reloj->deRuta($monday));
         if ($monday !== null && $monday !== $lunes->toDateString()) {
             return redirect()->route('rutina.semana', $lunes->toDateString());
         }

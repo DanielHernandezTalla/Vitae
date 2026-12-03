@@ -46,7 +46,10 @@
 
             <section class="v-tarjeta mt-4 !p-0">
                 <header class="flex items-center justify-between gap-3 px-[18px] pb-2 pt-[18px]">
-                    <span class="v-etiqueta" x-text="diaSel.largo"></span>
+                    <span class="flex items-center gap-2">
+                        <span class="v-etiqueta" x-text="diaSel.largo"></span>
+                        <span x-show="colorAnimo(dia)" class="h-2.5 w-2.5 rounded-full" :style="`background: ${colorAnimo(dia)}`" title="Ánimo del diario"></span>
+                    </span>
                     <span x-show="avanceDe(dia) !== null && avanceDe(dia) !== undefined" class="flex items-center gap-1 text-sm font-bold text-muted">
                         <x-lucide-sun class="h-4 w-4" /> <span class="cifra" x-text="avanceDe(dia) + '%'"></span>
                     </span>
@@ -106,6 +109,7 @@
                                 <span class="block text-xs font-extrabold uppercase tracking-wider text-muted" x-text="d.corto"></span>
                                 <span class="mt-1 inline-flex h-7 min-w-[28px] items-center justify-center rounded-full px-1.5 text-base font-extrabold"
                                     :class="d.fecha === hoy ? 'bg-ink text-surface' : 'text-ink'" x-text="d.numero"></span>
+                                <span x-show="colorAnimo(d.fecha)" class="mx-auto mt-1 block h-2 w-2 rounded-full" :style="`background: ${colorAnimo(d.fecha)}`" title="Ánimo del diario"></span>
                             </th>
                         </template>
                     </tr>

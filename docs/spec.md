@@ -144,9 +144,9 @@ Es tu hoja "Mi semana organizada" dentro de la app: un calendario de lunes a dom
 - **Lista** de entradas anteriores con un extracto de 120 caracteres; búsqueda por fecha.
 - **Privacidad:** el texto se guarda cifrado en la base (cast `encrypted` de Laravel).
 
-* [ ] Escribir, salir y volver conserva el texto
-* [ ] Si se borran el texto y el ánimo, la entrada se elimina
-* [ ] El texto no se puede leer directamente en la base de datos
+* [x] Escribir, salir y volver conserva el texto
+* [x] Si se borran el texto y el ánimo, la entrada se elimina
+* [x] El texto no se puede leer directamente en la base de datos
 
 ### Finanzas y patrimonio
 
@@ -641,9 +641,9 @@ Son 7 fases para tener la v1 en producción hacia el 28 de diciembre, usarla y a
 
 **Fase 3 — Diario (13 y 14 de diciembre)**
 
-- [ ] Editor con autoguardado, ánimo y navegación por días
-- [ ] Cast `encrypted` en `body`
-- [ ] Tira de ánimo de 28 días y lista de entradas anteriores
+- [x] Editor con autoguardado, ánimo y navegación por días
+- [x] Cast `encrypted` en `body`
+- [x] Tira de ánimo de 28 días y lista de entradas anteriores
 
 **Fase 4a — Cuentas y movimientos (15 al 18 de diciembre)**
 

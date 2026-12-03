@@ -46,10 +46,16 @@ export function semanaApp(d) {
         dia: d.dia,
         avance: d.avance,
         tareas: d.tareas,
+        animo: d.animo,
         base: d.base,
         form: null,
         guardando: false,
         confirmando: false,
+
+        /** Color del ánimo del diario ese día (null si no hay o no tiene Diario). */
+        colorAnimo(fecha) {
+            return this.animo?.[fecha] ?? null;
+        },
 
         get diaSel() {
             return this.dias.find((x) => x.fecha === this.dia) ?? this.dias[0];

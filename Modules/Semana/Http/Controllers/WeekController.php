@@ -7,6 +7,7 @@ use App\Support\DiasSemana;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Modules\Diario\Entities\JournalEntry;
 use Modules\Rutina\Services\RoutineBoard;
 use Modules\Semana\Entities\ScheduleItem;
 use Modules\Semana\Entities\ScheduleRow;
@@ -26,7 +27,7 @@ class WeekController extends Controller
     public function show(Request $request, ?string $monday = null): View|RedirectResponse
     {
         $reloj = $this->planner->reloj();
-        $lunes = $reloj->mondayOf($monday);
+        $lunes = $reloj->mondayOf($reloj->deRuta($monday));
         if ($monday !== null && $monday !== $lunes->toDateString()) {
             return redirect()->route('semana.index', $lunes->toDateString());
         }
@@ -53,6 +54,12 @@ class WeekController extends Controller
                 'dia' => $enSemana ? $hoy->toDateString() : $lunes->toDateString(),
                 'avance' => $usuario->can('rutina') ? app(RoutineBoard::class)->avanceSemana($lunes) : null,
                 'tareas' => $tareas,
+                // Color del ánimo de cada día (Diario), si tiene ese permiso
+                'animo' => $usuario->can('diario')
+                    ? (object) JournalEntry::whereBetween('date', [$lunes->toDateString(), $domingo->toDateString()])->whereNotNull('mood')
+                        ->get(['date', 'mood'])
+                        ->mapWithKeys(fn ($e) => [$e->date->toDateString() => JournalEntry::ANIMOS[$e->mood][1]])->all()
+                    : null,
                 'base' => url('/semana'),
             ],
             'notas' => WeekNote::orderBy('position')->orderBy('id')->get(),
