@@ -220,14 +220,14 @@ El saldo de una cuenta es su saldo inicial más la suma de sus movimientos; nunc
 - **Próximos vencimientos** de inversiones a plazo y **próximos pagos** de tarjetas.
 - Gastos e ingresos del mes por categoría, como antes, ahora sin contar las transferencias.
 
-* [ ] El saldo de cada cuenta coincide con saldo inicial + movimientos
-* [ ] Una transferencia no cambia el patrimonio neto, salvo la parte de intereses
-* [ ] Un gasto con tarjeta aumenta la deuda y no toca el banco
+* [x] El saldo de cada cuenta coincide con saldo inicial + movimientos
+* [x] Una transferencia no cambia el patrimonio neto, salvo la parte de intereses
+* [x] Un gasto con tarjeta aumenta la deuda y no toca el banco
 * [ ] Una inversión a plazo muestra vencimiento, días restantes y ganancia estimada y a la fecha
 * [ ] Liquidar con reinversión crea la nueva inversión con el capital elegido
 * [ ] Una venta parcial calcula la ganancia realizada con el costo promedio y deja ese costo igual
 * [ ] El resultado del portafolio cuadra con compras, ventas, dividendos y comisiones
-* [ ] Conciliar un saldo deja la cuenta igual al saldo real escrito
+* [x] Conciliar un saldo deja la cuenta igual al saldo real escrito
 
 ## Modelo de datos
 
@@ -647,12 +647,12 @@ Son 7 fases para tener la v1 en producción hacia el 28 de diciembre, usarla y a
 
 **Fase 4a — Cuentas y movimientos (15 al 18 de diciembre)**
 
-- [ ] Cuentas de los 7 tipos, con saldo inicial y archivar
-- [ ] Servicio `Ledger` con tests: gasto, ingreso, transferencia, pago de tarjeta con intereses, conciliación
-- [ ] Captura rápida desde el botón "+" (Gasto / Ingreso / Transferencia)
-- [ ] Lista de movimientos por cuenta y general, con editar y borrar
-- [ ] Tarjetas: deuda, disponible y fecha de pago; créditos: lo que debes
-- [ ] Categorías en Ajustes y resumen del mes por categoría
+- [x] Cuentas de los 7 tipos, con saldo inicial y archivar
+- [x] Servicio `Ledger` con tests: gasto, ingreso, transferencia, pago de tarjeta con intereses, conciliación
+- [x] Captura rápida desde el botón "+" (Gasto / Ingreso / Transferencia)
+- [x] Lista de movimientos por cuenta y general, con editar y borrar
+- [x] Tarjetas: deuda, disponible y fecha de pago; créditos: lo que debes
+- [x] Categorías en Ajustes y resumen del mes por categoría
 
 **Fase 4b — Inversiones y patrimonio (19 al 22 de diciembre)**
 

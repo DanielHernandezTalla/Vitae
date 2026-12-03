@@ -1,5 +1,7 @@
 {{-- Aviso (toast) de Vitae: píldora ink arriba al centro, con acción opcional ("Deshacer"). Ver Alpine.store('aviso') en resources/js/vitae.js --}}
-<div x-data x-cloak x-show="$store.aviso.visible"
+{{-- Los formularios sin JS regresan con session('success') o con errores: también salen aquí --}}
+@php $avisoServidor = session('success') ?? ($errors ?? null)?->first(); @endphp
+<div x-data @if ($avisoServidor) x-init="$nextTick(() => $store.aviso.mostrar(@js($avisoServidor), { duracion: 4000 }))" @endif x-cloak x-show="$store.aviso.visible"
     x-transition:enter="transition ease-out duration-200" x-transition:enter-start="-translate-y-4 opacity-0" x-transition:enter-end="translate-y-0 opacity-100"
     x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
     class="pointer-events-none fixed inset-x-0 z-[80] flex justify-center px-4"

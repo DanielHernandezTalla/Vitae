@@ -11,6 +11,7 @@ import { tareasApp } from './vitae/tareas';
 import { rutinaApp, rutinaSemanaApp } from './vitae/rutina';
 import { semanaApp, plantillaApp } from './vitae/semana';
 import { diarioApp } from './vitae/diario';
+import { capturaDinero, cuentaForm, dinero, avisoTrasRecargar, mostrarAvisoPendiente } from './vitae/finanzas';
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
@@ -130,3 +131,10 @@ Alpine.data('rutinaSemanaApp', rutinaSemanaApp);
 Alpine.data('semanaApp', semanaApp);
 Alpine.data('plantillaApp', plantillaApp);
 Alpine.data('diarioApp', diarioApp);
+Alpine.data('capturaDinero', capturaDinero);
+Alpine.data('cuentaForm', cuentaForm);
+
+// Dinero en centavos → "$1,250.50" desde cualquier plantilla; aviso que sobrevive a una recarga
+window.dinero = dinero;
+window.avisoTrasRecargar = avisoTrasRecargar;
+document.addEventListener('alpine:initialized', () => mostrarAvisoPendiente(Alpine));

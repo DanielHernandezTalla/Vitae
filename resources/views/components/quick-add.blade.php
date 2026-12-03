@@ -27,6 +27,8 @@
                 {{-- En Tareas no recarga: abre la hoja de nuevo pendiente ahí mismo --}}
                 <a href="{{ route($ruta, $o[4] ?? []) }}"
                     @if ($ruta === 'tareas.index') @click="if (window.location.pathname.startsWith('/tareas')) { $event.preventDefault(); window.cerrarHoja('captura-rapida'); window.dispatchEvent(new CustomEvent('tareas:nueva')); }" @endif
+                    {{-- Gasto: abre la hoja de captura de dinero ahí mismo, desde cualquier pantalla --}}
+                    @if ($ruta === 'finanzas.index') @click.prevent="window.dispatchEvent(new CustomEvent('finanzas:capturar', { detail: { tipo: 'expense' } }))" @endif
                     class="flex min-h-[56px] items-center gap-3 rounded-2xl border border-soft px-4 text-base font-semibold text-ink transition-colors hover:bg-soft/50">
                     <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-soft">
                         <x-dynamic-component :component="'lucide-' . $icono" class="h-5 w-5" />
@@ -38,3 +40,6 @@
         </div>
     </x-bottom-sheet>
 @endif
+
+{{-- Hoja de Gasto / Ingreso / Transferencia (también la abren los botones de Finanzas en escritorio) --}}
+<x-captura-dinero />

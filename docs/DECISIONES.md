@@ -45,3 +45,33 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   `keepalive`.
 - **Fechas inválidas en la URL** (2026-13-01) dan 404 en Diario, Rutina semanal y Mi semana (`UserClock::deRuta`).
 - **Mi semana** muestra un punto con el color del ánimo del diario de cada día (si tienes el permiso de Diario).
+
+## Fase 4a · Cuentas y movimientos
+
+- **Pago con intereses** ($1,000 de los que $120 son intereses): la transferencia mueve solo el capital (−$880 del
+  banco, +$880 a la tarjeta) y los intereses salen del banco como gasto en la categoría "Intereses" (−$120), las 3 filas
+  con el mismo `transfer_group`. Así una transferencia siempre suma cero y el patrimonio baja solo por los intereses.
+  Solo un destino de deuda (tarjeta o crédito) acepta intereses. `Ledger::transferencia`.
+- **Deudas en la pantalla:** en tarjetas y créditos escribes "lo que debes" en positivo (saldo inicial y conciliar) y se
+  guarda en negativo. Se muestra "Debes $X" en rojo; si el saldo queda a favor, "A favor".
+- **"Paga antes del"** = el siguiente día de pago desde hoy (si el mes es más corto, su último día). Se muestra en la
+  tarjeta, en la lista de cuentas y en "Próximos pagos" de Patrimonio (solo si hay deuda).
+- **Conciliar** registra la diferencia como rendimiento (`interest`) en cuentas a la vista y como ajuste en las demás.
+- **Editar una transferencia** la rehace con el mismo grupo (borra sus filas y las vuelve a crear). Borrar cualquier
+  fila de una transferencia borra todo el grupo. Borrar es suave y se deshace desde el aviso ("Deshacer").
+- **Movimientos de inversión y bolsa** (Fase 4b) no se editan desde la lista: se cambian desde su inversión.
+- **Lista general:** una transferencia se ve una vez ("Banco → Tarjeta"); los intereses salen aparte como gasto. Los
+  movimientos van por mes con flechas; el resumen por categoría es del mismo mes y no cuenta transferencias.
+- **Captura** en una hoja que vive en el layout: se abre desde el "+" (Gasto), desde los botones de cada cuenta y desde
+  "Anotar gasto". Pide las cuentas y categorías al abrirse (`GET /finanzas/captura`) y recuerda la última cuenta en el
+  navegador. En pantallas de Finanzas recarga al guardar (saldos y resúmenes salen del servidor) y el aviso sobrevive a
+  la recarga; en otras pantallas solo muestra el aviso.
+- **Cuentas y categorías no se borran, se archivan:** sus movimientos las siguen usando. Una cuenta archivada sale en
+  "Archivadas" y ya no aparece en la captura ni en el patrimonio; una categoría archivada ya no sale en la captura.
+- **Patrimonio en 4a** = suma de saldos de las cuentas activas (sin intereses a la fecha ni acciones a valor de hoy,
+  que llegan en 4b), con barra por grupo, cuentas, próximos pagos y el mes por categoría.
+- **Pantallas en el menú:** Patrimonio (`finanzas.index`), Cuentas (`finanzas.cuentas`) y Movimientos
+  (`finanzas.movimientos`), cada una con su permiso de menú, como en la Fase 2.
+- **Ajustes:** zona horaria (las de México primero), apariencia, frase del día (también se edita al pie de la rutina) y
+  categorías con ícono emoji y color. Las rutas de categorías están en el módulo Finanzas y piden su permiso; sin él,
+  Ajustes no muestra categorías. Exportar en JSON queda para después.

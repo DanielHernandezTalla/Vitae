@@ -15,7 +15,7 @@ class SecurityPrice extends Model
     protected $fillable = ['security_id', 'price', 'priced_on'];
 
     protected $casts = [
-        'price' => Decimal::class . ':4',
+        'price' => Decimal::class.':4',
         'priced_on' => 'date',
     ];
 

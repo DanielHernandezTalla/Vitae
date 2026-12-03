@@ -1,0 +1,177 @@
+{{--
+    Ajustes: perfil (zona horaria, apariencia, frase del día) y, con el permiso de Finanzas, las categorías de gasto e
+    ingreso (crear, renombrar, ícono, color y archivar). Formularios normales (POST y redirect).
+--}}
+@php
+    use Modules\Finanzas\Entities\Category;
+
+    $colores = ['#E08A4F', '#2FA37C', '#2E9BD6', '#8A94A6', '#D9B84A', '#E0566B', '#E5A93B', '#8B6FD6', '#7C8CE0', '#C2483F', '#2F8A68', '#1E2A44'];
+    $zonaActual = $usuario->timezone ?: 'America/Hermosillo';
+@endphp
+
+<x-vitae-layout titulo="Ajustes" seccion="ajustes" subtitulo="Tu zona horaria, la apariencia y tus categorías">
+    <div class="mx-auto max-w-3xl space-y-4">
+
+        {{-- ===== Perfil ===== --}}
+        <form method="POST" action="{{ route('ajustes.perfil') }}" class="v-tarjeta space-y-5">
+            @csrf
+            @method('PUT')
+            <span class="v-etiqueta">Perfil</span>
+
+            <div>
+                <label for="ajustes-zona" class="mb-1.5 block text-sm font-bold text-ink">Zona horaria</label>
+                <select id="ajustes-zona" name="timezone" class="v-campo">
+                    <optgroup label="México">
+                        @foreach ($zonas as $zona => $texto)
+                            <option value="{{ $zona }}" @selected($zonaActual === $zona)>{{ $texto }}</option>
+                        @endforeach
+                    </optgroup>
+                    <optgroup label="Otras">
+                        @foreach (DateTimeZone::listIdentifiers() as $zona)
+                            @unless (isset($zonas[$zona]))
+                                <option value="{{ $zona }}" @selected($zonaActual === $zona)>{{ str_replace('_', ' ', $zona) }}</option>
+                            @endunless
+                        @endforeach
+                    </optgroup>
+                </select>
+                <p class="mt-1 text-[13px] text-muted">Con ella se decide qué es “hoy” en tus pendientes, tu rutina y tu diario.</p>
+            </div>
+
+            <fieldset>
+                <legend class="mb-1.5 block text-sm font-bold text-ink">Apariencia</legend>
+                <div class="grid grid-cols-3 gap-2">
+                    @foreach (['auto' => ['Automática', 'monitor-smartphone'], 'light' => ['Clara', 'sun'], 'dark' => ['Oscura', 'moon']] as $valor => [$texto, $icono])
+                        <label class="cursor-pointer">
+                            <input type="radio" name="theme" value="{{ $valor }}" class="peer sr-only" @checked(($usuario->theme ?? 'auto') === $valor)>
+                            <span class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-2xl border border-soft text-sm font-bold text-muted transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                                <x-dynamic-component :component="'lucide-' . $icono" class="h-5 w-5" />
+                                {{ $texto }}
+                            </span>
+                        </label>
+                    @endforeach
+                </div>
+            </fieldset>
+
+            <div>
+                <label for="ajustes-frase" class="mb-1.5 block text-sm font-bold text-ink">Frase del día <span class="font-normal text-muted">(opcional)</span></label>
+                <textarea id="ajustes-frase" name="daily_tip" maxlength="255" rows="2" class="v-campo" placeholder="Ej. Hoy no es perfecto, es constante.">{{ old('daily_tip', $usuario->daily_tip) }}</textarea>
+                <p class="mt-1 text-[13px] text-muted">Sale al pie de tu rutina y en Hoy.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                @if (Route::has('perfil.index'))
+                    <a href="{{ route('perfil.index') }}" class="text-sm font-bold text-ink">Cambiar contraseña y datos de la cuenta</a>
+                @endif
+                <button type="submit" class="v-btn-principal min-h-[48px]">Guardar ajustes</button>
+            </div>
+        </form>
+
+        {{-- ===== Categorías ===== --}}
+        @if ($categorias !== null)
+            <section id="categorias" class="v-tarjeta space-y-5" aria-label="Categorías"
+                x-data="{
+                    cat: { id: null, type: 'expense', name: '', icon: '', color: '#8A94A6' },
+                    nueva(tipo) { this.cat = { id: null, type: tipo, name: '', icon: '', color: '#8A94A6' }; window.abrirHoja('categoria'); },
+                    editar(c) { this.cat = { ...c }; window.abrirHoja('categoria'); },
+                }">
+                <div class="flex items-center justify-between gap-2">
+                    <span class="v-etiqueta">Categorías</span>
+                </div>
+
+                @foreach (Category::TIPOS as $tipo => $nombreTipo)
+                    @php
+                        $lista = $categorias->get($tipo, collect());
+                        $activas = $lista->whereNull('archived_at');
+                        $archivadas = $lista->whereNotNull('archived_at');
+                    @endphp
+                    <div>
+                        <div class="mb-2 flex items-center justify-between gap-2">
+                            <h3 class="m-0 text-sm font-bold text-ink">De {{ mb_strtolower($nombreTipo) }}</h3>
+                            <button type="button" @click="nueva(@js($tipo))" class="v-btn-suave !min-h-[40px] !px-3 !text-sm">
+                                <x-lucide-plus class="h-4 w-4" /> Agregar
+                            </button>
+                        </div>
+                        <ul class="grid gap-1 sm:grid-cols-2">
+                            @foreach ($activas as $c)
+                                <li>
+                                    <button type="button" @click="editar(@js($c->only('id', 'type', 'name', 'icon', 'color')))"
+                                        class="flex min-h-[48px] w-full items-center gap-3 rounded-xl px-3 text-left hover:bg-soft/50">
+                                        <span class="flex h-9 w-9 items-center justify-center rounded-lg text-lg" style="background-color: {{ $c->color ?? '#8A94A6' }}22">{{ $c->icon ?? '•' }}</span>
+                                        <span class="flex-1 truncate text-[15px] font-semibold text-ink">{{ $c->name }}</span>
+                                        <x-lucide-pencil class="h-4 w-4 text-muted" />
+                                    </button>
+                                </li>
+                            @endforeach
+                        </ul>
+                        @if ($archivadas->isNotEmpty())
+                            <details class="mt-2">
+                                <summary class="cursor-pointer text-[13px] font-semibold text-muted">Archivadas ({{ $archivadas->count() }})</summary>
+                                <ul class="mt-1 space-y-1">
+                                    @foreach ($archivadas as $c)
+                                        <li class="flex min-h-[44px] items-center gap-3 px-3">
+                                            <span class="text-lg opacity-60">{{ $c->icon ?? '•' }}</span>
+                                            <span class="flex-1 truncate text-sm text-muted">{{ $c->name }}</span>
+                                            <form method="POST" action="{{ route('ajustes.categorias.archive', $c) }}">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="text-sm font-bold text-ink">Activar</button>
+                                            </form>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </details>
+                        @endif
+                    </div>
+                @endforeach
+
+                <x-bottom-sheet nombre="categoria">
+                    <div class="flex items-center justify-between gap-3 pb-4 lg:pt-6">
+                        <h2 class="font-titulo text-2xl leading-tight text-ink" x-text="cat.id ? 'Editar categoría' : (cat.type === 'expense' ? 'Nueva categoría de gasto' : 'Nueva categoría de ingreso')"></h2>
+                        <button type="button" data-cerrar-hoja class="flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-soft/60 hover:text-ink">
+                            <x-lucide-x class="h-5 w-5" /><span class="sr-only">Cerrar</span>
+                        </button>
+                    </div>
+                    <form method="POST" :action="cat.id ? @js(url('/ajustes/categorias')) + '/' + cat.id : @js(route('ajustes.categorias.store'))" class="space-y-4">
+                        @csrf
+                        <input type="hidden" name="_method" :value="cat.id ? 'PUT' : 'POST'">
+                        <input type="hidden" name="type" :value="cat.type" :disabled="!!cat.id">
+
+                        <div class="grid grid-cols-[88px_minmax(0,1fr)] gap-3">
+                            <div>
+                                <label for="categoria-icono" class="mb-1.5 block text-sm font-bold text-ink">Ícono</label>
+                                <input id="categoria-icono" name="icon" x-model="cat.icon" maxlength="16" class="v-campo text-center text-xl" placeholder="🙂">
+                            </div>
+                            <div>
+                                <label for="categoria-nombre" class="mb-1.5 block text-sm font-bold text-ink">Nombre</label>
+                                <input id="categoria-nombre" name="name" x-model="cat.name" maxlength="50" required class="v-campo" placeholder="Ej. Mascotas">
+                            </div>
+                        </div>
+                        <p class="-mt-2 text-[13px] text-muted">Para el ícono usa un emoji (en el celular, desde el teclado).</p>
+
+                        <fieldset>
+                            <legend class="mb-1.5 block text-sm font-bold text-ink">Color</legend>
+                            <div class="flex flex-wrap gap-2">
+                                @foreach ($colores as $color)
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="color" value="{{ $color }}" x-model="cat.color" class="peer sr-only">
+                                        <span class="block h-10 w-10 rounded-full ring-offset-2 ring-offset-surface peer-checked:ring-2 peer-checked:ring-gold peer-focus-visible:ring-2 peer-focus-visible:ring-gold" style="background-color: {{ $color }}"></span>
+                                        <span class="sr-only">{{ $color }}</span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        </fieldset>
+
+                        <div class="flex items-center gap-2">
+                            <button type="submit" x-show="cat.id" form="categoria-archivar" class="min-h-[48px] rounded-xl px-4 text-sm font-bold text-loss hover:bg-loss/10">Archivar</button>
+                            <button type="submit" class="v-btn-principal ml-auto min-h-[48px]">Guardar</button>
+                        </div>
+                    </form>
+                    <form id="categoria-archivar" method="POST" :action="@js(url('/ajustes/categorias')) + '/' + cat.id + '/archive'" class="hidden">
+                        @csrf
+                        @method('PATCH')
+                    </form>
+                </x-bottom-sheet>
+            </section>
+        @endif
+    </div>
+</x-vitae-layout>

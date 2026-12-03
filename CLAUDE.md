@@ -88,8 +88,12 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
   distintos por lugar: Constelación (encabezados), Órbitas (Hoy), Puntos de la semana (vacíos), amanecer (login) y
   noche (errores).
 - **Componentes Vitae:** `x-bottom-sheet` (hoja inferior en celular, modal en escritorio; abrir con
-  `$dispatch('hoja:abrir', 'nombre')`), `x-destello`, `x-estado-vacio` (`ilustracion` para pantallas completas). Pendientes por fase: <x-mood-picker> (ya hecho), 
-  `x-task-row`, `x-habit-week`, `x-money`, aviso con "Deshacer".
+  `$dispatch('hoja:abrir', 'nombre')`), `x-destello`, `x-estado-vacio` (`ilustracion` para pantallas completas),
+  `x-mood-picker`, `x-money :cents signo color` (cifras de dinero), `x-captura-dinero` (hoja Gasto / Ingreso /
+  Transferencia en el layout; abrir con el evento `finanzas:capturar`) y `x-aviso` (muestra también `session('success')`
+  y el primer error de validación). Aviso tras recargar: `window.avisoTrasRecargar(texto, urlDeshacer)`.
+- **Dinero en pantalla:** `App\Support\Dinero` (`aCentavos("1,250.50")`, `formato($centavos)`); en JS `window.dinero()`.
+  Movimientos solo por `Modules\Finanzas\Services\Ledger` (recalcula `balance_cents`); nunca se escribe un saldo a mano.
 - **Colores** como variables CSS en `resources/css/app.css`, conectadas a Tailwind: `ink`, `muted`, `canvas` (el `bg`
   del diseño), `surface`, `soft`, `gold`, `gain`, `loss` (con opacidad: `bg-gold/20`). Modo oscuro por clase (`dark`),
   según `users.theme` (auto / light / dark). Texto sobre dorado siempre `#1E2A44`.

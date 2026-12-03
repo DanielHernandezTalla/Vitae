@@ -16,7 +16,7 @@ class AccountRate extends Model
 
     // Decimal como texto exacto: las cuentas se hacen con brick/math, nunca con float
     protected $casts = [
-        'annual_rate' => Decimal::class . ':4',
+        'annual_rate' => Decimal::class.':4',
         'effective_from' => 'date',
     ];
 

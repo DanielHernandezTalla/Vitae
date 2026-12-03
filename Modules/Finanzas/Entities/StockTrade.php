@@ -24,8 +24,8 @@ class StockTrade extends Model
     ];
 
     protected $casts = [
-        'quantity' => Decimal::class . ':6',
-        'price' => Decimal::class . ':4',
+        'quantity' => Decimal::class.':6',
+        'price' => Decimal::class.':4',
         'commission_cents' => 'integer',
         'traded_on' => 'date',
         'realized_gain_cents' => 'integer',

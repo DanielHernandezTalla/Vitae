@@ -29,7 +29,7 @@ class TermDeposit extends Model
 
     protected $casts = [
         'principal_cents' => 'integer',
-        'annual_rate' => Decimal::class . ':4',
+        'annual_rate' => Decimal::class.':4',
         'started_on' => 'date',
         'term_days' => 'integer',
         'matures_on' => 'date',
