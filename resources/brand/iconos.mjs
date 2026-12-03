@@ -6,7 +6,7 @@
 // En las vistas se usan con @include('partials.app-head', ['pwa' => clave]) y <x-auth.shell pwa="clave">.
 // Ícono: fondo del color de la app, símbolo MTISS blanco arriba a la izquierda e insignia con el glifo abajo a la derecha,
 // todo dentro del círculo seguro del 80 % (sirve para "maskable"). Favicon: glifo blanco sobre un hexágono del color.
-// Las apps sin glifo (la app principal) usan los SVG de public/images/brand que genera marca.mjs.
+// Las apps sin glifo (la app principal, Vitae) usan los SVG de public/images/brand que genera vitae-marca.mjs (npm run marca).
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -117,7 +117,7 @@ for (const [clave, app] of Object.entries(apps)) {
 
     const fuentes = app.glifo
         ? { redondeado: icono(app, true), completo: icono(app, false), favicon: favicon(app) }
-        : { redondeado: await marca('mtiss-icon.svg'), completo: await marca('mtiss-icon-maskable.svg'), favicon: await marca('mtiss-icon.svg') };
+        : { redondeado: await marca('vitae-icon.svg'), completo: await marca('vitae-icon-maskable.svg'), favicon: await marca('vitae-favicon.svg') };
 
     const carpeta = path.join(raiz, 'public/images/apps', clave);
     await mkdir(carpeta, { recursive: true });
@@ -130,8 +130,8 @@ for (const [clave, app] of Object.entries(apps)) {
         await escribir(`maskable-${lado}.png`, await png(fuentes.completo, lado));
     }
     await escribir('apple-touch-icon.png', await png(fuentes.completo, 180, app.color));
-    // Insignia de las notificaciones de Android: solo se usa su silueta (canal alfa), así que va el símbolo MTISS blanco
-    await escribir('badge-96.png', await png(await marca('mtiss-mark-white.svg'), 96));
+    // Insignia de las notificaciones de Android: solo se usa su silueta (canal alfa), así que va el isotipo de Vitae en blanco
+    await escribir('badge-96.png', await png(await marca('vitae-badge.svg'), 96));
     await escribir('favicon-32.png', await png(fuentes.favicon, 32));
     await escribir('favicon.ico', ico(await Promise.all([16, 32, 48].map(async (lado) => ({ lado, datos: await png(fuentes.favicon, lado) })))));
 

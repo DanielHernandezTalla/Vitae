@@ -1,31 +1,31 @@
 {
     "gsk": {
-        "nombre": "ERP MTISS",
-        "corto": "ERP MTISS",
-        "descripcion": "ERP MTISS",
+        "nombre": "Vitae",
+        "corto": "Vitae",
+        "descripcion": "Tu día en un solo lugar: pendientes, rutina, tu semana, diario y dinero.",
         "modulo": null,
         "codigo": null,
-        "color": "#333333",
-        "claro": "#A5B4FC",
+        "color": "#1E2A44",
+        "claro": "#E5A93B",
         "glifo": null,
         "subdominio": null,
         "inicio": "/",
         "alcance": "/",
-        "tema": "#333333",
+        "tema": "#1E2A44",
         "sw": "sw.js",
         "categorias": [
-            "business",
-            "productivity"
+            "productivity",
+            "lifestyle"
         ],
         "login": {
-            "etiqueta": "ERP MTISS",
+            "etiqueta": "Tu día",
             "titulo": [
-                "Todos los sistemas de MTISS,",
+                "Tu día,",
                 "en un solo lugar."
             ],
-            "texto": "Entra con tu cuenta para ver los módulos que tienes asignados."
+            "texto": "Pendientes, rutina, tu semana, el diario y tu dinero. Todo en tu hora, a tu ritmo."
         },
-        "version": 2
+        "version": 3
     },
     "archivos": {
         "nombre": "MTISS Archivos",

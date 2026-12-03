@@ -1,0 +1,83 @@
+/*
+    Vitae · interactividad compartida (Alpine). Se importa en app.js antes de Alpine.start().
+
+    api(url, method, body)  fetch con CSRF y JSON; lanza un Error con el mensaje del servidor si falla.
+    vitaeHoja(nombre)       hoja inferior (<x-bottom-sheet>): abrir, cerrar y deslizar hacia abajo para cerrar.
+    window.abrirHoja(n)     abre la hoja con ese nombre desde cualquier script.
+*/
+import Alpine from 'alpinejs';
+
+const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
+
+export async function api(url, method = 'GET', body = null) {
+    const respuesta = await fetch(url, {
+        method,
+        headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            'X-CSRF-TOKEN': csrf(),
+            'X-Requested-With': 'XMLHttpRequest',
+        },
+        body: body === null ? null : JSON.stringify(body),
+        credentials: 'same-origin',
+    });
+
+    const datos = respuesta.status === 204 ? null : await respuesta.json().catch(() => null);
+
+    if (!respuesta.ok) {
+        // Laravel: 422 trae errors por campo; los demás, message
+        const primerError = datos?.errors ? Object.values(datos.errors).flat()[0] : null;
+        const error = new Error(primerError || datos?.message || 'No se pudo guardar. Revisa tu conexión e inténtalo de nuevo.');
+        error.status = respuesta.status;
+        error.datos = datos;
+        throw error;
+    }
+
+    return datos;
+}
+
+window.api = api;
+
+window.abrirHoja = (nombre) => window.dispatchEvent(new CustomEvent('hoja:abrir', { detail: nombre }));
+window.cerrarHoja = (nombre) => window.dispatchEvent(new CustomEvent('hoja:cerrar', { detail: nombre }));
+
+Alpine.data('vitaeHoja', (nombre) => ({
+    nombre,
+    abierta: false,
+    arrastre: 0,
+    inicioArrastre: null,
+
+    abrir() {
+        this.abierta = true;
+        document.documentElement.classList.add('overflow-hidden');
+        // Primer campo con foco solo en escritorio (en celular abriría el teclado sobre la hoja)
+        if (window.matchMedia('(min-width: 1024px)').matches) {
+            this.$nextTick(() => this.$refs.panel?.querySelector('input, textarea, select')?.focus());
+        }
+    },
+
+    cerrar() {
+        this.abierta = false;
+        this.arrastre = 0;
+        document.documentElement.classList.remove('overflow-hidden');
+        this.$dispatch('hoja:cerrada', this.nombre);
+    },
+
+    empezarArrastre(evento) {
+        this.inicioArrastre = evento.touches[0].clientY;
+    },
+
+    moverArrastre(evento) {
+        if (this.inicioArrastre === null) return;
+        this.arrastre = Math.max(0, evento.touches[0].clientY - this.inicioArrastre);
+    },
+
+    soltarArrastre() {
+        if (this.arrastre > 90) {
+            this.cerrar();
+        } else {
+            this.arrastre = 0;
+        }
+        this.inicioArrastre = null;
+    },
+}));

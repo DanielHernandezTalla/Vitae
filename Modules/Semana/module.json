@@ -1,0 +1,11 @@
+{
+    "name": "Semana",
+    "alias": "semana",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Semana\\Providers\\SemanaServiceProvider"
+    ],
+    "files": []
+}

@@ -1,0 +1,11 @@
+{
+    "name": "Diario",
+    "alias": "diario",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Diario\\Providers\\DiarioServiceProvider"
+    ],
+    "files": []
+}

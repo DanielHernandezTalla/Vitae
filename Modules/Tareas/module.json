@@ -1,0 +1,11 @@
+{
+    "name": "Tareas",
+    "alias": "tareas",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Tareas\\Providers\\TareasServiceProvider"
+    ],
+    "files": []
+}

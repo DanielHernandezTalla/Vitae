@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Contracts\Role;
+use App\Services\UserClock;
+use App\Services\VitaeStarterKit;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
@@ -39,6 +41,12 @@ class User extends Authenticatable implements MustVerifyEmail
         'activo',
         'desactivado_at',
         'desactivado_por',
+        // Vitae
+        'timezone',
+        'currency',
+        'locale',
+        'daily_tip',
+        'theme',
     ];
 
 
@@ -71,6 +79,18 @@ class User extends Authenticatable implements MustVerifyEmail
             now()->addMinutes(60),
             ['id' => $this->id, 'hash' => sha1($this->email)]
         );
+    }
+
+    /** Hora y día del usuario en su zona horaria (Vitae nunca usa now() directo). */
+    public function clock(): UserClock
+    {
+        return UserClock::for($this);
+    }
+
+    protected static function booted(): void
+    {
+        // Cada usuario nuevo empieza con sus categorías de finanzas, filas y etiquetas de Mi semana
+        static::created(fn (User $usuario) => app(VitaeStarterKit::class)->sembrar($usuario));
     }
 
     public function role()

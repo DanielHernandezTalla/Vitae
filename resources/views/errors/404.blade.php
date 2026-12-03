@@ -3,8 +3,8 @@
 @section('title', 'Página no encontrada')
 
 @section('content')
-    <x-error-card code="404" title="Página no encontrada"
-        message="La página que buscas no existe, cambió de dirección o fue retirada.">
+    <x-error-card code="404" title="Esta página se perdió en la noche"
+        message="La dirección no existe o cambió. Regresa a tu día y sigue desde ahí.">
         <x-slot:icon>
             <svg class="h-7 w-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"

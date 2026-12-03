@@ -21,7 +21,8 @@
 
     // Mapeo de colores para botones (Tailwind, estilo moderno del header)
     $buttonStyles = [
-        'primary' => 'bg-mtiss-600 text-white shadow-sm hover:bg-mtiss-700 hover:shadow-md',
+        // Vitae: el botón principal es dorado con texto ink (nunca blanco sobre dorado)
+        'primary' => 'bg-gold font-bold text-[#1E2A44] shadow-sm hover:brightness-105 hover:shadow-md',
         'secondary' => 'border border-gray-300 bg-white text-gray-700 hover:bg-gray-50',
         'success' => 'bg-green-600 text-white shadow-sm hover:bg-green-700',
         'danger' => 'bg-red-600 text-white shadow-sm hover:bg-red-700',
@@ -81,9 +82,9 @@
             @if ($moduloActual)
                 {{-- Toque del módulo: su color entra desde la derecha y en la franja inferior --}}
                 <div class="absolute inset-0" style="background: linear-gradient(100deg, transparent 55%, {{ $moduloActual->color_hex }}33)"></div>
-                <span class="absolute inset-x-0 bottom-0 h-1" style="background: linear-gradient(90deg, #c93c1e, {{ $moduloActual->color_hex }})"></span>
+                <span class="absolute inset-x-0 bottom-0 h-1" style="background: linear-gradient(90deg, #E5A93B, {{ $moduloActual->color_hex }})"></span>
             @else
-                <span class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-600 via-indigo-500 to-kowi-500"></span>
+                <span class="absolute inset-x-0 bottom-0 h-1 bg-gold"></span>
             @endif
         </div>
         <div class="relative mx-auto max-w-7xl px-4 pb-5 pt-3.5 sm:px-6">
@@ -96,12 +97,19 @@
                     @else
                         <span class="text-grafito-300">{{ $moduloActual->name }}</span>
                     @endif
-                    @if ($categoriaActual)
+                    {{-- Sin repetir nombres: en los módulos de una sola pantalla (Tareas › Tareas › Tareas) queda "Tareas" --}}
+                    @php
+                        $nombrePantalla = $pantallaActual->name ?? $title;
+                        $mostrarCategoria = $categoriaActual && !in_array($categoriaActual->name, [$moduloActual->name, $nombrePantalla], true);
+                    @endphp
+                    @if ($mostrarCategoria)
                         <i class="bi bi-chevron-right text-[9px] text-slate-500"></i>
                         <span>{{ $categoriaActual->name }}</span>
                     @endif
-                    <i class="bi bi-chevron-right text-[9px] text-slate-500"></i>
-                    <span class="font-semibold text-mtiss-400">{{ $pantallaActual->name ?? $title }}</span>
+                    @if ($nombrePantalla !== $moduloActual->name)
+                        <i class="bi bi-chevron-right text-[9px] text-slate-500"></i>
+                        <span class="font-semibold text-[#F0BC55]">{{ $nombrePantalla }}</span>
+                    @endif
                 </nav>
             @endif
 @else
@@ -118,7 +126,7 @@
     <div @class(['flex flex-wrap justify-between gap-4', 'items-center' => $oscuro, 'items-end' => !$oscuro])>
         <div @class(['flex min-w-0 items-center gap-3.5'])>
             @if ($oscuro)
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mtiss-600 text-white shadow-sm">
+                <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-[13px] bg-gold/[0.18] text-[#F0BC55]">
                     <i class="bi {{ $icono }} text-xl"></i>
                 </span>
             @else
@@ -130,7 +138,7 @@
             @endif
             <div class="min-w-0">
                 <!-- Título -->
-                <h1 @class(['m-0 font-bold tracking-tight', 'text-xl text-white' => $oscuro, 'text-2xl text-gray-900' => !$oscuro])>
+                <h1 @class(['m-0 font-titulo font-semibold', 'text-[32px] leading-none text-white lg:text-[40px]' => $oscuro, 'text-3xl text-gray-900' => !$oscuro])>
                     {{ $title }}
                 </h1>
 

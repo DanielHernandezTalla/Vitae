@@ -5,7 +5,14 @@ const defaultTheme = require("tailwindcss/defaultTheme");
 // Ya no se carga el CDN: se fijan aquí para que la interfaz conserve exactamente los mismos colores.
 // Los tonos que no aparecen se quedan con el valor por defecto de Tailwind.
 // Acento MTISS (prototipo ERP MTISS V1): 600 = botones y activo, 500 = color del logotipo, 50/100 = fondos suaves
-const acentoMtiss = { 50: "#fdf3f0", 100: "#fbe6e1", 200: "#f6c9bd", 300: "#f0a691", 400: "#ea7a5f", 500: "#e5502f", 600: "#c93c1e", 700: "#a8321a", 800: "#872917", 900: "#6b2314", 950: "#3a1209" };
+// Vitae: el acento de las pantallas heredadas (Core) pasa del rojo MTISS al azul marino de Vitae (600 = ink #1E2A44).
+// Así botones, activos y enlaces de la administración quedan en la misma familia que la app.
+const acentoMtiss = { 50: "#f3f5f9", 100: "#e1e7f0", 200: "#c5cfdf", 300: "#9eadc6", 400: "#6f82a3", 500: "#3b4d70", 600: "#1e2a44", 700: "#172033", 800: "#121a2b", 900: "#0e1422", 950: "#080c15" };
+
+// Tokens de Vitae (docs/diseno-visual.md): variables CSS en resources/css/app.css, que cambian con la clase "dark".
+// Se declaran como canales RGB para que funcione la opacidad (bg-gold/20).
+const token = (nombre) => "rgb(var(--v-" + nombre + ") / <alpha-value>)";
+const tokensVitae = Object.fromEntries(["ink", "muted", "canvas", "surface", "soft", "gold", "gain", "loss"].map((n) => [n, token(n)]));
 
 const tonosFlowbite = {
     red: { 50: "#fdf2f2", 100: "#fde8e8", 200: "#fbd5d5", 300: "#f8b4b4", 400: "#f98080", 500: "#f05252", 600: "#e02424", 700: "#c81e1e", 800: "#9b1c1c", 900: "#771d1d" },
@@ -24,6 +31,8 @@ const paletasFlowbite = Object.fromEntries(
 );
 
 module.exports = {
+    // Modo oscuro por clase: el layout pone "dark" en <html> según Ajustes (Automático / Claro / Oscuro)
+    darkMode: "class",
     content: [
         "./resources/**/*.blade.php",
         "./resources/**/*.js",
@@ -326,19 +335,24 @@ module.exports = {
         extend: {
             colors: {
                 ...paletasFlowbite,
+                ...tokensVitae,
                 // Familia MTISS: acento (= indigo) y grafito de la barra lateral y encabezados
                 mtiss: acentoMtiss,
                 // "kowi" era el naranja de GSK; en MTISS es el mismo acento (las clases kowi-* siguen funcionando)
                 kowi: acentoMtiss,
-                grafito: { 50: "#f6f6f6", 100: "#e7e7e7", 200: "#d1d1d1", 300: "#b0b0b0", 400: "#888888", 500: "#6d6d6d", 600: "#5d5d5d", 700: "#4a4a4a", 800: "#333333", 900: "#2a2a2a", 950: "#1f1f1f" },
-                fondo: "#eef2f5",
+                // Superficies oscuras de las pantallas heredadas: ahora el marino profundo de Vitae
+                grafito: { 50: "#f3f5f9", 100: "#e1e7f0", 200: "#c5cfdf", 300: "#98a3b8", 400: "#6f7d96", 500: "#4a5875", 600: "#34405a", 700: "#243049", 800: "#1e2a44", 900: "#172033", 950: "#0e1422" },
+                fondo: "#f2f5f9",
             },
             // Tipografías MTISS (desde npm, sin CDN; se importan en resources/css/app.css):
             // Public Sans = texto, Archivo = títulos y marca, JetBrains Mono = folios, cuentas y RFC
+            // Tipografías de Vitae desde npm (sin CDN; se importan en resources/css/app.css):
+            // Nunito Sans = texto y cifras, Barlow Condensed = títulos y etiquetas, Caveat = toque a mano (solo saludo y frase)
             fontFamily: {
-                sans: ['"Public Sans Variable"', ...defaultTheme.fontFamily.sans],
-                marca: ['"Archivo Variable"', ...defaultTheme.fontFamily.sans],
-                titulo: ['"Archivo Variable"', ...defaultTheme.fontFamily.sans],
+                sans: ['"Nunito Sans Variable"', ...defaultTheme.fontFamily.sans],
+                marca: ['"Barlow Condensed"', ...defaultTheme.fontFamily.sans],
+                titulo: ['"Barlow Condensed"', ...defaultTheme.fontFamily.sans],
+                mano: ['Caveat', "cursive"],
                 mono: ['"JetBrains Mono Variable"', ...defaultTheme.fontFamily.mono],
             },
         },

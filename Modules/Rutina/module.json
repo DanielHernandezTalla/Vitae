@@ -1,0 +1,11 @@
+{
+    "name": "Rutina",
+    "alias": "rutina",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Rutina\\Providers\\RutinaServiceProvider"
+    ],
+    "files": []
+}

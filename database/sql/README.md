@@ -1,52 +1,49 @@
-# Bases de datos de ERP MTISS
+# Bases de datos de Vitae
 
-Scripts para crear desde cero las 3 bases de SQL Server. Se hicieron a partir de la estructura de GSK, ARCHIVOS y NOTAS
-(copias en `referencia_gsk/`, solo como consulta: no se corren).
+SQL Server en `DANIELHT`. Dos bases con la misma estructura:
 
-| Orden | Script | Base | Qué hace |
-|---|---|---|---|
-| 1 | `01_MTISS_estructura.sql` | MTISS | Usuarios, roles y permisos (spatie), módulos, categorías, pantallas, favoritos, sistemas. Sin el esquema `kofanor` de GSK. |
-| 2 | `02_MTISS_ARCHIVOS_estructura.sql` | MTISS_ARCHIVOS | Tablas de Archivos y el filegroup `FG_CONTENIDO` (contenido de los archivos). |
-| 3 | `03_MTISS_NOTAS_estructura.sql` | MTISS_NOTAS | Tablas de Notas. |
-| 4 | `04_MTISS_datos_iniciales.sql` | MTISS | Módulos Core y Herramientas, sus pantallas y permisos, roles y el usuario administrador. |
-| 5 | `05_MTISS_colores_marca.sql` | MTISS | Solo si corriste el 04 antes del 2026-11-15 (tarde): pasa Core y Herramientas a los colores de la identidad MTISS. |
-| 6 | `06_MTISS_quitar_tipos_usuario.sql` | MTISS | Solo si corriste el 01 o el 04 antes del 2026-11-15 (noche): quita la pantalla Tipos de usuario, sus permisos, la columna `users.type_user_id` y la tabla `type_users`. |
+| Base | Para qué |
+|---|---|
+| `VITAE` | La app (`DB_DATABASE` en `.env`). |
+| `VITAE_TEST` | Los tests (`phpunit.xml`). Cada test corre dentro de una transacción que se deshace al final. |
 
-- Los scripts 01 a 03 crean la base y se detienen sin hacer nada si ya existe. Los archivos `.mdf`/`.ldf`/`.ndf` quedan
-  en la carpeta de datos por defecto del servidor.
-- El 04 se puede correr más de una vez (solo agrega lo que falte). **Antes**, llena `@AdminCorreo` y `@AdminHash`.
-  El hash se genera en la carpeta del proyecto (no escribas la contraseña en el script):
+Las tablas no se crean con migraciones de Laravel: se crean con scripts SQL repetibles (solo agregan lo que falte).
 
-```bash
+## Orden
+
+| Orden | Script | Qué hace |
+|---|---|---|
+| 1 | `database/sql/01_VITAE_estructura.sql` | Crea la base: usuarios, roles y permisos (Spatie), módulos, categorías, pantallas, favoritos. Si la base ya existe, no hace nada. |
+| 2 | `database/sql/02_VITAE_datos_iniciales.sql` | Módulo Core (administración de usuarios y roles), roles Administrador y Autenticación, y el usuario administrador. |
+| 3 | `database/sql/03_VITAE_usuarios.sql` | Columnas de Vitae en `users`: `timezone`, `currency`, `locale`, `daily_tip`, `theme`. |
+| 4 | `Modules/Tareas/database/sql/01_tareas.sql` | `tasks` |
+| 5 | `Modules/Rutina/database/sql/01_rutina.sql` | `habits`, `habit_logs` |
+| 6 | `Modules/Semana/database/sql/01_semana.sql` | `schedule_rows`, `schedule_tags`, `schedule_items`, `schedule_entries`, `week_notes` |
+| 7 | `Modules/Diario/database/sql/01_diario.sql` | `journal_entries` |
+| 8 | `Modules/Finanzas/database/sql/01_finanzas.sql` | `categories`, `accounts`, `account_rates`, `term_deposits`, `securities`, `security_prices`, `stock_trades`, `transactions`, `net_worth_snapshots` |
+
+Cada script de módulo también registra el módulo en `modulos` (con su categoría, pantalla y permiso: `tareas`, `rutina`,
+`semana`, `diario`, `finanzas`) y agrega ese permiso a los roles **Administrador** y **Personal**.
+
+## Correrlos todos
+
+```powershell
 php -r "echo password_hash('LA_CONTRASEÑA', PASSWORD_BCRYPT), PHP_EOL;"
-```
-
-## Usuario de la aplicación
-
-Los scripts no crean el usuario de SQL Server (en GSK era `usr_app`). Si la app va a entrar con uno propio, créalo
-y dale acceso a las 3 bases (cambia el nombre y la contraseña):
-
-```sql
-USE [master];
-CREATE LOGIN [usr_mtiss] WITH PASSWORD = N'<contraseña>', CHECK_POLICY = ON;
-GO
-USE [MTISS];          CREATE USER [usr_mtiss] FOR LOGIN [usr_mtiss]; ALTER ROLE db_datareader ADD MEMBER [usr_mtiss]; ALTER ROLE db_datawriter ADD MEMBER [usr_mtiss];
-GO
-USE [MTISS_ARCHIVOS]; CREATE USER [usr_mtiss] FOR LOGIN [usr_mtiss]; ALTER ROLE db_datareader ADD MEMBER [usr_mtiss]; ALTER ROLE db_datawriter ADD MEMBER [usr_mtiss];
-GO
-USE [MTISS_NOTAS];    CREATE USER [usr_mtiss] FOR LOGIN [usr_mtiss]; ALTER ROLE db_datareader ADD MEMBER [usr_mtiss]; ALTER ROLE db_datawriter ADD MEMBER [usr_mtiss];
-GO
-```
-
-## Después
-
-En el `.env`: `DB_DATABASE=MTISS`, `DB_ARCHIVOS_DATABASE=MTISS_ARCHIVOS`, `DB_NOTAS_DATABASE=MTISS_NOTAS` (más host,
-usuario y contraseña de cada una). Luego:
-
-```bash
-php artisan optimize:clear
+.\database\sql\instalar.ps1 -BD VITAE -Correo tu@correo.com -Hash '$2y$12$...'
+.\database\sql\instalar.ps1 -BD VITAE_TEST
 php artisan permission:cache-reset
 ```
 
-Los cambios a la estructura de aquí en adelante van como scripts repetibles en `Modules/<Modulo>/database/scripts/`
-(o aquí, si son del Core).
+El hash va entre comillas simples para que PowerShell no toque los `$`. No escribas la contraseña en ningún script.
+
+En SSMS también se pueden correr uno por uno en modo SQLCMD (Consulta > Modo SQLCMD), cambiando la línea `:setvar BD`.
+Ojo: un `:setvar` dentro del archivo gana sobre `sqlcmd -v`, por eso `instalar.ps1` reescribe esas líneas.
+
+## Reglas para scripts nuevos
+
+- Van en `Modules/<Modulo>/database/sql/` con número consecutivo (`02_...sql`) y `:setvar BD VITAE`.
+- Repetibles (`IF OBJECT_ID(...) IS NULL`, `IF COL_LENGTH(...) IS NULL`, `WHERE NOT EXISTS`), dentro de una transacción con `SET XACT_ABORT ON`.
+- Fechas en `DATE` y marcas de tiempo en `DATETIME2(3)`: no dependen del idioma del servidor (el tipo `datetime` con
+  idioma español lee `'Y-m-d'` como año-día-mes).
+- Solo un camino de borrado en cascada hacia cada tabla (SQL Server no admite dos). Las tablas de primer nivel bajan
+  en cascada desde `users`; las hijas, desde su padre; lo demás se resuelve en la app.

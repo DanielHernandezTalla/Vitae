@@ -5,7 +5,8 @@
         "dev": "vite",
         "build": "vite build",
         "build-css": "postcss src/styles.css -o dist/styles.css",
-        "iconos": "node resources/brand/iconos.mjs"
+        "iconos": "node resources/brand/iconos.mjs",
+        "marca": "node resources/brand/vitae-marca.mjs"
     },
     "devDependencies": {
         "@popperjs/core": "^2.11.6",
@@ -23,7 +24,10 @@
     "dependencies": {
         "@fontsource-variable/archivo": "^5.1.0",
         "@fontsource-variable/jetbrains-mono": "^5.3.0",
+        "@fontsource-variable/nunito-sans": "^5.3.0",
         "@fontsource-variable/public-sans": "^5.3.0",
+        "@fontsource/barlow-condensed": "^5.3.0",
+        "@fontsource/caveat": "^5.3.0",
         "alpinejs": "^3.17.4",
         "apexcharts": "^3.49.1",
         "flatpickr": "^4.6.13",

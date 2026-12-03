@@ -1,60 +1,105 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Vitae: app personal para administrar el día (pendientes, rutina, Mi semana, diario y dinero), instalable como PWA, para
+celular y computadora. Laravel 11 + Blade + Alpine.js + Tailwind, SQL Server, PHP ^8.2. Toda la interfaz en español de México.
 
-ERP MTISS: Laravel 11 + Blade + SQL Server (multiple connections), PHP ^8.2. The UI is entirely in Spanish. See also `AGENTS.md`, which covers the same conventions.
+Nació el 2026-12-02 como copia de la rama `base` de ERP MTISS (commit `7099fa2`: Core, layout, componentes, roles y
+permisos). De la base se usan el login, los usuarios, Spatie y la administración de Core; Archivos y Notas están desactivados.
 
-This project started as a copy of GSK (Gestor de Servicios Kowi, `C:\inetpub\wwwroot\GSK`) on 2026-11-15, keeping only the Core, Archivos and Notas modules plus the shared layout, components, roles/permissions and navigation. Internal keys such as the PWA key `gsk`, `gsk-mark*.svg` and the localStorage prefix `gsk:` were left as they are.
+## Documentos fuente (léelos completos antes de cada fase)
+
+- `docs/spec.md`: especificación funcional y técnica (módulos, permisos, modelo de datos, rutas, plan por fases). Es la fuente de verdad.
+- `docs/diseno-visual.md`: colores, tipografía, componentes y pantallas. Todo lo visual sale de aquí.
+- `database/sql/README.md`: cómo se crean y cambian las tablas.
+
+## Cómo trabajar
+
+- **Una fase a la vez**, en el orden del "Plan de construcción" de `docs/spec.md`. Al terminar una fase, detente y resume
+  qué hiciste para que Daniel la pruebe antes de seguir.
+- Marca las casillas `- [ ]` → `- [x]` de `docs/spec.md` conforme completes cada punto, incluidos los criterios de aceptación.
+- Stack fijo: Blade con controladores clásicos, Alpine.js, Tailwind. **No** Livewire, Inertia, Vue ni React. **No** otro
+  sistema de autenticación: el de la base (laravel/ui, registro cerrado, las cuentas las crea el administrador).
+- Si algo de la especificación es ambiguo o choca con el código existente, pregunta antes de decidir.
+- Fechas con la zona del usuario: `App\Services\UserClock` (`app(UserClock::class)->today()`, `$user->clock()`), nunca
+  `now()` / `today()` directo. `config('app.timezone')` es UTC (marcas de tiempo).
+- Dinero en centavos enteros (`*_cents`, BIGINT con signo); decimales de acciones y tasas con `brick/math`, nunca `float`
+  (cast `App\Casts\Decimal`: pdo_sqlsrv regresa `.1200` sin el cero y el cast lo normaliza).
+- Tests para los servicios (`Ledger`, `HabitStreak`, `WeekPlanner`, `TermDeposits`, `Portfolio`, `NetWorth`), para los
+  permisos por módulo y para el aislamiento de datos por usuario.
+- Antes de dar una fase por terminada: `php artisan test` en verde y `npm run build` sin errores.
 
 ## Commands
-- Assets: `npm run dev` (Vite) / `npm run build`. A build is REQUIRED after adding or changing Tailwind classes. Tailwind only emits classes it can find, so many arbitrary, `!` and state classes must be added to `safelist` in `tailwind.config.js`. Vite entry points are listed in the root `vite.config.js`.
-- Validate Blade after edits: `php artisan view:clear` then `php artisan view:cache`.
-- Lint one PHP file: `php -l <path>`. Format: `vendor/bin/pint` (defaults, no `pint.json`).
-- Routes: `php artisan route:list --name=<pattern>`. If a new route is missing, run `php artisan route:clear`.
-- Tests: `php artisan test`, or run a single test with `php artisan test --filter=<TestName>`. Only the default `ExampleTest`s exist, so don't assume there is a real suite.
-- New module: `php artisan module:make <Name>`, add `"Modules\\<Name>\\": "Modules/<Name>/"` to `composer.json` `autoload.psr-4` (namespaces are listed by hand), then run `composer dump-autoload` and `php artisan optimize:clear`.
 
-## Architecture
-- **Modules** (nwidart/laravel-modules): active modules are listed in `modules_statuses.json`: Core, Archivos, Notas. Each `Modules/<Name>/` has `Http/Controllers`, `Entities` (models), `Providers/{<Name>ServiceProvider,RouteServiceProvider}.php`, `routes/web.php`, and `resources/views`.
-- **Module routes** load under the `web` middleware through each module's `RouteServiceProvider`. By convention the routes are wrapped in `Route::prefix('<modulo>')->middleware('verified')->name('<modulo>.')`. The URL prefix must match `LOWER(modulos.name)` in the DB (see Navigation below).
-- **Module views** resolve by namespace: `view('calidad::microbiologicos.captura')` → `Modules/Calidad/resources/views/microbiologicos/captura.blade.php`.
-- Screens live only in modules (no legacy `app/Http/Controllers/<Name>` layer).
-- **Authorization**: spatie/laravel-permission, with permission names like `datos.typepermissions.index`. Controllers gate actions with `$this->middleware('can:...')`. To read the current user's permissions, use `App\Helpers\PermissionHelper::getUserPermissions()` (autoloaded through composer `files`, and also used in Blade).
+- Assets: `npm run dev` / `npm run build`. Build OBLIGATORIO al agregar clases de Tailwind; clases dinámicas van en
+  `safelist` de `tailwind.config.js`.
+- Blade: `php artisan view:clear` y `php artisan view:cache`. Lint: `php -l <archivo>`. Formato: `vendor/bin/pint`.
+- Rutas: `php artisan route:list --name=<patrón>`.
+- Tests: `php artisan test` (base `VITAE_TEST`, forzada en `phpunit.xml`; cada test usa `DatabaseTransactions`).
+- Servidor local: `php artisan serve --port=8001` (config `vitae` en `.claude/launch.json`).
+- Tablas: `.\database\sql\instalar.ps1 -BD VITAE` y `-BD VITAE_TEST` (ver `database/sql/README.md`).
+- Usuario creado por SQL (sin la siembra inicial): `php artisan vitae:preparar-usuario <correo>`.
+- Si `artisan` truena por un proveedor que ya no existe: borra `bootstrap/cache/*.php` y `storage/framework/cache/data/*`.
 
-## Database (high risk)
-- SQL Server through the `sqlsrv` driver. Connections are defined in `config/database.php`, each with its own env prefix: `sqlsrv` (default, main DB), `ARCHIVOS`, `NOTAS`. Select non-default ones explicitly, e.g. `DB::connection('ARCHIVOS')`.
-- SQL Server runs with Spanish language settings: a `'Y-m-d'` string compared against a `datetime` column is read as year-day-month and fails ("fuera de intervalo"). Pass dates as `->format('Ymd')` (or use `whereDate`).
-- Some columns of `type_permissions` (`description`, `target`) are managed outside migrations. Check `Schema::getColumnListing('type_permissions')` before assuming a column or migration exists.
+## Arquitectura
 
-## Navigation / UI conventions (not stock Laravel)
-- Navigation is data-driven. The `modulos` and `type_permissions` tables define modules and screens (`route_name`, `target` = `_self`/`_blank`). `CoreServiceProvider` shares `$modulo` / `$modulos` with every view (`View::composer('*')`) by matching `request()->segment(1)` against `LOWER(modulos.name)`. For `/`, `$modulo` is `null`. The composer also runs on component views and overwrites props with those names, so a component that receives a different module must not call its prop `modulo`/`modulos` (e.g. `<x-modulo-sello :de="$m">`).
-- Module home screens (`x-module-home`) list only screens whose `route_name` is a registered route.
-- Layout: `x-app-module-layout` (props `title`, `modulo`, `modulos`, `dashboard`, `carousel`) renders `x-topbar` and an optional sticky `x-module-carousel`, plus (lg+, prop `lateral`, default true) the side menu `x-navegacion.lateral`: a rail with the user's modules (overflow goes to a "Más" button) and a panel with the selected module's screens, built from the shared `$modulos`. Recent screens live in localStorage (`gsk:recientes:{user}`); favorites live in `pantallas_favoritas` through `Alpine.store('favoritos')` (`resources/js/favoritos.js`, routes `home.favoritos*`). `x-navegacion.buscador` is the global screen search (Ctrl K or "/", rail magnifier, event `buscador:abrir`); on the home it defers to the home's own search input (`[data-buscador-inicio]`). On desktop the header is hidden and the user menu lives at the foot of the rail; `GSK_MENU_LATERAL=false` restores the header everywhere. The scroll container is `<div class="relative flex-1 overflow-y-auto">`.
-- Legacy standard screen: `<div class="dsh-card m-4">` + `<x-page-header>` + `<div class="mt-4 border-t border-gray-100 pt-4"></div>` + content.
-- Redesigned screens (dark `x-page-header variante="oscuro"` + gray grid background):
-  - Catalogs (CRUD, e.g. all Core catalogs): `<x-catalogo.pagina titulo :boton :regresar>` (`regresar` = URL of the Regresar button, default the module home; detail pages point it to their catalog) > `<x-catalogo.filtros action subtitulo>` (GET form) + `<x-catalogo.listado titulo icono :chips>` (table + `x-tablas.paginate`). No KPIs, no record count.
-  - Reports: same header/background with `x-molecules.form-filter layout="grid"`, a row of `x-molecules.kpi` and the table (see Embarques/Produccion reports).
-  - `x-tablas.delete-row` accepts an optional `:label` shown in the delete modal ("Usuario: …"). Modals: `x-modal-ajax` (AJAX) or `x-modal` (plain form); both create their own Flowbite instance (no `data-modal-target`).
-  - **Catalogs never reload the page** (`docs/CATALOGOS-AJAX.md`, read it before building a catalog): add/edit/delete/paginate/filter refresh only the regions (`x-catalogo.filtros`, `x-catalogo.listado`, `x-catalogo.modales`) via `window.refrescarCatalogo()` (`resources/js/catalogo-ajax.js`). Create/edit modals are `x-modal-ajax` without `:reload-on-success`; row buttons use `data-abrir-modal="id"` (not `data-modal-toggle`); per-row modals go inside `<x-catalogo.modales>`. Controllers keep returning `back()->with('success'|'error', …)`: the `RespuestaAjax` middleware turns that into JSON for fetch requests.
-- Components live in `resources/views/components/` (`page-header`, `module-home`, `module-carousel`, `topbar`, `form/*`, `tablas/*`, `molecules/*`):
-  - `x-form.text/select/date` accept `:full="true"` to take the full width.
-  - `x-molecules.form-filter` supports `layout="sidebar"|"responsive"|"grid"`. `grid` is used by the Rutas reports.
-- Tables use `dsh-table` / `dsh-table-wrap` from `resources/css/dashboard.css`. The legacy `x-tablas.table` also renders `dsh-table`. `resources/css/tables.css` and `layout.css` load only in the legacy `app.blade.php` layout, so they don't affect new screens.
-- **No CDNs** (some sites run local-only or behind VPNs that block them): every library comes from npm through Vite. Flowbite and Alpine are imported once in `resources/js/app.js` (`window.Alpine`, `window.Modal`, …); ApexCharts and flatpickr have their own entries, loaded only where needed with `@vite('resources/js/apexcharts.js')` / `@vite(['resources/css/flatpickr.css', 'resources/js/flatpickr.js'])` (el CSS va como entrada aparte: importado desde el JS no se aplica con el servidor de desarrollo). Don't add `<script src="https://…">` or Google/bunny fonts.
-  - Load order: Vite entries are modules (run after the HTML is parsed, before `DOMContentLoaded`). `app.js` comes first, so Alpine starts before page-specific entries: create charts in `DOMContentLoaded`, or, inside an Alpine `init()`, wait for it when `window.ApexCharts` isn't there yet. Flowbite auto-inits on `window` `load`, after `x-modal-ajax` / `x-modal-editar` create their instances.
-  - The former `flowbite.min.css` CDN used its own palette; `tailwind.config.js` (`tonosFlowbite`) pins those shades for red/orange/yellow/green/teal/blue/purple/pink. `indigo` is no longer indigo: it is the MTISS accent (see Identidad MTISS).
-- Use `x-cloak` for Alpine elements that start hidden; the global `[x-cloak]` rule is in `dashboard.css`.
-- Alerts: the global JS helper `showAlert(type, message)` comes from `<x-alerts />` (`resources/views/components/alerts.blade.php`), which is included in the layout.
-- **Identidad MTISS** (fusión del layout de GSK con el prototipo ERP MTISS V1, maqueta en `docs/plan/diseno/fusion.html`):
-  - Colors (`tailwind.config.js`): `indigo` IS the MTISS accent (600 = `#c93c1e`, 500 = `#e5502f` logo red), also available as `mtiss-*`; `kowi-*` is an alias of it. `grafito-*` = dark surfaces (800 `#333333` panel, 900 `#2a2a2a` rail/topbar). `bg-fondo` = `#eef2f5`.
-  - Fonts from npm (`resources/css/app.css`): Public Sans (`font-sans`, body), Archivo (`font-marca` / `font-titulo`, headings), JetBrains Mono (`font-mono`, `.mtiss-mono` for folios, accounts, RFC).
-  - Dark surfaces: `<x-fondo-mtiss />` (grafito + grid + red ring; replaces the Kowi photo) in login, error card, home and `x-page-header variante="oscuro"`. Work area: `.mtiss-cuadricula-clara`. The side panel is dark; the current screen is solid accent (`.nl-item-on`).
-- Brand assets live in `public/images/brand/`, generated by `node resources/brand/marca.mjs` from the hand-traced MTISS "S" symbol (source logo: `resources/brand/mtiss-logo-original.jpg`): `mtiss-mark.svg` (red, for dark or light backgrounds), `mtiss-mark-white.svg`, `mtiss-icon.svg` / `mtiss-icon-maskable.svg` (app icon), `mtiss-logo.jpg` / `mtiss-logo-220.jpg` (full logo on grafito, login). Then `npm run iconos`.
-- Installable apps (PWAs: the main app, Archivos and Notas) are defined only in `resources/brand/apps.json` (read by `config('apps')`). `npm run iconos [clave]` generates `public/images/apps/{clave}/` (icons, maskable, favicons, push badge) and `public/apps/{clave}.manifest.json`; bump the app's `version` when its icon changes. Layout `<head>`: `@include('partials.app-head', ['pwa' => clave])` (GSK layouts get it through `partials.favicon`); login: `<x-auth.shell pwa="clave">` with optional `vitrina` / `fondo` slots. Use `pwa`, not `app`: `$app` is Laravel's global view variable. PDF reports still use `images/logo-reports.png` (Kowi, pending to replace with the MTISS logo).
-- `public/web.config` sets browser caching: `/build` 1 year immutable (Vite hashes file names), `/images` 30 days. When replacing an image, rename it or add `?v=N`.
-- Reports usually expose a GET screen plus POST `/excel` (maatwebsite/excel) and `/pdf` (dompdf/snappy) routes.
+- **Módulos** (nwidart, activos en `modules_statuses.json`): `Core` (administración de la base), `Vitae` (Hoy en `/` con
+  nombre `home.home`, y Ajustes), `Tareas`, `Rutina`, `Semana`, `Diario`, `Finanzas`. Cada uno: `module.json`,
+  `Providers/{Nombre}ServiceProvider` + `RouteServiceProvider`, `routes/web.php`, `Entities/` (modelos),
+  `Http/Controllers/`, `resources/views/` (namespace = alias en minúsculas: `view('tareas::index')`), `database/sql/`.
+  Un módulo nuevo se agrega a mano (no `module:make`, que genera otra estructura) y su namespace en `composer.json`.
+- **Rutas de módulo:** `Route::prefix('<modulo>')->middleware(['auth', 'verified', 'can:<permiso>'])->name('<modulo>.')`.
+  Las acciones rápidas (marcar, completar, autoguardar) responden JSON cuando `$request->wantsJson()`.
+- **Permisos:** uno por módulo (`tareas`, `rutina`, `semana`, `diario`, `finanzas`). Cada script de módulo lo registra en
+  `modulos` > categoría > pantalla > permiso (así lo asigna el Core en Roles y permisos) y lo da a los roles
+  Administrador y Personal. El menú (`App\Support\NavegacionVitae`) muestra solo los módulos permitidos.
+- **Datos privados:** todo modelo con `user_id` usa `App\Models\Concerns\BelongsToUser` (global scope por usuario en
+  sesión, también para el administrador; asigna `user_id` al crear). Las tablas hijas sin `user_id` (`habit_logs`,
+  `account_rates`, `security_prices`) se filtran con `whereHas` del padre. Sin sesión no se ve nada: el scheduler y la
+  siembra usan `Modelo::deUsuario($usuario)`. Además, una Policy por modelo en cada método que recibe un modelo.
+- **Usuario nuevo:** `User::created` → `App\Services\VitaeStarterKit` (categorías, filas y etiquetas de Mi semana).
 
-## Archivos (`Modules/Archivos`, connection `ARCHIVOS`)
-- Central file storage (content in SQL Server) + the GSK Archivos app on its own subdomain. **Read `docs/archivos/GUIA.md` before using it**: contract, recipe to integrate a module (register a link type + batch resolver, `subir` + `vincular`, serve from the module's own route), permission rules, explorer endpoints, config and pitfalls.
-- Other modules inject `Modules\Archivos\Contratos\Archivos` (never read ARCHIVOS tables, never call the explorer routes). Decisions log: `docs/archivos/DECISIONES.md`.
+## Base de datos (riesgo alto)
 
+- SQL Server con `sqlsrv`; conexión por defecto `VITAE`. Las tablas NO se crean con migraciones: scripts SQL repetibles
+  por módulo en `Modules/<Modulo>/database/sql/` (y los de la plataforma en `database/sql/`). Claude escribe los scripts;
+  correrlos sobre `VITAE` requiere el visto bueno de Daniel.
+- Fechas de día en `DATE` y marcas de tiempo en `DATETIME2(3)`: no dependen del idioma español del servidor. Las tablas
+  heredadas del Core usan `datetime`: ahí compara con `->format('Ymd')` o `whereDate`.
+- Solo un camino de borrado en cascada hacia cada tabla (SQL Server no admite dos); lo demás se resuelve en eventos del
+  modelo (p. ej. `ScheduleTag::deleting` suelta la etiqueta de las actividades).
+- `type_permissions` tiene columnas (`description`, `target`) que no están en migraciones.
+
+## Interfaz
+
+- **Diseño híbrido** (`docs/diseno-visual.md`, sección "Diseño híbrido"): en computadora, el esqueleto de la base con la
+  identidad de Vitae; en celular, la app de Vitae con piezas de la base. Los componentes de la base (`x-navegacion.*`,
+  `x-page-header`, `x-fondo-mtiss`, `dsh-*`) ya llevan los colores de Vitae: úsalos, no hagas copias.
+- **Layout:** `<x-vitae-layout titulo seccion subtitulo :botones>`. Escritorio (lg+): `x-navegacion.lateral` (riel +
+  panel, desde la base de datos) y buscador Ctrl K. Encabezado por defecto `x-page-header variante="oscuro"` (el slot
+  `encabezado` lo reemplaza, como en Hoy). Contenido en `.mtiss-cuadricula-clara` con `max-w-[1200px]`. Celular: barra
+  marina (logo, buscador, cuenta), carrusel con las pantallas de la sección, `<x-tab-bar>` (Hoy, Tareas, Rutina, Diario,
+  Finanzas) y botón "+" (`<x-quick-add>`).
+- **Pantallas nuevas:** regístralas en `type_permissions` desde el script SQL del módulo (categoría y orden): así salen
+  en el panel, el carrusel del celular, el buscador y favoritos.
+- **Marca y patrones** (`docs/diseno-visual.md`, "Marca final y patrones"): logo `<x-vitae-logo>` (anillo del día +
+  "Vitae" a mano). SVG generados con `npm run marca` y luego `npm run iconos -- gsk`; nunca se editan a mano. Fondos
+  distintos por lugar: Constelación (encabezados), Órbitas (Hoy), Puntos de la semana (vacíos), amanecer (login) y
+  noche (errores).
+- **Componentes Vitae:** `x-bottom-sheet` (hoja inferior en celular, modal en escritorio; abrir con
+  `$dispatch('hoja:abrir', 'nombre')`), `x-destello`, `x-estado-vacio` (`ilustracion` para pantallas completas). Pendientes por fase: `x-mood-picker`,
+  `x-task-row`, `x-habit-week`, `x-money`, aviso con "Deshacer".
+- **Colores** como variables CSS en `resources/css/app.css`, conectadas a Tailwind: `ink`, `muted`, `canvas` (el `bg`
+  del diseño), `surface`, `soft`, `gold`, `gain`, `loss` (con opacidad: `bg-gold/20`). Modo oscuro por clase (`dark`),
+  según `users.theme` (auto / light / dark). Texto sobre dorado siempre `#1E2A44`.
+- **Clases de componente:** `.v-tarjeta`, `.v-etiqueta`, `.v-titulo`, `.v-btn-principal` (uno por pantalla),
+  `.v-btn-secundario`, `.v-btn-suave`, `.v-campo`, `.v-avance > span`, `.cifra` (números tabulares).
+- **Fuentes** desde npm (sin CDN): Nunito Sans (`font-sans`), Barlow Condensed (`font-titulo`), Caveat (`font-mano`, solo
+  saludo y frase del día).
+- **Íconos:** Lucide (`<x-lucide-sun class="h-5 w-5" />`, trazo 1.75 en `config/blade-lucide-icons.php`); dinámicos con
+  `<x-dynamic-component :component="'lucide-' . $icono" />`.
+- **JS:** `resources/js/vitae.js` (importado en `app.js` antes de `Alpine.start()`): `api(url, method, body)` con CSRF y JSON,
+  y los `Alpine.data` compartidos (`vitaeHoja`, …). Formularios funcionan sin JS (POST y redirect); Alpine los intercepta.
+- **Sin CDN:** todo desde npm vía Vite; nada de `<script src="https://…">` ni Google Fonts.
+- Las pantallas heredadas del Core (administración) conservan sus componentes; la paleta `indigo`/`grafito` de
+  `tailwind.config.js` ahora es el marino de Vitae.
+- `CoreServiceProvider` comparte `$modulo` / `$modulos` con todas las vistas: no uses esos nombres como props.

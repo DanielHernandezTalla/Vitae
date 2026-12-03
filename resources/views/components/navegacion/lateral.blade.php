@@ -97,14 +97,14 @@
     {{-- ===== Riel de módulos ===== --}}
     <nav class="nl-riel flex w-16 flex-col items-center gap-1 border-r border-white/10 bg-grafito-900 py-3" aria-label="Módulos" :class="asomado && !abierto && 'nl-con-panel'">
         <a href="{{ route('home.home') }}" class="mb-2 flex h-10 w-10 items-center justify-center" title="Inicio">
-            <img src="{{ asset('images/brand/mtiss-mark.svg') }}" alt="ERP MTISS" width="36" height="36" class="h-9 w-9">
+            <img src="{{ asset('images/brand/vitae-icon.svg') }}" alt="Vitae" width="36" height="36" class="h-9 w-9">
         </a>
 
         <a
             href="{{ route('home.home') }}"
             @class(['nl-mod group', 'nl-on' => !$moduloActualSlug])
             :class="{ 'nl-on': !actual && !seleccion }"
-            style="--c: #c93c1e"
+            style="--c: #E5A93B"
             aria-label="Inicio"
         >
             <span class="nl-dot">{{ \App\Support\IconoSvg::html('bi bi-house-door') }}</span>
@@ -599,7 +599,7 @@
 
                 // Estrella en una pantalla del panel (con la forma de home.favoritos para verla al instante)
                 estrella(p) { this.$store.favoritos.alternar(p); },
-                colorDe(modulo) { return this.menu.find(m => m.nombre === modulo)?.color || '#c93c1e'; },
+                colorDe(modulo) { return this.menu.find(m => m.nombre === modulo)?.color || '#E5A93B'; },
                 ico(i) { i = (i || '').trim(); return !i ? 'bi bi-file-earmark' : (i.startsWith('bi ') ? i : 'bi ' + i); },
 
                 plegada(nombre) { return this.plegadas.includes(nombre); },

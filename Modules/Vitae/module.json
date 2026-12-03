@@ -1,0 +1,11 @@
+{
+    "name": "Vitae",
+    "alias": "vitae",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Vitae\\Providers\\VitaeServiceProvider"
+    ],
+    "files": []
+}

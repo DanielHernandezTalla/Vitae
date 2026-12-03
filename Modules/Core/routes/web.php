@@ -12,7 +12,7 @@ use Modules\Core\Http\Controllers\SistemasController;
 use Modules\Core\Http\Controllers\TypePermisosController;
 use Modules\Core\Http\Controllers\UserController;
 
-Route::get('/', [HomeController::class, 'index'])->name('home.home');
+// "/" es la pantalla Hoy de Vitae (Modules/Vitae, ruta home.home)
 Route::get('/home/search-screens', [HomeController::class, 'searchScreens'])->name('home.searchScreens');
 Route::get('/home/shortcuts', [HomeController::class, 'shortcuts'])->name('home.shortcuts');
 // Favoritos del usuario en sesión (estrella en el menú lateral y en el home); sin permiso propio, como shortcuts

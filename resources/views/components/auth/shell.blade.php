@@ -1,84 +1,60 @@
 {{--
-    Contenedor de las pantallas de autenticación: fondo de la identidad MTISS (x-fondo-mtiss: grafito con cuadrícula)
-    y una sola tarjeta centrada con el formulario.
+    Pantallas de autenticación de Vitae (login, recuperar contraseña, verificar correo).
+    Escritorio: a la izquierda la escena del amanecer (el sol sale dentro del anillo del día) con el logo, el mensaje de
+    resources/brand/apps.json → login y la frase; a la derecha, la tarjeta con el formulario.
+    Celular: la escena arriba y la tarjeta encima, como hoja que sube.
 
-    pwa="chat" (clave de resources/brand/apps.json): la tarjeta lleva el ícono de esa app y la franja de su color.
-    Slot "vitrina": en escritorio, a la izquierda van los textos de la app (apps.json → login) y esta vista de ejemplo.
-    Slot "fondo": capas extra sobre la foto (p. ej. los cerditos del chat).
+    pwa = clave de apps.json (por defecto la app principal). Slot "vitrina": contenido extra bajo el mensaje (escritorio).
 --}}
 @props([
     'title',
     'subtitle' => null,
-    'pwa' => null,
+    'pwa' => 'gsk',
 ])
 
 @php
-    $datosApp = $pwa ? config("apps.$pwa") : null;
+    $datosApp = config('apps.' . ($pwa ?: 'gsk'));
+    $login = $datosApp['login'] ?? null;
 @endphp
 
-<div class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 sm:px-6 lg:px-10">
-    {{-- Fondo --}}
-    <x-fondo-mtiss :fijo="true" />
-    {{ $fondo ?? '' }}
-
-    <div @class(['relative flex w-full items-center justify-center', 'max-w-6xl gap-16 lg:justify-between' => isset($vitrina)])>
-        @if (isset($vitrina) && $datosApp)
-            {{-- Presentación de la app (escritorio) --}}
-            <section class="hidden max-w-md flex-1 text-white lg:block" aria-hidden="true">
-                <span class="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-medium text-white/90 ring-1 ring-white/15">
-                    <span class="h-1.5 w-1.5 rounded-full" style="background: {{ $datosApp['claro'] }}; box-shadow: 0 0 8px 2px {{ $datosApp['claro'] }}b3"></span>
-                    {{ $datosApp['nombre'] }} · {{ $datosApp['login']['etiqueta'] }}
-                </span>
-                <h2 class="mt-5 text-4xl font-bold leading-[1.1] tracking-tight">
-                    {{ $datosApp['login']['titulo'][0] }}<br><span class="bg-clip-text text-transparent" style="background-image: linear-gradient(90deg, #f6c9bd, {{ $datosApp['claro'] }})">{{ $datosApp['login']['titulo'][1] }}</span>
+<div class="relative flex min-h-screen flex-col bg-canvas lg:flex-row">
+    {{-- Escena --}}
+    <section class="relative h-[330px] shrink-0 overflow-hidden bg-[#1E2A44] text-white lg:h-auto lg:w-[54%]">
+        <img src="{{ asset('images/brand/vitae-amanecer.svg') }}" alt=""
+            class="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom">
+        {{ $fondo ?? '' }}
+        <div class="relative flex flex-col gap-4 px-6 pt-8 sm:px-10 lg:px-16 lg:pt-14">
+            <x-vitae-logo :tam="44" />
+            @if ($login)
+                <h2 class="m-0 mt-3 max-w-lg font-titulo text-[38px] leading-none text-white lg:mt-10 lg:text-[60px]">
+                    {{ $login['titulo'][0] }} {{ $login['titulo'][1] }}
                 </h2>
-                <p class="mt-4 text-[15px] leading-relaxed text-white/70">{{ $datosApp['login']['texto'] }}</p>
+                <p class="m-0 hidden max-w-md text-lg leading-relaxed text-[#C5CFDF] lg:block">{{ $login['texto'] }}</p>
+            @endif
+            <p class="m-0 hidden font-mano text-[30px] font-bold leading-tight text-[#F0BC55] lg:block">Importa la constancia, no la perfección.</p>
+            {{ $vitrina ?? '' }}
+        </div>
+    </section>
 
-                {{ $vitrina }}
-            </section>
-        @endif
+    {{-- Tarjeta --}}
+    <section class="relative -mt-8 flex flex-1 items-start justify-center rounded-t-[28px] bg-canvas px-4 pb-10 pt-6 lg:mt-0 lg:items-center lg:rounded-none lg:px-10">
+        <div class="w-full max-w-[420px] rounded-[24px] border border-soft bg-surface px-7 py-8 sm:px-9 sm:py-10">
+            <h1 class="m-0 font-titulo text-[38px] leading-none text-ink">{{ $title }}</h1>
+            @if ($subtitle)
+                <p class="m-0 mt-2 text-[15px] leading-relaxed text-muted">{{ $subtitle }}</p>
+            @else
+                <p class="m-0 mt-2 text-[15px] text-muted">Entra con tu cuenta para ver tu día.</p>
+            @endif
 
-        {{-- Tarjeta --}}
-        <div class="relative w-full max-w-[420px]">
-            <div class="relative overflow-hidden rounded-2xl bg-white px-7 py-9 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)] sm:px-9 sm:py-11">
-                @if ($datosApp && $datosApp['glifo'])
-                    <span class="absolute inset-x-0 top-0 h-1" style="background-image: linear-gradient(90deg, #c93c1e, {{ $datosApp['color'] }})"></span>
-                @else
-                    <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-600 via-indigo-500 to-kowi-500"></span>
+            <div class="mt-7">
+                @if (session('status'))
+                    <x-auth.alert type="success">{{ session('status') }}</x-auth.alert>
                 @endif
 
-                <div class="text-center">
-                    @if ($datosApp)
-                        <div class="inline-flex items-center gap-4">
-                            <span class="inline-flex overflow-hidden rounded-xl bg-grafito-800 ring-1 ring-black/5"><img src="{{ asset('images/brand/mtiss-logo-220.jpg') }}" alt="MTISS · Mayo - TI Solutions &amp; Services" width="110" height="88" class="h-[88px] w-auto"></span>
-                            <span class="h-12 w-px bg-gray-200"></span>
-                            <img src="{{ asset("images/apps/$pwa/icon.svg") }}?v={{ $datosApp['version'] }}" alt="{{ $datosApp['nombre'] }}" width="40" height="40" class="h-10 w-10">
-                        </div>
-                    @else
-                        <span class="inline-flex overflow-hidden rounded-xl bg-grafito-800 ring-1 ring-black/5"><img src="{{ asset('images/brand/mtiss-logo-220.jpg') }}" alt="MTISS · Mayo - TI Solutions &amp; Services" width="110" height="88" class="h-[88px] w-auto"></span>
-                    @endif
-
-                    <h1 class="mt-6 text-2xl font-semibold tracking-tight text-gray-900">{{ $title }}</h1>
-                    <p class="mt-2 flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-kowi-600">
-                        <span class="h-px w-6 bg-kowi-400"></span>
-                        {{ now()->locale('es')->isoFormat('dddd, D [de] MMMM [de] YYYY') }}
-                        <span class="h-px w-6 bg-kowi-400"></span>
-                    </p>
-                    @if ($subtitle)
-                        <p class="mt-4 text-sm leading-relaxed text-gray-500">{{ $subtitle }}</p>
-                    @endif
-                </div>
-
-                <div class="mt-8">
-                    @if (session('status'))
-                        <x-auth.alert type="success">{{ session('status') }}</x-auth.alert>
-                    @endif
-
-                    {{ $slot }}
-                </div>
-
-                <p class="mt-6 border-t border-gray-100 pt-4 text-center text-xs text-gray-400">&copy; {{ date('Y') }} MTISS · Mayo - TI Solutions &amp; Services</p>
+                {{ $slot }}
             </div>
+
+            <p class="m-0 mt-6 border-t border-soft pt-4 text-center text-xs text-muted">&copy; {{ date('Y') }} Vitae</p>
         </div>
-    </div>
+    </section>
 </div>

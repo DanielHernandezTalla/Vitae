@@ -4,16 +4,12 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Iniciar sesión') - {{ config('app.name', 'ERP MTISS') }}</title>
+    <title>@yield('title', 'Iniciar sesión') · {{ config('app.name', 'Vitae') }}</title>
 
     @include('partials.favicon')
 
+    {{-- Letras de Vitae (Nunito Sans, Barlow Condensed y Caveat) desde app.css, sin descargas externas --}}
     @vite(['resources/css/app.css'])
-
-    <style>
-        /* Fuente del sistema (sin descargas externas): Segoe UI en Windows, San Francisco en Mac/iOS, Roboto en Android */
-        body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; }
-    </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-gray-800 antialiased">
     <main id="app" class="min-h-screen">

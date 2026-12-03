@@ -1,8 +1,121 @@
-/* Tipografías MTISS desde npm (sin CDN): Archivo (títulos y marca), Public Sans (texto), JetBrains Mono (folios y cuentas) */
-@import '@fontsource-variable/archivo/wdth.css';
-@import '@fontsource-variable/public-sans/wght.css';
+/* Tipografías de Vitae desde npm (sin CDN): Nunito Sans (texto y cifras), Barlow Condensed (títulos y etiquetas),
+   Caveat (solo el saludo y la frase del día). JetBrains Mono se queda para folios de las pantallas heredadas. */
+@import '@fontsource-variable/nunito-sans/wght.css';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/caveat/600.css';
+@import '@fontsource/caveat/700.css'; /* logotipo */
 @import '@fontsource-variable/jetbrains-mono/wght.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/*
+    Colores de Vitae (docs/diseno-visual.md). Canales RGB para usarlos con opacidad en Tailwind (bg-gold/20).
+    Tailwind: text-ink, text-muted, bg-canvas, bg-surface, bg-soft, bg-gold, text-gain, text-loss.
+    El modo oscuro cambia solo con la clase "dark" en <html>.
+*/
+@layer base {
+    :root {
+        --v-ink: 30 42 68;          /* #1E2A44 títulos, texto principal */
+        --v-muted: 95 107 128;      /* #5F6B80 texto secundario */
+        --v-canvas: 242 245 249;    /* #F2F5F9 fondo de la app */
+        --v-surface: 255 255 255;   /* #FFFFFF tarjetas y hojas */
+        --v-soft: 225 231 240;      /* #E1E7F0 encabezados de tarjeta, casillas vacías, campos */
+        --v-gold: 229 169 59;       /* #E5A93B acento: logros, rachas, botón principal */
+        --v-gain: 47 138 104;       /* #2F8A68 ingresos, ganancias */
+        --v-loss: 194 72 63;        /* #C2483F gastos, deudas, pérdidas, atrasos */
+        color-scheme: light;
+    }
+
+    .dark {
+        --v-ink: 230 235 243;       /* #E6EBF3 */
+        --v-muted: 152 163 184;     /* #98A3B8 */
+        --v-canvas: 14 20 34;       /* #0E1422 */
+        --v-surface: 23 32 51;      /* #172033 */
+        --v-soft: 36 48 73;         /* #243049 */
+        --v-gold: 240 188 85;       /* #F0BC55 */
+        --v-gain: 77 179 140;       /* #4DB38C */
+        --v-loss: 226 117 108;      /* #E2756C */
+        color-scheme: dark;
+    }
+}
+
+@layer components {
+    /* Pantallas de Vitae: fondo, texto e interlineado base */
+    .vitae {
+        @apply bg-canvas font-sans text-base leading-normal text-ink antialiased;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Cifras de dinero y avances: columnas alineadas */
+    .cifra {
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* Título de pantalla: 32 / 40 px Barlow Condensed */
+    .v-titulo {
+        @apply font-titulo text-[32px] leading-tight text-ink lg:text-[40px];
+    }
+
+    /* Tarjeta: superficie, esquinas 20 px, borde soft, sin sombra */
+    .v-tarjeta {
+        @apply rounded-[20px] border border-soft bg-surface p-[18px] lg:p-6;
+    }
+
+    /* Encabezado de tarjeta tipo etiqueta ("MAÑANA") */
+    .v-etiqueta {
+        @apply inline-flex items-center gap-1.5 rounded-lg bg-soft px-2.5 py-1 font-titulo text-[15px] uppercase leading-none tracking-[0.08em] text-ink;
+    }
+
+    /* Botones: principal (dorado, uno por pantalla), secundario (ink) y suave */
+    .v-btn {
+        @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] px-5 font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:opacity-50;
+    }
+    .v-btn-principal {
+        @apply v-btn bg-gold text-[#1E2A44] hover:brightness-105;
+    }
+    .v-btn-secundario {
+        @apply v-btn bg-ink text-surface hover:opacity-90;
+    }
+    .v-btn-suave {
+        @apply v-btn border border-soft bg-transparent text-ink hover:bg-soft/60;
+    }
+
+    /* Campo de texto: fondo canvas, borde soft, 16 px (evita el zoom de iOS), foco dorado */
+    .v-campo {
+        @apply block w-full rounded-xl border border-soft bg-canvas px-3.5 py-3 text-base text-ink placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
+    }
+
+    /* Barra de avance: 8 px, fondo soft, relleno dorado */
+    .v-avance {
+        @apply h-2 w-full overflow-hidden rounded-full bg-soft;
+    }
+    .v-avance > span {
+        @apply block h-full rounded-full bg-gold transition-[width] duration-300;
+    }
+}
+
+/* Foco visible con teclado: anillo dorado de 2 px */
+.vitae :focus-visible {
+    outline: 2px solid rgb(var(--v-gold));
+    outline-offset: 2px;
+}
+
+/* Muesca y barra de inicio del celular */
+.pb-seguro {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+.pt-seguro {
+    padding-top: env(safe-area-inset-top);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vitae *,
+    .vitae *::before,
+    .vitae *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

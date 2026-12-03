@@ -1,5 +1,11 @@
 {
     "Core": true,
-    "Archivos": true,
-    "Notas": true
+    "Archivos": false,
+    "Notas": false,
+    "Vitae": true,
+    "Tareas": true,
+    "Rutina": true,
+    "Semana": true,
+    "Diario": true,
+    "Finanzas": true
 }

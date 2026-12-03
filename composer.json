@@ -11,6 +11,7 @@
         "php": "^8.2",
         "barryvdh/laravel-dompdf": "^3.1",
         "barryvdh/laravel-snappy": "^1.0",
+        "brick/math": "^0.14.8",
         "guzzlehttp/guzzle": "^7.2",
         "ladumor/laravel-pwa": "^0.0.4",
         "laravel/framework": "^11.0",
@@ -21,6 +22,7 @@
         "laravel/ui": "^4.2",
         "laraveles/spanish": "^1.5",
         "maatwebsite/excel": "^3.1",
+        "mallardduck/blade-lucide-icons": "^2.0",
         "minishlink/web-push": "^9.0",
         "nwidart/laravel-modules": "11.0",
         "predis/predis": "^2.2",
@@ -43,7 +45,13 @@
             "Database\\Seeders\\": "database/seeders/",
             "Modules\\Core\\": "Modules/Core/",
             "Modules\\Archivos\\": "Modules/Archivos/",
-            "Modules\\Notas\\": "Modules/Notas/"
+            "Modules\\Notas\\": "Modules/Notas/",
+            "Modules\\Vitae\\": "Modules/Vitae/",
+            "Modules\\Tareas\\": "Modules/Tareas/",
+            "Modules\\Rutina\\": "Modules/Rutina/",
+            "Modules\\Semana\\": "Modules/Semana/",
+            "Modules\\Diario\\": "Modules/Diario/",
+            "Modules\\Finanzas\\": "Modules/Finanzas/"
         },
         "files": [
             "app/Helpers/PermissionHelper.php"

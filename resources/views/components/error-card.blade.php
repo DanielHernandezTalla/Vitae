@@ -1,6 +1,6 @@
 {{--
-    Tarjeta para páginas de error (403, 404, ...). Mismo lenguaje visual que el login
-    (foto de Kowi con capa gris/índigo y tarjeta blanca) y que el inicio (íconos enmarcados, acentos kowi).
+    Páginas de error (403, 404, …) de Vitae: escena de noche (luna, el anillo tenue y un destello perdido) con el código
+    en dorado, el mensaje, la dirección pedida y los botones. El slot "icon" se acepta por compatibilidad y no se usa.
 --}}
 @props([
     'code',
@@ -8,73 +8,37 @@
     'message' => null,
 ])
 
-<div class="relative flex min-h-screen flex-col overflow-hidden">
-    {{-- Fondo --}}
-    <x-fondo-mtiss />
+<div class="relative flex min-h-screen flex-col overflow-hidden bg-[#1A2440] text-white">
+    <img src="{{ asset('images/brand/vitae-noche.svg') }}" alt=""
+        class="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom">
 
-    <div class="relative flex flex-1 items-center justify-center px-4 py-10 sm:px-6">
-        <div class="w-full max-w-[480px]">
-            <div class="relative overflow-hidden rounded-2xl bg-white shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)]">
-                <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-indigo-600 via-indigo-500 to-kowi-500"></span>
+    <div class="relative flex flex-1 flex-col px-6 py-8 sm:px-12 lg:px-20 lg:py-14">
+        <a href="{{ url('/') }}" class="self-start no-underline" aria-label="Vitae">
+            <x-vitae-logo :tam="36" />
+        </a>
 
-                <div class="px-7 pb-8 pt-9 sm:px-9 sm:pt-10">
-                    {{-- Código + ícono --}}
-                    <div class="flex items-center justify-between gap-4">
-                        <div class="min-w-0">
-                            <p class="m-0 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-kowi-600">
-                                <span class="h-px w-6 bg-kowi-400"></span>Error {{ $code }}
-                            </p>
-                            <h1 class="m-0 mt-2 text-2xl font-semibold tracking-tight text-gray-900">{{ $title }}</h1>
-                        </div>
-                        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-kowi-200 bg-gradient-to-br from-kowi-50 to-white text-kowi-600 shadow-sm ring-4 ring-kowi-50/60">
-                            {{ $icon }}
-                        </span>
-                    </div>
+        <div class="mt-10 max-w-lg lg:mt-20">
+            <p class="m-0 font-titulo text-[88px] leading-[.85] text-[#F0BC55]">{{ $code }}</p>
+            <h1 class="m-0 mt-3 font-titulo text-[38px] leading-none text-white lg:text-[46px]">{{ $title }}</h1>
+            @if ($message)
+                <p class="m-0 mt-3 text-[16px] leading-relaxed text-[#C5CFDF]">{{ $message }}</p>
+            @endif
 
-                    @if ($message)
-                        <p class="m-0 mt-4 text-sm leading-relaxed text-gray-600">{{ $message }}</p>
-                    @endif
+            {{-- Dirección pedida (para reportarla) --}}
+            <p class="m-0 mt-5 inline-flex max-w-full items-center gap-2 rounded-xl bg-white/10 px-3.5 py-2 font-mono text-xs text-[#C5CFDF]">
+                <span class="truncate" title="{{ request()->fullUrl() }}">{{ '/' . ltrim(request()->path(), '/') }}</span>
+            </p>
 
-                    {{-- Dirección solicitada (para reportarla al administrador) --}}
-                    <div class="mt-5 flex items-center gap-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5">
-                        <svg class="h-4 w-4 shrink-0 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" /></svg>
-                        <span class="min-w-0 flex-1 truncate font-mono text-xs text-gray-600" title="{{ request()->fullUrl() }}">{{ '/' . ltrim(request()->path(), '/') }}</span>
-                    </div>
-
-                    <div class="mt-6 flex flex-col-reverse gap-3 sm:flex-row">
-                        <x-auth.button type="button" variant="secondary"
-                            onclick="history.length > 1 ? history.back() : (window.location.href = '{{ url('/') }}')">
-                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" /></svg>
-                            Regresar
-                        </x-auth.button>
-
-                        @guest
-                            <x-auth.button :href="route('login')">Iniciar sesión</x-auth.button>
-                        @else
-                            <x-auth.button :href="url('/')">
-                                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
-                                Ir al inicio
-                            </x-auth.button>
-                        @endguest
-                    </div>
-
-                    {{-- <div class="mt-6 flex items-start gap-2.5 rounded-xl border border-kowi-200 bg-kowi-50 px-4 py-3 text-xs leading-relaxed text-kowi-900">
-                        <svg class="mt-0.5 h-4 w-4 shrink-0 text-kowi-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                        <p class="m-0">Si crees que se trata de un error, comunícate con el administrador del sistema e indica la dirección de arriba.</p>
-                    </div> --}}
-                </div>
-
-                {{-- Pie: marca + sesión --}}
-                <div class="flex items-center justify-between gap-3 border-t border-gray-100 bg-gray-50/70 px-7 py-3.5 sm:px-9">
-                    <span class="flex items-center gap-2"><img src="{{ asset('images/brand/mtiss-mark.svg') }}" alt="" width="28" height="28" class="h-7 w-7"><span class="font-marca text-sm font-extrabold tracking-wide text-grafito-800">MTISS</span></span>
-                    <span class="truncate text-xs text-gray-400">
-                        @auth
-                            {{ Auth::user()->name }}
-                        @else
-                            &copy; {{ date('Y') }} MTISS
-                        @endauth
-                    </span>
-                </div>
+            <div class="mt-7 flex flex-wrap gap-3">
+                @guest
+                    <a href="{{ route('login') }}" class="inline-flex min-h-[48px] items-center rounded-[14px] bg-gold px-5 font-extrabold text-[#1E2A44] no-underline">Iniciar sesión</a>
+                @else
+                    <a href="{{ url('/') }}" class="inline-flex min-h-[48px] items-center rounded-[14px] bg-gold px-5 font-extrabold text-[#1E2A44] no-underline">Ir a Hoy</a>
+                @endguest
+                <button type="button" onclick="history.length > 1 ? history.back() : (window.location.href = '{{ url('/') }}')"
+                    class="inline-flex min-h-[48px] items-center rounded-[14px] border border-white/25 bg-white/5 px-5 font-bold text-white">
+                    Regresar
+                </button>
             </div>
         </div>
     </div>

@@ -74,8 +74,8 @@ return [
     |
     */
 
-    // 'timezone' => 'UTC',
-    'timezone' => 'America/Hermosillo',
+    // Vitae: marcas de tiempo en UTC; "hoy" se calcula con la zona de cada usuario (App\Services\UserClock)
+    'timezone' => 'UTC',
 
     /*
     |--------------------------------------------------------------------------
