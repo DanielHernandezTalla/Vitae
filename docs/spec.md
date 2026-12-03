@@ -111,10 +111,10 @@ Tu rutina se divide en 4 bloques, igual que tu hoja "Mi rutina diaria": **Mañan
 - **Corregir días pasados:** se puede marcar o desmarcar cualquier día de la semana actual o anterior, nunca un día futuro.
 - **Frase del día** (como tu "Tip extra"): texto corto editable que aparece al pie de la rutina.
 
-* [ ] Un paso que no aplica hoy no aparece en la lista del día
-* [ ] Un paso semanal marcado el miércoles aparece hecho hasta el domingo y vacío el lunes siguiente
-* [ ] El bloque abierto cambia según la hora local
-* [ ] La tabla semanal coincide con lo marcado día por día
+* [x] Un paso que no aplica hoy no aparece en la lista del día
+* [x] Un paso semanal marcado el miércoles aparece hecho hasta el domingo y vacío el lunes siguiente
+* [x] El bloque abierto cambia según la hora local
+* [x] La tabla semanal coincide con lo marcado día por día
 
 ### Mi semana (calendario)
 
@@ -130,10 +130,10 @@ Es tu hoja "Mi semana organizada" dentro de la app: un calendario de lunes a dom
 - **Celular:** selector de días (L M M J V S D) arriba y la agenda del día en lista vertical, ordenada por hora. **Escritorio:** la cuadrícula completa de 7 columnas, igual a tu hoja.
 - **Navegación:** semana anterior / siguiente; las semanas pasadas quedan como historial.
 
-* [ ] Cambiar la semana tipo actualiza las semanas futuras, no las pasadas
-* [ ] Un cambio de una sola semana no modifica la plantilla
-* [ ] Cada día muestra plan, avance de rutina y tareas con fecha
-* [ ] En celular, la agenda del día se lee sin desplazamiento lateral
+* [x] Cambiar la semana tipo actualiza las semanas futuras, no las pasadas
+* [x] Un cambio de una sola semana no modifica la plantilla
+* [x] Cada día muestra plan, avance de rutina y tareas con fecha
+* [x] En celular, la agenda del día se lee sin desplazamiento lateral
 
 ### Diario
 
@@ -629,15 +629,15 @@ Son 7 fases para tener la v1 en producción hacia el 28 de diciembre, usarla y a
 
 **Fase 2 — Rutina y Mi semana (7 al 12 de diciembre)**
 
-- [ ] Seeder con tu rutina y tu semana tipo del Anexo, para empezar con tus datos reales
-- [ ] Rutina de hoy: 4 bloques, casillas, avance y bloque del momento según la hora
-- [ ] Pasos semanales que se reinician cada lunes
-- [ ] Rutina semanal: tabla pasos × L–D como tu hoja
-- [ ] Servicio `HabitStreak` con tests unitarios (días que no aplican, pasos semanales, hoy sin marcar)
-- [ ] Servicio `WeekPlanner` que arma cada semana desde la plantilla, con tests
-- [ ] Mi semana: cuadrícula en escritorio, selector de día y agenda en celular, marcar hecha u omitida
-- [ ] Editar la semana tipo, etiquetas de color y notas de la semana
-- [ ] Cada día del calendario muestra avance de rutina y tareas con fecha
+- [x] Seeder con tu rutina y tu semana tipo del Anexo, para empezar con tus datos reales
+- [x] Rutina de hoy: 4 bloques, casillas, avance y bloque del momento según la hora
+- [x] Pasos semanales que se reinician cada lunes
+- [x] Rutina semanal: tabla pasos × L–D como tu hoja
+- [x] Servicio `HabitStreak` con tests unitarios (días que no aplican, pasos semanales, hoy sin marcar)
+- [x] Servicio `WeekPlanner` que arma cada semana desde la plantilla, con tests
+- [x] Mi semana: cuadrícula en escritorio, selector de día y agenda en celular, marcar hecha u omitida
+- [x] Editar la semana tipo, etiquetas de color y notas de la semana
+- [x] Cada día del calendario muestra avance de rutina y tareas con fecha
 
 **Fase 3 — Diario (13 y 14 de diciembre)**
 

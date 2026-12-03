@@ -1,0 +1,34 @@
+# Decisiones de Vitae
+
+Detalles que `docs/spec.md` no define y que se decidieron al construir, con el diseño híbrido como guía.
+Si alguna no te convence, se cambia; cada una dice dónde vive.
+
+## Fase 2 · Rutina y Mi semana
+
+- **Pantallas extra en el menú.** El menú de la base muestra una pantalla solo si el rol tiene un permiso ligado a
+  ella. Por eso "Rutina semanal" (`rutina.semana`) y "Semana tipo" (`semana.plantilla`) tienen su propio permiso,
+  dado a Administrador y Personal. El acceso real lo sigue dando el permiso del módulo (`rutina`, `semana`) en las rutas.
+- **Carrusel compartido.** En el celular, Rutina y Mi semana comparten pestaña: el carrusel junta sus pantallas
+  (Rutina de hoy · Rutina semanal · Mi semana · Semana tipo). Es el selector "Hoy | Semana | Mi semana" de la spec.
+  `App\Support\NavegacionVitae::GRUPOS_CARRUSEL`.
+- **Avance del día** = pasos diarios (mañana, día, noche) cumplidos de los que aplican ese día. Los semanales no
+  entran porque son de la semana, no del día.
+- **Racha de pasos semanales** se cuenta en semanas; la semana actual sin marcar no la rompe. El cumplimiento
+  semanal es el % de semanas cumplidas que tocan los últimos 30 días.
+- **Historial de la racha:** empieza el día que se creó el paso, o antes si se marcaron días anteriores
+  (corregir la semana pasada). Se revisa hasta un año atrás.
+- **Marcar un semanal otro día de la misma semana lo desmarca** (toca la casilla de la semana, no la de un día).
+- **Frase del día** se edita al pie de la rutina (`PUT /rutina/frase`), no en Ajustes, porque ahí se lee.
+- **Editar pasos:** botón "Editar pasos" que muestra todos los pasos (también los que hoy no aplican), flechas para
+  ordenar y una hoja para nombre, bloque, días y nota. Archivar se deshace desde el aviso.
+- **Semanas armadas:** tabla nueva `schedule_weeks` (usuario + lunes). Sin ella, una semana a la que le quitaste todo
+  se volvería a llenar al abrirla.
+- **"Semanas futuras"** = días después de hoy. Cambiar la plantilla hoy no cambia lo de hoy ni lo pasado.
+- **Borrar una fila** se lleva sus actividades de la plantilla y de todas las semanas (la pantalla lo avisa y pide un
+  segundo toque). Borrar una etiqueta deja sus actividades sin etiqueta.
+- **Borrar con segundo toque** ("¿Borrar?") en vez de diálogos de confirmación.
+- **Anexo:** los días "Libre" o "Nada" quedan sin etiqueta; Despertar y Dormir no llevan etiqueta (no están en la
+  leyenda). Los horarios van en inicio/fin y el título queda corto ("Gym", "Trabajo"). Comando:
+  `php artisan vitae:cargar-anexo <correo>` (repetible: no toca lo que el usuario ya tenga).
+- **Policy compartida:** los modelos con `user_id` usan `App\Policies\DuenoPolicy` (dueño = puede), registrada por
+  modelo en cada módulo. `TaskPolicy` se queda como estaba.

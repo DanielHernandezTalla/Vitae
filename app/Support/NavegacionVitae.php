@@ -26,6 +26,18 @@ class NavegacionVitae
     /** Las 5 pestañas del celular: Mi semana vive dentro de Rutina (selector Hoy | Semana | Mi semana). */
     public const PESTANAS = ['hoy', 'tareas', 'rutina', 'diario', 'finanzas'];
 
+    /** Módulos que comparten pestaña y carrusel en el celular (nombre de `modulos` en minúsculas). */
+    public const GRUPOS_CARRUSEL = [
+        'rutina' => ['rutina', 'semana'],
+        'semana' => ['rutina', 'semana'],
+    ];
+
+    /** @return list<string>|null */
+    public static function grupoCarrusel(?string $seccion): ?array
+    {
+        return self::GRUPOS_CARRUSEL[$seccion] ?? null;
+    }
+
     /** @return array<string, array{texto: string, url: string, icono: string, activa: list<string>}> */
     public static function secciones(?User $usuario): array
     {

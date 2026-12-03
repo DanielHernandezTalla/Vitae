@@ -8,6 +8,8 @@
 import Alpine from 'alpinejs';
 // Pantallas de cada módulo (Alpine.data), registradas antes de Alpine.start()
 import { tareasApp } from './vitae/tareas';
+import { rutinaApp, rutinaSemanaApp } from './vitae/rutina';
+import { semanaApp, plantillaApp } from './vitae/semana';
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
@@ -122,3 +124,7 @@ Alpine.data('vitaeHoja', (nombre) => ({
 
 // Pantallas
 Alpine.data('tareasApp', tareasApp);
+Alpine.data('rutinaApp', rutinaApp);
+Alpine.data('rutinaSemanaApp', rutinaSemanaApp);
+Alpine.data('semanaApp', semanaApp);
+Alpine.data('plantillaApp', plantillaApp);

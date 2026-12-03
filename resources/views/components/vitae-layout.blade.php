@@ -17,8 +17,13 @@
     $usuario = auth()->user();
     $tema = $usuario?->theme ?? 'auto';
 
-    // Carrusel del celular: las pantallas de la sección actual que el usuario puede abrir (las mismas del panel)
-    $pantallasSeccion = collect($modulo?->categorias ?? [])->sortBy('orden')
+    // Carrusel del celular: las pantallas de la sección actual que el usuario puede abrir (las mismas del panel).
+    // Rutina y Mi semana comparten pestaña, así que juntan sus pantallas (Rutina de hoy | Rutina semanal | Mi semana | Semana tipo)
+    $grupo = \App\Support\NavegacionVitae::grupoCarrusel($seccion);
+    $fuentes = $grupo
+        ? collect($modulos ?? [])->filter(fn ($m) => in_array(mb_strtolower($m->name), $grupo, true))
+        : collect([$modulo])->filter();
+    $pantallasSeccion = $fuentes->flatMap(fn ($m) => collect($m->categorias ?? []))->sortBy('orden')
         ->flatMap(fn ($c) => collect($c->typePermissions ?? [])->sortBy('orden'))
         ->filter(fn ($p) => $p->route_name && Route::has($p->route_name))
         ->values();

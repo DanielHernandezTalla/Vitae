@@ -11,6 +11,7 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - `docs/spec.md`: especificación funcional y técnica (módulos, permisos, modelo de datos, rutas, plan por fases). Es la fuente de verdad.
 - `docs/diseno-visual.md`: colores, tipografía, componentes y pantallas. Todo lo visual sale de aquí.
 - `database/sql/README.md`: cómo se crean y cambian las tablas.
+- `docs/DECISIONES.md`: detalles que la spec no define y cómo se decidieron. Anota ahí cada decisión nueva.
 
 ## Cómo trabajar
 
@@ -38,6 +39,7 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - Servidor local: `php artisan serve --port=8001` (config `vitae` en `.claude/launch.json`).
 - Tablas: `.\database\sql\instalar.ps1 -BD VITAE` y `-BD VITAE_TEST` (ver `database/sql/README.md`).
 - Usuario creado por SQL (sin la siembra inicial): `php artisan vitae:preparar-usuario <correo>`.
+- Rutina y semana tipo del Anexo de la spec a un usuario: `php artisan vitae:cargar-anexo <correo>` (repetible).
 - Si `artisan` truena por un proveedor que ya no existe: borra `bootstrap/cache/*.php` y `storage/framework/cache/data/*`.
 
 ## Arquitectura
@@ -103,7 +105,7 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
   (p. ej. `tareasApp`), importado y registrado en `vitae.js`: los datos llegan del servidor como JSON (`@js`) y cada
   cambio es optimista (se ve al instante, se revierte con aviso si el servidor falla).
 - **Patrón de módulo (Tareas es el modelo):** servicio en `Modules/<M>/Services` (reglas y forma JSON), Form Request en
-  `Http/Requests`, Policy en `Policies` registrada con `Gate::policy` en el ServiceProvider, controlador que responde
+  `Http/Requests`, Policy registrada con `Gate::policy` en el ServiceProvider (`AppPoliciesDuenoPolicy` sirve para cualquier modelo con `user_id`), controlador que responde
   JSON con `wantsJson()` y redirige si no, y tests de feature con el aislamiento entre usuarios. Formularios funcionan sin JS (POST y redirect); Alpine los intercepta.
 - **Sin CDN:** todo desde npm vía Vite; nada de `<script src="https://…">` ni Google Fonts.
 - Las pantallas heredadas del Core (administración) conservan sus componentes; la paleta `indigo`/`grafito` de
