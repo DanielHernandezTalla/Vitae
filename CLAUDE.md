@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Vitae: app personal para administrar el día (pendientes, rutina, Mi semana, diario y dinero), instalable como PWA, para
-celular y computadora. Laravel 11 + Blade + Alpine.js + Tailwind, SQL Server, PHP ^8.2. Toda la interfaz en español de México.
+celular y computadora. Laravel 11 + Blade + Alpine.js + Tailwind, MySQL/MariaDB o SQL Server (driver desde el `.env`), PHP ^8.2. Toda la interfaz en español de México.
 
 Nació el 2026-12-02 como copia de la rama `base` de ERP MTISS (commit `7099fa2`: Core, layout, componentes, roles y
 permisos). De la base se usan el login, los usuarios, Spatie y la administración de Core; Archivos y Notas están desactivados.
@@ -32,12 +32,14 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 ## Commands
 
 - Assets: `npm run dev` / `npm run build`. Build OBLIGATORIO al agregar clases de Tailwind; clases dinámicas van en
-  `safelist` de `tailwind.config.js`.
+  `safelist` de `tailwind.config.js`. `public/build` va en el repo (Hostinger no tiene Node): commitea el build junto con
+  cualquier cambio de CSS/JS/clases.
 - Blade: `php artisan view:clear` y `php artisan view:cache`. Lint: `php -l <archivo>`. Formato: `vendor/bin/pint`.
 - Rutas: `php artisan route:list --name=<patrón>`.
-- Tests: `php artisan test` (base `VITAE_TEST`, forzada en `phpunit.xml`; cada test usa `DatabaseTransactions`).
+- Tests: `php artisan test` (base de `.env.testing`, fuera del repo; `TestCase` falla si su nombre no lleva "test"; cada test usa `DatabaseTransactions`).
 - Servidor local: `php artisan serve --port=8001` (config `vitae` en `.claude/launch.json`).
-- Tablas: `.\database\sql\instalar.ps1 -BD VITAE` y `-BD VITAE_TEST` (ver `database/sql/README.md`).
+- Tablas: SQL Server `.\database\sql\instalar.ps1 -BD VITAE`; MySQL `.\database\sql\instalar-mysql.ps1` (ver
+  `database/sql/README.md` y `database/sql/mysql/README.md`).
 - Usuario creado por SQL (sin la siembra inicial): `php artisan vitae:preparar-usuario <correo>`.
 - Rutina y semana tipo del Anexo de la spec a un usuario: `php artisan vitae:cargar-anexo <correo>` (repetible).
 - Finanzas diario (en el scheduler cada 5 min; el servidor necesita `php artisan schedule:run` cada minuto en cron):
@@ -64,9 +66,11 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 
 ## Base de datos (riesgo alto)
 
-- SQL Server con `sqlsrv`; conexión por defecto `VITAE`. Las tablas NO se crean con migraciones: scripts SQL repetibles
-  por módulo en `Modules/<Modulo>/database/sql/` (y los de la plataforma en `database/sql/`). Claude escribe los scripts;
-  correrlos sobre `VITAE` requiere el visto bueno de Daniel.
+- Dos motores: `DB_CONNECTION=mysql` (producción en Hostinger, MariaDB 11.8) o `sqlsrv`. Las tablas NO se crean con
+  migraciones: scripts SQL repetibles por módulo en `Modules/<Modulo>/database/sql/` (y los de la plataforma en
+  `database/sql/`), cada uno con su copia MySQL del mismo nombre en la subcarpeta `mysql/`. **Si cambias un script,
+  cambia los dos.** Claude escribe los scripts; correrlos sobre una base requiere el visto bueno de Daniel.
+- Consultas que sirvan en los dos motores: `COALESCE`, `CONCAT`, `->limit()`; lo que cambia va en `App\Support\Sql`.
 - Fechas de día en `DATE` y marcas de tiempo en `DATETIME2(3)`: no dependen del idioma español del servidor. Las tablas
   heredadas del Core usan `datetime`: ahí compara con `->format('Ymd')` o `whereDate`.
 - Solo un camino de borrado en cascada hacia cada tabla (SQL Server no admite dos); lo demás se resuelve en eventos del
@@ -121,3 +125,13 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - Las pantallas heredadas del Core (administración) conservan sus componentes; la paleta `indigo`/`grafito` de
   `tailwind.config.js` ahora es el marino de Vitae.
 - `CoreServiceProvider` comparte `$modulo` / `$modulos` con todas las vistas: no uses esos nombres como props.
+
+## Producción (Hostinger)
+
+- https://vitae.mtiss.com.mx, misma cuenta que ERP MTISS. hPanel > Despliegues (GitHub, rama `main`) vuelve a clonar
+  el repo en `~/domains/vitae.mtiss.com.mx/public_html/public` y corre `composer install` (sin `proc_open`: por eso
+  `App\Support\ComposerScripts` y la plataforma PHP 8.2 fija en `composer.json`). `public_html/.htaccess` (fuera del
+  repo) manda todo a `public/public`; el `.htaccess` de la raíz del repo bloquea lo demás.
+- `.env` y `storage` viven en `~/domains/vitae.mtiss.com.mx/vitae_privado/` (`bootstrap/app.php` los toma si existe).
+  Sin enlace `public/storage`: la ruta `storage.publico` sirve el disco public.
+- Scheduler: cron de hPanel cada minuto con `php artisan schedule:run`.

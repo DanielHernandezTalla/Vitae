@@ -65,7 +65,7 @@
     "scripts": {
         "post-autoload-dump": [
             "Illuminate\\Foundation\\ComposerScripts::postAutoloadDump",
-            "@php artisan package:discover --ansi"
+            "App\\Support\\ComposerScripts::descubrirPaquetes"
         ],
         "post-update-cmd": [
             "@php artisan vendor:publish --tag=laravel-assets --ansi --force"
@@ -90,6 +90,13 @@
             "pestphp/pest-plugin": true,
             "php-http/discovery": true,
             "wikimedia/composer-merge-plugin": true
+        },
+        "platform": {
+            "php": "8.2.35",
+            "ext-gd": "8.2.35",
+            "ext-zip": "1.21.1",
+            "ext-sodium": "8.2.35",
+            "ext-intl": "8.2.35"
         }
     },
     "minimum-stability": "stable",

@@ -1,0 +1,8 @@
+# Hostinger instala el proyecto dentro de public_html: este archivo impide que se vea desde el navegador
+# (.env, storage, vendor...). El dominio apunta a public/, que tiene su propio .htaccess
+# (sus reglas de mod_rewrite reemplazan a estas, por eso la app sí funciona). En IIS no se usa.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^ - [F,L]
+</IfModule>
