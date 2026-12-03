@@ -5,6 +5,9 @@ namespace Modules\Finanzas\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Services\UserClock;
 use App\Support\Dinero;
+use Brick\Math\BigDecimal;
+use Brick\Math\RoundingMode;
+use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Modules\Finanzas\Entities\Account;
 use Modules\Finanzas\Entities\Transaction;
@@ -12,6 +15,7 @@ use Modules\Finanzas\Http\Requests\GuardarCuentaRequest;
 use Modules\Finanzas\Http\Requests\Monto;
 use Modules\Finanzas\Services\Cuentas;
 use Modules\Finanzas\Services\Ledger;
+use Modules\Finanzas\Services\TermDeposits;
 
 /** Cuentas: lista por grupo, detalle con movimientos por mes, crear, editar, archivar y conciliar. */
 class AccountController extends Controller
@@ -49,7 +53,34 @@ class AccountController extends Controller
             'anterior' => $mes->subMonthNoOverflow()->format('Y-m'),
             'siguiente' => $mes->format('Y-m') < $hoy->format('Y-m') ? $mes->addMonthNoOverflow()->format('Y-m') : null,
             'hoy' => $hoy->toDateString(),
+            'rendimiento' => $account->kind === 'demand_yield' ? $this->rendimiento($account, $hoy) : null,
+            'inversiones' => $account->kind === 'fixed_term'
+                ? $account->termDeposits()->with('account')->orderByRaw("CASE WHEN status = 'settled' THEN 1 ELSE 0 END")->orderBy('matures_on')->get()
+                    ->map(fn ($i) => app(TermDeposits::class)->json($i, $hoy))->all()
+                : [],
         ]);
+    }
+
+    /**
+     * Cuenta a la vista: tasa vigente, historial y lo que rinde con el saldo de hoy (saldo × tasa ÷ 365 al día; el mes,
+     * por 30 días). Es una estimación: lo real llega al conciliar.
+     */
+    private function rendimiento(Account $cuenta, CarbonImmutable $hoy): array
+    {
+        $tasas = $cuenta->rates()->get();
+        $vigente = $tasas->filter(fn ($t) => $t->effective_from->toDateString() <= $hoy->toDateString())->last();
+        $diario = 0;
+        if ($vigente && (int) $cuenta->balance_cents > 0) {
+            $diario = BigDecimal::of((int) $cuenta->balance_cents)->multipliedBy((string) $vigente->annual_rate)
+                ->dividedBy(365, 0, RoundingMode::HALF_UP)->toInt();
+        }
+
+        return [
+            'vigente' => $vigente,
+            'tasas' => $tasas->sortByDesc('effective_from')->values(),
+            'diario' => $diario,
+            'mes' => $diario * 30,
+        ];
     }
 
     public function store(GuardarCuentaRequest $request)

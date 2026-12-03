@@ -23,7 +23,11 @@ use Modules\Finanzas\Entities\Transaction;
  */
 class Ledger
 {
+    /** Se editan desde la hoja de captura. */
     public const MANUALES = ['expense', 'income', 'transfer', 'interest', 'adjustment'];
+
+    /** Se pueden borrar desde la lista (los dividendos también; las operaciones y los plazos, desde su pantalla). */
+    public const BORRABLES = ['expense', 'income', 'transfer', 'interest', 'adjustment', 'dividend'];
 
     // ---------- Gastos, ingresos y rendimientos ----------
 
@@ -134,7 +138,7 @@ class Ledger
     /** Edita un gasto, ingreso, rendimiento o ajuste (no transferencias: esas se rehacen con rehacerTransferencia). */
     public function actualizar(Transaction $movimiento, Account $cuenta, int $centavos, ?Category $categoria, DateTimeInterface|string $fecha, ?string $nota): Transaction
     {
-        if (! in_array($movimiento->type, ['expense', 'income', 'interest', 'adjustment'], true) || $movimiento->transfer_group) {
+        if (! in_array($movimiento->type, ['expense', 'income', 'interest', 'adjustment'], true) || $movimiento->transfer_group || $movimiento->term_deposit_id) {
             throw ValidationException::withMessages(['type' => 'Ese movimiento no se edita aquí.']);
         }
         $this->exigirPositivo($centavos);
@@ -171,7 +175,7 @@ class Ledger
     /** Borra (suave) un movimiento; si es parte de una transferencia, borra todo el grupo. */
     public function borrar(Transaction $movimiento): void
     {
-        if (! in_array($movimiento->type, self::MANUALES, true)) {
+        if (! in_array($movimiento->type, self::BORRABLES, true) || $movimiento->term_deposit_id) {
             throw ValidationException::withMessages(['type' => 'Ese movimiento viene de una inversión o de la bolsa: se cambia desde ahí.']);
         }
         if ($movimiento->transfer_group) {

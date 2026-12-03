@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        // Finanzas: vencimientos de inversiones y foto del patrimonio (a las 23:55–23:59 de cada usuario)
+        $schedule->command('vitae:finanzas-diario')->everyFiveMinutes()->withoutOverlapping();
     }
 
     /**

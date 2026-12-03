@@ -45,6 +45,44 @@ class Dinero
         return ($signo && $centavos > 0 ? '+' : '').$texto;
     }
 
+    /**
+     * Un decimal escrito por el usuario ("1,234.5", "10.5%") como texto exacto con la escala dada, o null si no es un
+     * número. Para cantidades de títulos, precios y tasas (brick/math, nunca float).
+     */
+    public static function decimal(mixed $valor, int $escala): ?string
+    {
+        if ($valor === null || $valor === '') {
+            return null;
+        }
+        $texto = str_replace([',', '$', '%', ' ', "\u{00A0}"], '', trim((string) $valor));
+        if (! preg_match('/^\d+(\.\d+)?$|^\.\d+$/', $texto)) {
+            return null;
+        }
+        try {
+            return (string) BigDecimal::of($texto)->toScale($escala, RoundingMode::HALF_UP);
+        } catch (MathException) {
+            return null;
+        }
+    }
+
+    /** Tasa escrita en porcentaje ("10.5") → fracción con 4 decimales ("0.1050"). */
+    public static function tasa(mixed $porcentaje): ?string
+    {
+        $valor = self::decimal($porcentaje, 6);
+
+        return $valor === null ? null : (string) BigDecimal::of($valor)->dividedBy(100, 4, RoundingMode::HALF_UP);
+    }
+
+    /** Fracción "0.1050" → "10.50%" para mostrar. */
+    public static function porcentaje(?string $fraccion, int $decimales = 2): string
+    {
+        if ($fraccion === null) {
+            return '—';
+        }
+
+        return number_format((float) (string) BigDecimal::of($fraccion)->multipliedBy(100)->toScale($decimales, RoundingMode::HALF_UP), $decimales).'%';
+    }
+
     /** Para inputs: 125050 → "1250.50" */
     public static function aTexto(?int $centavos): string
     {

@@ -138,7 +138,7 @@ class Cuentas
     /** Un movimiento para las listas y para abrirlo en la hoja de edición. */
     public function movimiento(Transaction $t, ?Collection $grupo = null): array
     {
-        $editable = in_array($t->type, Ledger::MANUALES, true);
+        $editable = in_array($t->type, Ledger::MANUALES, true) && ! $t->term_deposit_id;
         $datos = [
             'id' => $t->id,
             'type' => $t->type,

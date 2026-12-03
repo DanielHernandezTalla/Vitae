@@ -223,10 +223,10 @@ El saldo de una cuenta es su saldo inicial más la suma de sus movimientos; nunc
 * [x] El saldo de cada cuenta coincide con saldo inicial + movimientos
 * [x] Una transferencia no cambia el patrimonio neto, salvo la parte de intereses
 * [x] Un gasto con tarjeta aumenta la deuda y no toca el banco
-* [ ] Una inversión a plazo muestra vencimiento, días restantes y ganancia estimada y a la fecha
-* [ ] Liquidar con reinversión crea la nueva inversión con el capital elegido
-* [ ] Una venta parcial calcula la ganancia realizada con el costo promedio y deja ese costo igual
-* [ ] El resultado del portafolio cuadra con compras, ventas, dividendos y comisiones
+* [x] Una inversión a plazo muestra vencimiento, días restantes y ganancia estimada y a la fecha
+* [x] Liquidar con reinversión crea la nueva inversión con el capital elegido
+* [x] Una venta parcial calcula la ganancia realizada con el costo promedio y deja ese costo igual
+* [x] El resultado del portafolio cuadra con compras, ventas, dividendos y comisiones
 * [x] Conciliar un saldo deja la cuenta igual al saldo real escrito
 
 ## Modelo de datos
@@ -656,11 +656,11 @@ Son 7 fases para tener la v1 en producción hacia el 28 de diciembre, usarla y a
 
 **Fase 4b — Inversiones y patrimonio (19 al 22 de diciembre)**
 
-- [ ] Inversiones a plazo: crear, seguimiento, vencimiento y liquidar con o sin reinversión
-- [ ] Cuentas a la vista: tasas con historial, estimación diaria, rendimiento real al conciliar
-- [ ] Acciones: instrumentos, compras, ventas parciales, dividendos, costo promedio (servicio `Portfolio` con tests)
-- [ ] Pantalla para capturar precios y gráfica de historial por instrumento
-- [ ] Patrimonio: neto, desglose, vencimientos, pagos próximos y foto diaria con gráfica
+- [x] Inversiones a plazo: crear, seguimiento, vencimiento y liquidar con o sin reinversión
+- [x] Cuentas a la vista: tasas con historial, estimación diaria, rendimiento real al conciliar
+- [x] Acciones: instrumentos, compras, ventas parciales, dividendos, costo promedio (servicio `Portfolio` con tests)
+- [x] Pantalla para capturar precios y gráfica de historial por instrumento
+- [x] Patrimonio: neto, desglose, vencimientos, pagos próximos y foto diaria con gráfica
 
 **Fase 5 — Hoy, PWA y despliegue (23, 26 y 27 de diciembre)**
 

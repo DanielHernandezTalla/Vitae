@@ -2,9 +2,12 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Finanzas\Http\Controllers\AccountController;
+use Modules\Finanzas\Http\Controllers\AccountRateController;
 use Modules\Finanzas\Http\Controllers\CapturaController;
 use Modules\Finanzas\Http\Controllers\CategoryController;
 use Modules\Finanzas\Http\Controllers\NetWorthController;
+use Modules\Finanzas\Http\Controllers\PortfolioController;
+use Modules\Finanzas\Http\Controllers\TermDepositController;
 use Modules\Finanzas\Http\Controllers\TransactionController;
 use Modules\Finanzas\Http\Controllers\TransferController;
 
@@ -33,6 +36,29 @@ Route::prefix('finanzas')->middleware(['auth', 'verified', 'can:finanzas'])->nam
     Route::put('/transferencias/{group}', [TransferController::class, 'update'])->name('transferencias.update');
     Route::delete('/transferencias/{group}', [TransferController::class, 'destroy'])->name('transferencias.destroy');
     Route::post('/transferencias/{group}/restaurar', [TransferController::class, 'restore'])->name('transferencias.restaurar');
+
+    // Tasas de las cuentas a la vista
+    Route::post('/cuentas/{account}/tasas', [AccountRateController::class, 'store'])->whereNumber('account')->name('cuentas.tasas');
+    Route::delete('/cuentas/{account}/tasas/{rate}', [AccountRateController::class, 'destroy'])->whereNumber(['account', 'rate'])->name('cuentas.tasas.destroy');
+
+    // Inversiones a plazo
+    Route::get('/plazos', [TermDepositController::class, 'index'])->name('plazos');
+    Route::post('/plazos', [TermDepositController::class, 'store'])->name('plazos.store');
+    Route::get('/plazos/{deposit}', [TermDepositController::class, 'show'])->whereNumber('deposit')->name('plazos.show');
+    Route::post('/plazos/{deposit}/liquidar', [TermDepositController::class, 'settle'])->whereNumber('deposit')->name('plazos.liquidar');
+    Route::post('/plazos/{deposit}/cobrar', [TermDepositController::class, 'collect'])->whereNumber('deposit')->name('plazos.cobrar');
+    Route::delete('/plazos/{deposit}', [TermDepositController::class, 'destroy'])->whereNumber('deposit')->name('plazos.destroy');
+
+    // Acciones y ETFs
+    Route::get('/acciones', [PortfolioController::class, 'index'])->name('acciones');
+    Route::get('/acciones/{security}', [PortfolioController::class, 'show'])->whereNumber('security')->name('acciones.show');
+    Route::post('/instrumentos', [PortfolioController::class, 'storeSecurity'])->name('instrumentos.store');
+    Route::post('/operaciones', [PortfolioController::class, 'storeTrade'])->name('operaciones.store');
+    Route::put('/operaciones/{trade}', [PortfolioController::class, 'updateTrade'])->whereNumber('trade')->name('operaciones.update');
+    Route::delete('/operaciones/{trade}', [PortfolioController::class, 'destroyTrade'])->whereNumber('trade')->name('operaciones.destroy');
+    Route::post('/dividendos', [PortfolioController::class, 'storeDividend'])->name('dividendos.store');
+    Route::get('/precios', [PortfolioController::class, 'prices'])->name('precios');
+    Route::post('/precios', [PortfolioController::class, 'storePrices'])->name('precios.store');
 });
 
 // Categorías: se administran en Ajustes, con el permiso de Finanzas

@@ -40,6 +40,8 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - Tablas: `.\database\sql\instalar.ps1 -BD VITAE` y `-BD VITAE_TEST` (ver `database/sql/README.md`).
 - Usuario creado por SQL (sin la siembra inicial): `php artisan vitae:preparar-usuario <correo>`.
 - Rutina y semana tipo del Anexo de la spec a un usuario: `php artisan vitae:cargar-anexo <correo>` (repetible).
+- Finanzas diario (en el scheduler cada 5 min; el servidor necesita `php artisan schedule:run` cada minuto en cron):
+  `php artisan vitae:finanzas-diario` (inversiones vencidas y la foto de patrimonio desde las 23:55 locales; `--foto` la fuerza).
 - Si `artisan` truena por un proveedor que ya no existe: borra `bootstrap/cache/*.php` y `storage/framework/cache/data/*`.
 
 ## Arquitectura
@@ -91,7 +93,7 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
   `$dispatch('hoja:abrir', 'nombre')`), `x-destello`, `x-estado-vacio` (`ilustracion` para pantallas completas),
   `x-mood-picker`, `x-money :cents signo color` (cifras de dinero), `x-captura-dinero` (hoja Gasto / Ingreso /
   Transferencia en el layout; abrir con el evento `finanzas:capturar`) y `x-aviso` (muestra también `session('success')`
-  y el primer error de validación). Aviso tras recargar: `window.avisoTrasRecargar(texto, urlDeshacer)`.
+  y el primer error de validación), `x-grafica-linea :puntos formato` (línea SVG sin librerías; `formato="precio"` o dinero). Aviso tras recargar: `window.avisoTrasRecargar(texto, urlDeshacer)`.
 - **Dinero en pantalla:** `App\Support\Dinero` (`aCentavos("1,250.50")`, `formato($centavos)`); en JS `window.dinero()`.
   Movimientos solo por `Modules\Finanzas\Services\Ledger` (recalcula `balance_cents`); nunca se escribe un saldo a mano.
 - **Colores** como variables CSS en `resources/css/app.css`, conectadas a Tailwind: `ink`, `muted`, `canvas` (el `bg`

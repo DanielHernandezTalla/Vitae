@@ -75,3 +75,30 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
 - **Ajustes:** zona horaria (las de México primero), apariencia, frase del día (también se edita al pie de la rutina) y
   categorías con ícono emoji y color. Las rutas de categorías están en el módulo Finanzas y piden su permiso; sin él,
   Ajustes no muestra categorías. Exportar en JSON queda para después.
+
+## Fase 4b · Inversiones, acciones y patrimonio
+
+- **Cuentas a plazo:** el saldo de la cuenta es lo disponible en la institución; cada inversión aparta su capital con un
+  movimiento `deposit_lock` y lo regresa al liquidar (`deposit_release`) junto con el interés real (`interest`). En
+  Patrimonio, la cuenta vale su disponible + capital vivo + lo ganado a la fecha que aún no se cobra.
+- **Interés estimado:** capital × tasa × días ÷ 360 (como lo calculan bancos y CETES en México). Al liquidar se escribe
+  el interés real; la diferencia no se ajusta sola.
+- **Pago mensual:** los cobros son las fechas de cada mes antes del vencimiento más uno al liquidar. "Cobrar interés"
+  registra el pago del mes; un aviso marca cuando ya toca.
+- **Liquidar:** el dinero puede quedarse disponible en la cuenta, transferirse a otra, reinvertir solo el capital o
+  reinvertir todo. Reinvertir crea la nueva inversión en la misma institución, enlazada con `renewed_from_id`.
+- **Borrar una inversión** solo se puede si aún no tiene cobros ni liquidación; si no, se liquida.
+- **Cuentas a la vista:** una tasa por fecha (registrar otra el mismo día la reemplaza). Estimado diario = saldo × tasa
+  ÷ 365; el mes, por 30 días. Lo real entra al conciliar, como rendimiento.
+- **Acciones:** costo promedio ponderado con la comisión de compra dentro del costo; la venta recibe precio × títulos −
+  comisión y su ganancia realizada se guarda en la operación (`realized_gain_cents`). Editar o borrar una operación
+  vuelve a calcular todo el instrumento y no deja vender más títulos de los que había en esa fecha.
+- **Resultado del portafolio** = no realizada + realizada + dividendos. Las comisiones se muestran aparte solo como
+  dato: ya están dentro del costo y de lo recibido, restarlas otra vez las contaría dos veces.
+- **Sin precio capturado**, una posición vale su costo (plusvalía 0) hasta que se capture uno.
+- **Desglose de Patrimonio:** la casa de bolsa muestra su efectivo y aparte una línea "Posiciones (valor actual)".
+- **Foto diaria:** `vitae:finanzas-diario` corre cada 5 minutos y por cada usuario con Finanzas refresca el estado de
+  las inversiones vencidas y, a partir de las 23:55 de su hora local, guarda la foto del día (una por día; la spec dice
+  23:59, pero con corridas cada 5 minutos la ventana 23:55–23:59 asegura que se tome).
+- **Pantallas en el menú:** Inversiones (`finanzas.plazos`) y Acciones (`finanzas.acciones`) en
+  `03_finanzas_fase4b.sql`. Capturar precios (`finanzas.precios`) se abre desde Acciones, sin entrada propia.
