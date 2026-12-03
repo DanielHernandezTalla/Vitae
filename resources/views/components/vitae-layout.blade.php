@@ -126,6 +126,7 @@
 
     <x-quick-add />
     <x-tab-bar :seccion="$seccion" />
+    <x-aviso />
 
     @stack('scripts')
 </body>

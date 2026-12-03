@@ -6,6 +6,8 @@
     window.abrirHoja(n)     abre la hoja con ese nombre desde cualquier script.
 */
 import Alpine from 'alpinejs';
+// Pantallas de cada módulo (Alpine.data), registradas antes de Alpine.start()
+import { tareasApp } from './vitae/tareas';
 
 const csrf = () => document.querySelector('meta[name="csrf-token"]')?.content ?? '';
 
@@ -40,6 +42,42 @@ window.api = api;
 
 window.abrirHoja = (nombre) => window.dispatchEvent(new CustomEvent('hoja:abrir', { detail: nombre }));
 window.cerrarHoja = (nombre) => window.dispatchEvent(new CustomEvent('hoja:cerrar', { detail: nombre }));
+
+/*
+    Aviso (toast): píldora ink arriba al centro. 2.5 s, o 5 s cuando trae una acción como "Deshacer".
+    Alpine.store('aviso').mostrar('Pendiente borrado', { accion: 'Deshacer', alHacer: () => … })
+    window.aviso(texto) para usarlo desde cualquier script.
+*/
+Alpine.store('aviso', {
+    visible: false,
+    texto: '',
+    accion: null,
+    alHacer: null,
+    temporizador: null,
+
+    mostrar(texto, { accion = null, alHacer = null, duracion = null } = {}) {
+        clearTimeout(this.temporizador);
+        this.texto = texto;
+        this.accion = accion;
+        this.alHacer = alHacer;
+        this.visible = true;
+        this.temporizador = setTimeout(() => this.cerrar(), duracion ?? (accion ? 5000 : 2500));
+    },
+
+    hacer() {
+        const fn = this.alHacer;
+        this.cerrar();
+        fn?.();
+    },
+
+    cerrar() {
+        clearTimeout(this.temporizador);
+        this.visible = false;
+        this.alHacer = null;
+    },
+});
+
+window.aviso = (texto, opciones) => Alpine.store('aviso').mostrar(texto, opciones);
 
 Alpine.data('vitaeHoja', (nombre) => ({
     nombre,
@@ -81,3 +119,6 @@ Alpine.data('vitaeHoja', (nombre) => ({
         this.inicioArrastre = null;
     },
 }));
+
+// Pantallas
+Alpine.data('tareasApp', tareasApp);

@@ -98,7 +98,13 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - **Íconos:** Lucide (`<x-lucide-sun class="h-5 w-5" />`, trazo 1.75 en `config/blade-lucide-icons.php`); dinámicos con
   `<x-dynamic-component :component="'lucide-' . $icono" />`.
 - **JS:** `resources/js/vitae.js` (importado en `app.js` antes de `Alpine.start()`): `api(url, method, body)` con CSRF y JSON,
-  y los `Alpine.data` compartidos (`vitaeHoja`, …). Formularios funcionan sin JS (POST y redirect); Alpine los intercepta.
+  el aviso `Alpine.store('aviso').mostrar(texto, { accion: 'Deshacer', alHacer })` (`<x-aviso>` en el layout) y los
+  `Alpine.data` compartidos (`vitaeHoja`). Cada pantalla grande tiene su componente en `resources/js/vitae/<pantalla>.js`
+  (p. ej. `tareasApp`), importado y registrado en `vitae.js`: los datos llegan del servidor como JSON (`@js`) y cada
+  cambio es optimista (se ve al instante, se revierte con aviso si el servidor falla).
+- **Patrón de módulo (Tareas es el modelo):** servicio en `Modules/<M>/Services` (reglas y forma JSON), Form Request en
+  `Http/Requests`, Policy en `Policies` registrada con `Gate::policy` en el ServiceProvider, controlador que responde
+  JSON con `wantsJson()` y redirige si no, y tests de feature con el aislamiento entre usuarios. Formularios funcionan sin JS (POST y redirect); Alpine los intercepta.
 - **Sin CDN:** todo desde npm vía Vite; nada de `<script src="https://…">` ni Google Fonts.
 - Las pantallas heredadas del Core (administración) conservan sus componentes; la paleta `indigo`/`grafito` de
   `tailwind.config.js` ahora es el marino de Vitae.

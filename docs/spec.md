@@ -93,9 +93,9 @@ Resume el día actual en la zona horaria del usuario, en este orden:
 - **Borrar:** borrado suave (soft delete) con aviso "Deshacer" por 5 segundos.
 - **Celular:** deslizar a la derecha completa, a la izquierda borra.
 
-* [ ] Crear, editar, completar, borrar y deshacer
-* [ ] Una tarea vencida y sin completar aparece en Atrasadas
-* [ ] Cambiar la fecha la mueve de grupo sin recargar
+* [x] Crear, editar, completar, borrar y deshacer
+* [x] Una tarea vencida y sin completar aparece en Atrasadas
+* [x] Cambiar la fecha la mueve de grupo sin recargar
 
 ### Rutina diaria (hábitos)
 
@@ -623,9 +623,9 @@ Son 7 fases para tener la v1 en producción hacia el 28 de diciembre, usarla y a
 
 **Fase 1 — Tareas (3 al 5 de diciembre)**
 
-- [ ] Lista por grupos, crear, editar, completar, borrar con deshacer
-- [ ] Deslizar en celular, reordenar en escritorio
-- [ ] Tests de feature: un usuario no ve ni edita tareas de otro
+- [x] Lista por grupos, crear, editar, completar, borrar con deshacer
+- [x] Deslizar en celular, reordenar en escritorio
+- [x] Tests de feature: un usuario no ve ni edita tareas de otro
 
 **Fase 2 — Rutina y Mi semana (7 al 12 de diciembre)**
 
