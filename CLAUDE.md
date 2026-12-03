@@ -128,10 +128,15 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 
 ## Producción (Hostinger)
 
-- https://vitae.mtiss.com.mx, misma cuenta que ERP MTISS. hPanel > Despliegues (GitHub, rama `main`) vuelve a clonar
-  el repo en `~/domains/vitae.mtiss.com.mx/public_html/public` y corre `composer install` (sin `proc_open`: por eso
-  `App\Support\ComposerScripts` y la plataforma PHP 8.2 fija en `composer.json`). `public_html/.htaccess` (fuera del
-  repo) manda todo a `public/public`; el `.htaccess` de la raíz del repo bloquea lo demás.
+- https://vitae.mtiss.com.mx, misma cuenta que ERP MTISS (hosting compartido, PHP 8.4, MariaDB 11.8, base
+  `u552137685_vitae`). El subdominio no tiene la opción de GitHub en hPanel: el repo está clonado por SSH en
+  `~/domains/vitae.mtiss.com.mx/public_html/public` con una deploy key de solo lectura (alias `github-vitae` en
+  `~/.ssh/config` del servidor). Para publicar: push a `main` y en el servidor
+  `git pull && composer install --no-dev --optimize-autoloader && php artisan optimize`.
+  Sin `proc_open`: por eso `App\Support\ComposerScripts` y la plataforma PHP 8.2 fija en `composer.json`.
+  `public_html/.htaccess` (fuera del repo) manda todo a `public/public`; el `.htaccess` de la raíz del repo bloquea lo demás.
+- SSH: `ssh -i ~/.ssh/hostinger_mtiss -p 65002 u552137685@82.180.138.133`. Scripts SQL de producción desde esta máquina:
+  `instalar-mysql.ps1 -Servidor srv764.hstgr.io -SinCrearBase` con los datos de `.env.production` (fuera del repo).
 - `.env` y `storage` viven en `~/domains/vitae.mtiss.com.mx/vitae_privado/` (`bootstrap/app.php` los toma si existe).
   Sin enlace `public/storage`: la ruta `storage.publico` sirve el disco public.
 - Scheduler: cron de hPanel cada minuto con `php artisan schedule:run`.
