@@ -46,9 +46,9 @@ class CuotasService
     public function usoPersonal(int $userId): int
     {
         return (int) DB::connection('ARCHIVOS')->selectOne('
-            SELECT ISNULL((SELECT SUM(a.tamano) FROM dbo.elementos e JOIN dbo.archivos a ON a.id = e.archivo_id
+            SELECT COALESCE((SELECT SUM(a.tamano) FROM elementos e JOIN archivos a ON a.id = e.archivo_id
                            WHERE e.dueno_id = ? AND e.modulo IS NULL AND e.eliminado_at IS NULL), 0)
-                 + ISNULL((SELECT SUM(a.tamano) FROM dbo.versiones v JOIN dbo.elementos e ON e.id = v.elemento_id JOIN dbo.archivos a ON a.id = v.archivo_id
+                 + COALESCE((SELECT SUM(a.tamano) FROM versiones v JOIN elementos e ON e.id = v.elemento_id JOIN archivos a ON a.id = v.archivo_id
                            WHERE e.dueno_id = ? AND e.modulo IS NULL AND e.eliminado_at IS NULL), 0) AS uso
         ', [$userId, $userId])->uso;
     }
@@ -64,7 +64,7 @@ class CuotasService
     public function usoModulo(string $modulo): int
     {
         return (int) DB::connection('ARCHIVOS')->selectOne('
-            SELECT ISNULL(SUM(a.tamano), 0) AS uso FROM dbo.elementos e JOIN dbo.archivos a ON a.id = e.archivo_id
+            SELECT COALESCE(SUM(a.tamano), 0) AS uso FROM elementos e JOIN archivos a ON a.id = e.archivo_id
             WHERE e.modulo = ? AND e.eliminado_at IS NULL
         ', [strtoupper($modulo)])->uso;
     }

@@ -2,6 +2,7 @@
 
 namespace Modules\Archivos\Services;
 
+use App\Support\Sql;
 use Generator;
 use Illuminate\Support\Facades\DB;
 use PDO;
@@ -11,6 +12,7 @@ use RuntimeException;
  * Contenido de los archivos dentro de la base ARCHIVOS (tabla contenidos), en bloques: así un respaldo de la base
  * incluye todo, y servir un archivo grande no lo carga completo en memoria.
  * Los bytes se enlazan con PDO como binarios: con el enlace normal de Laravel pdo_sqlsrv los manda como texto.
+ * En MySQL basta PARAM_LOB (columna LONGBLOB; max_allowed_packet debe ser mayor que un bloque).
  */
 class Almacen
 {
@@ -28,14 +30,19 @@ class Almacen
     /** Guarda el contenido en bloques. Debe correr en la misma transacción que crea el registro del archivo. */
     public function guardar(int $archivoId, string $contenido): void
     {
-        $st = $this->pdo()->prepare('INSERT INTO dbo.contenidos (archivo_id, numero, datos) VALUES (?, ?, ?)');
+        $st = $this->pdo()->prepare('INSERT INTO contenidos (archivo_id, numero, datos) VALUES (?, ?, ?)');
         $total = $this->bloques(strlen($contenido));
+        $sqlServer = Sql::esSqlServer('ARCHIVOS');
 
         for ($numero = 1; $numero <= $total; $numero++) {
             $bloque = substr($contenido, ($numero - 1) * self::BLOQUE, self::BLOQUE);
             $st->bindValue(1, $archivoId, PDO::PARAM_INT);
             $st->bindValue(2, $numero, PDO::PARAM_INT);
-            $st->bindParam(3, $bloque, PDO::PARAM_LOB, 0, PDO::SQLSRV_ENCODING_BINARY);
+            if ($sqlServer) {
+                $st->bindParam(3, $bloque, PDO::PARAM_LOB, 0, PDO::SQLSRV_ENCODING_BINARY);
+            } else {
+                $st->bindParam(3, $bloque, PDO::PARAM_LOB);
+            }
             $st->execute();
         }
     }
@@ -47,7 +54,7 @@ class Almacen
      */
     public function leer(int $archivoId, int $bloques): Generator
     {
-        $st = $this->pdo()->prepare('SELECT datos FROM dbo.contenidos WHERE archivo_id = ? AND numero = ?');
+        $st = $this->pdo()->prepare('SELECT datos FROM contenidos WHERE archivo_id = ? AND numero = ?');
 
         for ($numero = 1; $numero <= $bloques; $numero++) {
             $st->execute([$archivoId, $numero]);

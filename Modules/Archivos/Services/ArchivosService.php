@@ -2,6 +2,7 @@
 
 namespace Modules\Archivos\Services;
 
+use App\Support\Sql;
 use GdImage;
 use Illuminate\Database\QueryException;
 use Illuminate\Http\UploadedFile;
@@ -542,7 +543,7 @@ class ArchivosService implements Archivos
     {
         $extension = pathinfo($nombre, PATHINFO_EXTENSION);
         $base = $extension === '' ? $nombre : mb_substr($nombre, 0, -mb_strlen($extension) - 1);
-        $like = str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], $base) . '%';
+        $like = Sql::escaparLike($base, 'ARCHIVOS') . '%';
 
         // La collation de la base no distingue mayúsculas: "contrato.pdf" choca con "Contrato.pdf"
         $ocupados = Elemento::vigentes()->whereNull('modulo')

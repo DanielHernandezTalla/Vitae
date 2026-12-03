@@ -2,6 +2,41 @@
 
 use Illuminate\Support\Str;
 
+if (! function_exists('conexionMtiss')) {
+    /**
+     * Conexión secundaria (ARCHIVOS, NOTAS) con driver elegible desde el .env.
+     */
+    function conexionMtiss(string $prefijo, string $baseDefault): array
+    {
+        $driver = env("DB_{$prefijo}_CONNECTION", 'mysql');
+
+        $comun = [
+            'driver' => $driver,
+            'host' => env("DB_{$prefijo}_HOST", '127.0.0.1'),
+            'database' => env("DB_{$prefijo}_DATABASE", $baseDefault),
+            'username' => env("DB_{$prefijo}_USERNAME", 'forge'),
+            'password' => env("DB_{$prefijo}_PASSWORD", ''),
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ];
+
+        if ($driver === 'sqlsrv') {
+            return $comun + [
+                'port' => env("DB_{$prefijo}_PORT", '1433'),
+                'charset' => 'utf8',
+            ];
+        }
+
+        return $comun + [
+            'port' => env("DB_{$prefijo}_PORT", '3306'),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'strict' => true,
+            'engine' => null,
+        ];
+    }
+}
+
 return [
 
     /*
@@ -94,31 +129,10 @@ return [
         ],
 
         // ARCHIVOS
-        'ARCHIVOS' => [
-            'driver' => 'sqlsrv',
-            'url' => env('DATABASE_URL'),
-            'host' => env('DB_ARCHIVOS_HOST', 'localhost'),
-            'port' => env('DB_ARCHIVOS_PORT', '1433'),
-            'database' => env('DB_ARCHIVOS_DATABASE', 'MTISS_ARCHIVOS'),
-            'username' => env('DB_ARCHIVOS_USERNAME', 'forge'),
-            'password' => env('DB_ARCHIVOS_PASSWORD', ''),
-            'charset' => 'utf8',
-            'prefix' => '',
-            'prefix_indexes' => true,
-        ],
+        // El driver de cada base sale del .env (DB_<X>_CONNECTION = mysql | sqlsrv)
+        'ARCHIVOS' => conexionMtiss('ARCHIVOS', 'MTISS_ARCHIVOS'),
         // NOTAS (MTISS Notas)
-        'NOTAS' => [
-            'driver' => 'sqlsrv',
-            'url' => env('DATABASE_URL'),
-            'host' => env('DB_NOTAS_HOST', 'localhost'),
-            'port' => env('DB_NOTAS_PORT', '1433'),
-            'database' => env('DB_NOTAS_DATABASE', 'MTISS_NOTAS'),
-            'username' => env('DB_NOTAS_USERNAME', 'forge'),
-            'password' => env('DB_NOTAS_PASSWORD', ''),
-            'charset' => 'utf8',
-            'prefix' => '',
-            'prefix_indexes' => true,
-        ],
+        'NOTAS' => conexionMtiss('NOTAS', 'MTISS_NOTAS'),
     ],
 
     /*

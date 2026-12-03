@@ -2,6 +2,7 @@
 
 namespace Modules\Archivos\Services;
 
+use App\Support\Sql;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -184,7 +185,7 @@ class ExploradorService
         if (mb_strlen($texto) < 2) {
             return ['carpetas' => [], 'archivos' => []];
         }
-        $like = '%' . str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], $texto) . '%';
+        $like = '%' . Sql::escaparLike($texto, 'ARCHIVOS') . '%';
 
         $elementos = Elemento::with('archivo', 'carpeta')->vigentes()->where('nombre', 'like', $like)
             ->orderByDesc('creado_at')->limit(self::LIMITE * 2)->get();

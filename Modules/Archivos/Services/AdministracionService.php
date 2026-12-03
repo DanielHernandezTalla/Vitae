@@ -2,6 +2,7 @@
 
 namespace Modules\Archivos\Services;
 
+use App\Support\Sql;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -103,7 +104,7 @@ class AdministracionService
             ->when($filtros['modulo'] ?? null, fn ($q, $m) => $m === 'EXPLORADOR' ? $q->whereNull('modulo') : $q->where('modulo', $m))
             ->when($filtros['desde'] ?? null, fn ($q, $d) => $q->where('creado_at', '>=', now()->parse($d)->startOfDay()))
             ->when($filtros['hasta'] ?? null, fn ($q, $d) => $q->where('creado_at', '<=', now()->parse($d)->endOfDay()))
-            ->when($filtros['q'] ?? null, fn ($q, $t) => $q->where('nombre', 'like', '%' . str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], $t) . '%'));
+            ->when($filtros['q'] ?? null, fn ($q, $t) => $q->where('nombre', 'like', '%' . Sql::escaparLike($t, 'ARCHIVOS') . '%'));
 
         $pagina = max(1, (int) ($filtros['pagina'] ?? 1));
         $total = (clone $consulta)->count();
@@ -133,15 +134,18 @@ class AdministracionService
     /** Los 20 usuarios que más espacio personal usan, con su límite */
     private function usuariosConMasUso(): array
     {
-        $usos = collect(DB::connection('ARCHIVOS')->select('
-            SELECT TOP 20 dueno_id, SUM(tamano) AS uso FROM (
-                SELECT e.dueno_id, a.tamano FROM dbo.elementos e JOIN dbo.archivos a ON a.id = e.archivo_id
-                WHERE e.modulo IS NULL AND e.eliminado_at IS NULL
-                UNION ALL
-                SELECT e.dueno_id, a.tamano FROM dbo.versiones v JOIN dbo.elementos e ON e.id = v.elemento_id JOIN dbo.archivos a ON a.id = v.archivo_id
-                WHERE e.modulo IS NULL AND e.eliminado_at IS NULL
-            ) t GROUP BY dueno_id ORDER BY SUM(tamano) DESC
-        '));
+        $db = DB::connection('ARCHIVOS');
+        $vigentes = fn ($q) => $q->whereNull('e.modulo')->whereNull('e.eliminado_at');
+        $tamanos = $db->table('elementos as e')->join('archivos as a', 'a.id', '=', 'e.archivo_id')
+            ->tap($vigentes)->select('e.dueno_id', 'a.tamano')
+            ->unionAll(
+                $db->table('versiones as v')->join('elementos as e', 'e.id', '=', 'v.elemento_id')->join('archivos as a', 'a.id', '=', 'v.archivo_id')
+                    ->tap($vigentes)->select('e.dueno_id', 'a.tamano')
+            );
+        // El query builder pone TOP (SQL Server) o LIMIT (MySQL)
+        $usos = $db->query()->fromSub($tamanos, 't')
+            ->selectRaw('dueno_id, SUM(tamano) AS uso')->groupBy('dueno_id')
+            ->orderByRaw('SUM(tamano) DESC')->limit(20)->get();
         $nombres = User::whereIn('id', $usos->pluck('dueno_id'))->pluck('name', 'id');
 
         return $usos->map(function ($u) use ($nombres) {

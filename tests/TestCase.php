@@ -14,6 +14,12 @@ abstract class TestCase extends BaseTestCase
     {
         parent::setUp();
 
+        // Los tests escriben (y deshacen) en la base: nunca sobre la de la app. La de tests sale de .env.testing.
+        $base = (string) config('database.connections.' . config('database.default') . '.database');
+        if (! str_contains(strtolower($base), 'test')) {
+            $this->fail("Los tests solo corren en una base de pruebas (su nombre lleva \"test\"); la actual es \"{$base}\". Revisa .env.testing.");
+        }
+
         // Las vistas no necesitan los assets compilados para probarse
         $this->withoutVite();
         app(PermissionRegistrar::class)->forgetCachedPermissions();

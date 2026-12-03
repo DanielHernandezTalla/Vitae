@@ -2,6 +2,7 @@
 
 namespace Modules\Notas\Services;
 
+use App\Support\Sql;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\ValidationException;
@@ -50,7 +51,7 @@ class Pantallas
         }
 
         $base = str_contains($ruta, '.') ? substr($ruta, 0, strrpos($ruta, '.')) : $ruta;
-        $hermana = $catalogo()->where('tp.route_name', 'like', str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], $base).'.%')
+        $hermana = $catalogo()->where('tp.route_name', 'like', Sql::escaparLike($base).'.%')
             ->orderByRaw("CASE WHEN tp.route_name LIKE '%.index' THEN 0 ELSE 1 END")->first();
         if ($hermana) {
             return $this->unir($hermana->modulo, $hermana->name, $titulo !== $hermana->name ? $titulo : null);

@@ -2,6 +2,7 @@
 
 namespace Modules\Notas\Services;
 
+use App\Support\Sql;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -43,7 +44,7 @@ class NotasService
                     $q->where('ruta', $ruta);
                 }
                 if ($texto = trim((string) $texto)) {
-                    $like = '%'.str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], $texto).'%';
+                    $like = '%'.Sql::escaparLike($texto, 'NOTAS').'%';
                     $q->where(fn ($w) => $w->where('titulo', 'like', $like)->orWhere('contenido', 'like', $like)->orWhere('lista', 'like', $like));
                 }
             })
@@ -289,7 +290,7 @@ class NotasService
     /** Usuarios activos que pueden usar MTISS Notas (permiso directo o por rol), con los que se puede compartir */
     public function candidatos(int $yo, string $texto): array
     {
-        $like = '%'.str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], trim($texto)).'%';
+        $like = '%'.Sql::escaparLike(trim($texto)).'%';
 
         return User::permission('notas.index')->where('activo', 1)->where('id', '<>', $yo)
             ->where(fn ($q) => $q->where('name', 'like', $like)->orWhere('email', 'like', $like))

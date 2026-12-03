@@ -2,6 +2,7 @@
 
 namespace Modules\Notas\Services;
 
+use App\Support\Sql;
 use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -223,6 +224,6 @@ class CarpetasService
 
     private function like(string $texto): string
     {
-        return str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], $texto);
+        return Sql::escaparLike($texto, 'NOTAS');
     }
 }

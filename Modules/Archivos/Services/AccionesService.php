@@ -2,6 +2,7 @@
 
 namespace Modules\Archivos\Services;
 
+use App\Support\Sql;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
@@ -262,7 +263,7 @@ class AccionesService
     /** Personas y roles para compartir, por nombre */
     public function candidatos(string $texto): array
     {
-        $like = '%' . str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], trim($texto)) . '%';
+        $like = '%' . Sql::escaparLike(trim($texto)) . '%';
 
         return [
             'usuarios' => User::where('activo', 1)->where('name', 'like', $like)->orderBy('name')->limit(15)->get(['id', 'name', 'email'])
@@ -297,9 +298,10 @@ class AccionesService
     {
         $anterior = $carpeta->ruta;
         $nueva = ($destino?->ruta ?? '') . "{$carpeta->id}/";
+        // La ruta solo lleva ids y "/", así que no hay comodines que escapar en el LIKE (sirve en SQL Server y MySQL)
         DB::connection('ARCHIVOS')->update(
-            'UPDATE dbo.carpetas SET ruta = ? + SUBSTRING(ruta, ?, 900) WHERE ruta LIKE ?',
-            [$nueva, strlen($anterior) + 1, str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], $anterior) . '%']
+            'UPDATE carpetas SET ruta = CONCAT(?, SUBSTRING(ruta, ?, 900)) WHERE ruta LIKE ?',
+            [$nueva, strlen($anterior) + 1, $anterior . '%']
         );
         $carpeta->update(['padre_id' => $destino?->id, 'ruta' => $nueva]);
     }

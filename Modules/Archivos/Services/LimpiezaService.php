@@ -2,6 +2,7 @@
 
 namespace Modules\Archivos\Services;
 
+use App\Support\Sql;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
@@ -99,14 +100,14 @@ class LimpiezaService
     public function contenido(): array
     {
         $db = DB::connection('ARCHIVOS');
-        $usado = fn ($alias) => "EXISTS (SELECT 1 FROM dbo.elementos e WHERE e.archivo_id = {$alias}.id)
-                              OR EXISTS (SELECT 1 FROM dbo.versiones v WHERE v.archivo_id = {$alias}.id)";
+        $usado = fn ($alias) => "EXISTS (SELECT 1 FROM elementos e WHERE e.archivo_id = {$alias}.id)
+                              OR EXISTS (SELECT 1 FROM versiones v WHERE v.archivo_id = {$alias}.id)";
 
         $ids = collect($db->select("
-            SELECT a.id FROM dbo.archivos a
+            SELECT a.id FROM archivos a
             WHERE a.creado_at < ?
               AND NOT ({$usado('a')})
-              AND NOT EXISTS (SELECT 1 FROM dbo.archivos p WHERE p.miniatura_id = a.id AND ({$usado('p')}))
+              AND NOT EXISTS (SELECT 1 FROM archivos p WHERE p.miniatura_id = a.id AND ({$usado('p')}))
         ", [now()->subHours(self::GRACIA_HORAS)]))->pluck('id');
 
         $bytes = 0;
@@ -144,6 +145,6 @@ class LimpiezaService
 
     private function like(string $texto): string
     {
-        return str_replace(['[', '%', '_'], ['[[]', '[%]', '[_]'], $texto);
+        return Sql::escaparLike($texto, 'ARCHIVOS');
     }
 }
