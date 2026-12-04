@@ -4,6 +4,7 @@ namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Illuminate\Support\Facades\Artisan;
 
 class Kernel extends ConsoleKernel
 {
@@ -12,8 +13,12 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // Finanzas: vencimientos de inversiones y foto del patrimonio (a las 23:55–23:59 de cada usuario)
-        $schedule->command('vitae:finanzas-diario')->everyFiveMinutes()->withoutOverlapping();
+        // Finanzas: vencimientos de inversiones y foto del patrimonio (a las 23:55–23:59 de cada usuario).
+        // Con call() corre dentro del mismo proceso: ->command() abre otro con proc_open, que Hostinger tiene deshabilitado.
+        $schedule->call(fn () => Artisan::call('vitae:finanzas-diario'))
+            ->name('vitae:finanzas-diario')
+            ->everyFiveMinutes()
+            ->withoutOverlapping();
     }
 
     /**
