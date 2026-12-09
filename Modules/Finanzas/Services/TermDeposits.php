@@ -294,17 +294,10 @@ class TermDeposits
         return $datos;
     }
 
-    /** Valor de las inversiones vivas para el patrimonio: capital + lo ganado a la fecha que aún no se cobra. */
-    public function valorVivas(?CarbonImmutable $hoy = null): int
+    /** Valor de las inversiones vivas para el patrimonio: solo el capital (el interés cuenta cuando se cobra). */
+    public function valorVivas(): int
     {
-        $hoy ??= $this->reloj->today();
-
-        return (int) TermDeposit::with('account')->whereIn('status', ['active', 'matured'])->get()
-            ->sum(function (TermDeposit $i) use ($hoy) {
-                $d = $this->json($i, $hoy);
-
-                return $d['capital'] + max(0, $d['ganadoALaFecha'] - $d['cobrado']);
-            });
+        return (int) TermDeposit::whereIn('status', ['active', 'matured'])->sum('principal_cents');
     }
 
     public function nombre(TermDeposit $inversion): string

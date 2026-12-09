@@ -214,7 +214,7 @@ El saldo de una cuenta es su saldo inicial más la suma de sus movimientos; nunc
 
 **Patrimonio (una pantalla)**
 
-- **Patrimonio neto** = disponible + inversión pasiva (capital + intereses ganados a la fecha) + acciones a valor actual − deudas.
+- **Patrimonio neto** = disponible + inversión pasiva (capital invertido; los intereses cuentan al cobrarse) + acciones a valor actual − deudas.
 - Desglose por grupo y por cuenta, con su peso en %.
 - **Evolución:** la app guarda una foto de tu patrimonio cada día a las 23:59 y muestra la gráfica por mes.
 - **Próximos vencimientos** de inversiones a plazo y **próximos pagos** de tarjetas.

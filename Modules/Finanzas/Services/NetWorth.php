@@ -9,14 +9,13 @@ use Modules\Finanzas\Entities\NetWorthSnapshot;
 use Modules\Finanzas\Entities\TermDeposit;
 
 /**
- * Patrimonio neto = disponible + inversión pasiva (capital + intereses ganados a la fecha) + acciones a valor actual
+ * Patrimonio neto = disponible + inversión pasiva (disponible + capital invertido; el interés cuenta al cobrarse) + acciones a valor actual
  * − deudas. Guarda una foto por día (net_worth_snapshots) para la gráfica de evolución.
  */
 class NetWorth
 {
     public function __construct(
         private readonly Cuentas $cuentas,
-        private readonly TermDeposits $plazos,
         private readonly Portfolio $portafolio,
         private readonly UserClock $reloj,
     ) {}
@@ -28,17 +27,13 @@ class NetWorth
      */
     public function calcular(): array
     {
-        $hoy = $this->reloj->today();
         $activas = $this->cuentas->activas();
 
-        // Inversiones a plazo vivas, por institución: capital + ganado a la fecha que aún no se cobra
-        $plazosPorCuenta = TermDeposit::with('account')->whereIn('status', ['active', 'matured'])->get()
+        // Inversiones a plazo vivas, por institución: solo el capital. El interés entra al patrimonio cuando se cobra
+        // (movimiento interest en la cuenta), no mientras se va ganando: hasta entonces no se puede disponer de él.
+        $plazosPorCuenta = TermDeposit::whereIn('status', ['active', 'matured'])->get()
             ->groupBy('account_id')
-            ->map(fn ($lista) => $lista->sum(function (TermDeposit $i) use ($hoy) {
-                $d = $this->plazos->json($i, $hoy);
-
-                return $d['capital'] + max(0, $d['ganadoALaFecha'] - $d['cobrado']);
-            }));
+            ->map(fn ($lista) => (int) $lista->sum('principal_cents'));
         $posiciones = $this->portafolio->valorPosiciones();
 
         $lineas = [];
@@ -48,7 +43,7 @@ class NetWorth
             if ($c->kind === 'fixed_term') {
                 $invertido = (int) ($plazosPorCuenta[$c->id] ?? 0);
                 $valor += $invertido;
-                $detalle = $invertido ? 'Incluye inversiones vivas e intereses a la fecha' : null;
+                $detalle = $invertido ? 'Incluye el capital invertido; los intereses cuentan al cobrarse' : null;
             }
             $lineas[] = ['grupo' => $c->group(), 'id' => $c->id, 'nombre' => $c->name, 'color' => $c->color,
                 'valor' => $c->isDebt() ? -$valor : $valor, 'detalle' => $detalle];

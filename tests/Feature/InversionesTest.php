@@ -222,7 +222,7 @@ class InversionesTest extends TestCase
     // ---------- Patrimonio ----------
 
     #[Test]
-    public function el_patrimonio_suma_grupos_con_inversiones_a_la_fecha_y_acciones_a_valor_actual(): void
+    public function el_patrimonio_suma_grupos_con_el_capital_invertido_y_acciones_a_valor_actual(): void
     {
         $banco = $this->cuenta('bank', 2000000);
         $cetes = $this->cuenta('fixed_term', 10000000);
@@ -236,10 +236,10 @@ class InversionesTest extends TestCase
         $t = app(NetWorth::class)->calcular();
 
         $this->assertSame(2000000, $t['available']);
-        $this->assertSame(10000000 + 90417, $t['passive'], 'Capital + ganado a la fecha');
+        $this->assertSame(10000000, $t['passive'], 'Solo el capital: el interés ganado a la fecha no se puede disponer');
         $this->assertSame(100000 + 950000, $t['stocks'], 'Efectivo de la bolsa + posición a valor actual');
         $this->assertSame(300000, $t['debts']);
-        $this->assertSame(2000000 + 10090417 + 1050000 - 300000, $t['neto']);
+        $this->assertSame(2000000 + 10000000 + 1050000 - 300000, $t['neto']);
 
         $foto = app(NetWorth::class)->tomarFoto();
         $this->assertSame($t['neto'], $foto->net_worth_cents);

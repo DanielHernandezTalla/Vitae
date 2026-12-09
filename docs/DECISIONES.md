@@ -80,7 +80,8 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
 
 - **Cuentas a plazo:** el saldo de la cuenta es lo disponible en la institución; cada inversión aparta su capital con un
   movimiento `deposit_lock` y lo regresa al liquidar (`deposit_release`) junto con el interés real (`interest`). En
-  Patrimonio, la cuenta vale su disponible + capital vivo + lo ganado a la fecha que aún no se cobra.
+  Patrimonio, la cuenta vale su disponible + capital vivo. El interés ganado a la fecha **no** cuenta hasta que se
+  cobra (decisión de Daniel, 2026-12-09: no se puede disponer de él); se sigue mostrando en cada inversión como dato.
 - **Interés estimado:** capital × tasa × días ÷ 360 (como lo calculan bancos y CETES en México). Al liquidar se escribe
   el interés real; la diferencia no se ajusta sola.
 - **Pago mensual:** los cobros son las fechas de cada mes antes del vencimiento más uno al liquidar. "Cobrar interés"
