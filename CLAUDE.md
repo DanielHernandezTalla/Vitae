@@ -44,6 +44,8 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - Rutina y semana tipo del Anexo de la spec a un usuario: `php artisan vitae:cargar-anexo <correo>` (repetible).
 - Finanzas diario (en el scheduler cada 5 min; el servidor necesita `php artisan schedule:run` cada minuto en cron):
   `php artisan vitae:finanzas-diario` (inversiones vencidas y la foto de patrimonio desde las 23:55 locales; `--foto` la fuerza).
+- Inversiones a plazo desde CSV (`nombre,capital,tasa,vence,dias`; salta las que ya existen por nombre; `--probar`):
+  `php artisan vitae:cargar-inversiones <correo> <archivo.csv> --cuenta="<cuenta a plazo>" [--desde="<cuenta>"]`.
 - Si `artisan` truena por un proveedor que ya no existe: borra `bootstrap/cache/*.php` y `storage/framework/cache/data/*`.
 
 ## Arquitectura
