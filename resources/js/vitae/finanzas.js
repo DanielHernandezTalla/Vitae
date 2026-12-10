@@ -2,7 +2,7 @@
     Finanzas · captura de dinero (hoja <x-captura-dinero>) y utilidades de dinero.
 
     Abrir desde cualquier lado:
-        window.dispatchEvent(new CustomEvent('finanzas:capturar', { detail: { tipo: 'expense' | 'income' | 'transfer', cuenta, destino, movimiento } }))
+        window.dispatchEvent(new CustomEvent('finanzas:capturar', { detail: { tipo: 'expense' | 'income' | 'transfer', cuenta, destino, movimiento, monto, intereses } }))
     Tres toques: tipo (ya viene), monto con teclado numérico, categoría. La cuenta recuerda la última usada.
     Al guardar en una pantalla de Finanzas, la recarga (los saldos y resúmenes salen del servidor) y el aviso
     sobrevive a la recarga (avisoTrasRecargar). Fuera de Finanzas solo muestra el aviso.
@@ -163,6 +163,9 @@ export function capturaDinero(urls) {
                     }
                 }
                 this.ajustarDestino();
+                // Pagar un crédito desde su detalle: el pago y sus intereses propuestos (se pueden corregir)
+                if (detalle.monto) this.form.amount = aTexto(detalle.monto);
+                if (detalle.intereses) this.form.interest = aTexto(detalle.intereses);
             }
 
             this.$nextTick(() => this.$refs.monto?.focus());

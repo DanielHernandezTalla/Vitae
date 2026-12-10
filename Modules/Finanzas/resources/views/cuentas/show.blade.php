@@ -6,7 +6,6 @@
     use App\Support\Dinero;
 
     $t = $datos['tarjeta'];
-    $cr = $datos['credito'];
     $saldoVisible = $datos['esDeuda'] ? -$datos['saldo'] : $datos['saldo'];
     $evento = fn (array $detalle) => "window.dispatchEvent(new CustomEvent('finanzas:capturar', { detail: " . e(json_encode($detalle)) . ' }))';
     $nombreMes = ucfirst($mes->locale('es_MX')->isoFormat('MMMM YYYY'));
@@ -74,8 +73,9 @@
                     </dl>
                 @endif
 
-                {{-- Crédito: lo que llevas pagado --}}
-                @if ($cr)
+                {{-- Crédito: lo que llevas pagado y, con sus datos, el próximo pago y cuándo terminas --}}
+                @if ($credito)
+                    @php $cr = $credito; @endphp
                     @if ($cr['original'])
                         <div>
                             <div class="mb-1 flex justify-between text-[13px] text-muted">
@@ -85,17 +85,67 @@
                             <div class="v-avance"><span style="width: {{ $cr['avance'] }}%"></span></div>
                         </div>
                     @endif
-                    @if ($cr['mensual'] || $cr['termina'])
+                    @if ($cr['configurado'])
+                        @php
+                            $px = $cr['proximo'];
+                            $diasPx = $px ? (int) \Carbon\CarbonImmutable::parse($hoy)->diffInDays(\Carbon\CarbonImmutable::parse($px['fecha']), false) : null;
+                        @endphp
                         <dl class="grid grid-cols-2 gap-2">
                             <div class="rounded-xl bg-soft/50 px-3 py-2">
-                                <dt class="text-[12px] font-semibold text-muted">Pago mensual</dt>
-                                <dd class="m-0 text-[15px] font-bold text-ink">{!! $cr['mensual'] ? e(Dinero::formato($cr['mensual'])) : '—' !!}</dd>
+                                <dt class="text-[12px] font-semibold text-muted">Próximo pago</dt>
+                                <dd class="m-0 text-[15px] font-bold text-ink">
+                                    @if ($px)
+                                        <x-money :cents="$px['pago']" />
+                                        <span class="block text-[12px] font-semibold {{ $diasPx < 0 ? 'text-loss' : ($diasPx <= 3 ? 'text-gold' : 'text-muted') }}">
+                                            {{ \Carbon\CarbonImmutable::parse($px['fecha'])->locale('es_MX')->isoFormat('D [de] MMMM') }}
+                                            · {{ $diasPx < 0 ? 'atrasado' : ($diasPx === 0 ? 'hoy' : ($diasPx === 1 ? 'mañana' : 'en ' . $diasPx . ' días')) }}
+                                        </span>
+                                    @else
+                                        <span class="text-gain">Liquidado</span>
+                                    @endif
+                                </dd>
                             </div>
                             <div class="rounded-xl bg-soft/50 px-3 py-2">
-                                <dt class="text-[12px] font-semibold text-muted">Termina</dt>
-                                <dd class="m-0 text-[15px] font-bold text-ink">{{ $cr['termina'] ? \Carbon\CarbonImmutable::parse($cr['termina'])->locale('es_MX')->isoFormat('MMMM YYYY') : '—' }}</dd>
+                                <dt class="text-[12px] font-semibold text-muted">Tasa</dt>
+                                <dd class="m-0 text-[15px] font-bold text-ink">
+                                    <span class="cifra">{{ rtrim(rtrim($cr['tasaMensual'], '0'), '.') }}%</span> mensual
+                                    <span class="block text-[12px] font-semibold text-muted">Pagos {{ mb_strtolower($cr['frecuenciaTexto']) }}es de <x-money :cents="$cr['pagoFijo']" /></span>
+                                </dd>
+                            </div>
+                            <div class="rounded-xl bg-soft/50 px-3 py-2">
+                                <dt class="text-[12px] font-semibold text-muted">Terminas</dt>
+                                <dd class="m-0 text-[15px] font-bold text-ink">
+                                    {{ $cr['termina'] ? ucfirst(\Carbon\CarbonImmutable::parse($cr['termina'])->locale('es_MX')->isoFormat('MMMM YYYY')) : '—' }}
+                                    <span class="block text-[12px] font-semibold text-muted">
+                                        {{ $cr['pagosRestantes'] === 1 ? 'Falta 1 pago' : 'Faltan ' . $cr['pagosRestantes'] . ' pagos' }}
+                                    </span>
+                                </dd>
+                            </div>
+                            <div class="rounded-xl bg-soft/50 px-3 py-2">
+                                <dt class="text-[12px] font-semibold text-muted">Intereses por pagar</dt>
+                                <dd class="m-0 text-[15px] font-bold text-loss">
+                                    <x-money :cents="$cr['interesesPorPagar']" />
+                                    <span class="block text-[12px] font-semibold text-muted">Ya pagaste <x-money :cents="$cr['interesesPagados']" /></span>
+                                </dd>
                             </div>
                         </dl>
+                        @unless ($cr['alcanza'])
+                            <p class="m-0 rounded-xl bg-loss/10 px-3 py-2 text-[13px] font-semibold text-loss">Tu pago fijo no cubre los intereses: con él la deuda no bajaría. Revisa el pago o la tasa en Editar cuenta.</p>
+                        @endunless
+                    @else
+                        @if ($cr['pagoFijo'] || $cr['termina'])
+                            <dl class="grid grid-cols-2 gap-2">
+                                <div class="rounded-xl bg-soft/50 px-3 py-2">
+                                    <dt class="text-[12px] font-semibold text-muted">Pago fijo</dt>
+                                    <dd class="m-0 text-[15px] font-bold text-ink">{!! $cr['pagoFijo'] ? e(Dinero::formato($cr['pagoFijo'])) : '—' !!}</dd>
+                                </div>
+                                <div class="rounded-xl bg-soft/50 px-3 py-2">
+                                    <dt class="text-[12px] font-semibold text-muted">Termina</dt>
+                                    <dd class="m-0 text-[15px] font-bold text-ink">{{ $cr['termina'] ? \Carbon\CarbonImmutable::parse($cr['termina'])->locale('es_MX')->isoFormat('MMMM YYYY') : '—' }}</dd>
+                                </div>
+                            </dl>
+                        @endif
+                        <p class="m-0 text-[13px] text-muted">Agrega la tasa, cada cuánto pagas, el pago fijo y la fecha del primer pago en <strong>Editar cuenta</strong> para ver tu tabla de pagos.</p>
                     @endif
                 @endif
 
@@ -106,7 +156,8 @@
                             ['Gasto', 'minus', $evento(['tipo' => 'expense', 'cuenta' => $cuenta->id])],
                             ['Ingreso', 'plus', $evento(['tipo' => 'income', 'cuenta' => $cuenta->id])],
                             $datos['esDeuda']
-                                ? ['Pagar', 'hand-coins', $evento(['tipo' => 'transfer', 'destino' => $cuenta->id])]
+                                ? ['Pagar', 'hand-coins', $evento(['tipo' => 'transfer', 'destino' => $cuenta->id]
+                                    + (($credito['sugerido'] ?? null) ? ['monto' => $credito['sugerido']['monto'], 'intereses' => $credito['sugerido']['interes']] : []))]
                                 : ['Transferir', 'arrow-left-right', $evento(['tipo' => 'transfer', 'cuenta' => $cuenta->id])],
                             ['Conciliar', 'scale', "window.abrirHoja('conciliar')"],
                         ];
@@ -120,6 +171,72 @@
                     @endforeach
                 </div>
             </section>
+
+            {{-- Crédito: tabla de pagos (hechos y los que faltan) --}}
+            @if ($credito && ($credito['historial'] || ($credito['proyeccion'] ?? [])))
+                @php
+                    $faltan = $credito['proyeccion'] ?? [];
+                    $siguientes = array_slice($faltan, 0, 6);
+                    $resto = array_slice($faltan, 6);
+                    $encabezado = '<li class="hidden grid-cols-[minmax(0,1.3fr)_repeat(4,minmax(0,1fr))] gap-x-3 pb-1 text-[12px] font-bold uppercase tracking-wide text-muted lg:grid"><span>Fecha</span><span class="text-right">Pago</span><span class="text-right">Interés</span><span class="text-right">Capital</span><span class="text-right">Saldo</span></li>';
+                @endphp
+                <section class="v-tarjeta space-y-3" aria-label="Tabla de pagos">
+                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                        <span class="v-etiqueta">Tabla de pagos</span>
+                        <span class="text-[13px] text-muted">
+                            {{ $credito['pagosHechos'] }} {{ $credito['pagosHechos'] === 1 ? 'pago hecho' : 'pagos hechos' }}
+                            @if ($credito['configurado']) · {{ count($faltan) }} por pagar @endif
+                        </span>
+                    </div>
+
+                    @if ($credito['historial'])
+                        <details class="group" @if (! $faltan) open @endif>
+                            <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between rounded-xl bg-soft/50 px-3 text-sm font-bold text-ink">
+                                <span>Pagos hechos · <x-money :cents="$credito['totalPagado']" /> <span class="font-semibold text-muted">(intereses <x-money :cents="$credito['interesesPagados']" />)</span></span>
+                                <x-lucide-chevron-down class="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+                            </summary>
+                            <ul class="m-0 list-none divide-y divide-soft p-0 px-1">
+                                {!! $encabezado !!}
+                                @foreach ($credito['historial'] as $fila)
+                                    @include('finanzas::partials.credito-fila', ['fila' => $fila, 'estimado' => false])
+                                @endforeach
+                            </ul>
+                        </details>
+                    @endif
+
+                    @if ($siguientes)
+                        <div>
+                            <h3 class="m-0 mb-1 px-1 text-[13px] font-bold text-ink">Siguientes pagos <span class="font-semibold text-muted">· estimados</span></h3>
+                            <ul class="m-0 list-none divide-y divide-soft p-0 px-1">
+                                {!! $encabezado !!}
+                                @foreach ($siguientes as $fila)
+                                    @include('finanzas::partials.credito-fila', ['fila' => $fila, 'estimado' => true])
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+                    @if ($resto)
+                        <details class="group">
+                            <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between rounded-xl bg-soft/50 px-3 text-sm font-bold text-ink">
+                                Ver los {{ count($resto) }} pagos siguientes
+                                <x-lucide-chevron-down class="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" />
+                            </summary>
+                            <ul class="m-0 list-none divide-y divide-soft p-0 px-1">
+                                @foreach ($resto as $fila)
+                                    @include('finanzas::partials.credito-fila', ['fila' => $fila, 'estimado' => true])
+                                @endforeach
+                            </ul>
+                        </details>
+                    @endif
+                    @if ($credito['configurado'])
+                        <p class="m-0 text-[12px] text-muted">
+                            Los pagos que faltan se estiman con el saldo de hoy y el interés de cada {{ $credito['frecuencia'] === 'biweekly' ? 'quincena' : 'mes' }}
+                            (saldo × tasa{{ $credito['frecuencia'] === 'biweekly' ? ' ÷ 2' : '' }}). Al registrar un pago, corrige los intereses con los de tu estado de cuenta.
+                            Un abono a capital es un pago sin intereses.
+                        </p>
+                    @endif
+                </section>
+            @endif
 
             {{-- Cuenta a la vista: tasa vigente y lo que rinde --}}
             @if ($rendimiento)

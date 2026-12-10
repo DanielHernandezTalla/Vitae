@@ -127,3 +127,26 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   192 y 512, maskable y `apple-touch-icon` de 180) en vez de un `manifest.webmanifest` aparte.
 - Pendiente de Daniel: la prueba de instalación en el celular (requiere HTTPS en el servidor) y medir la carga de Hoy
   con un año de datos.
+
+## Créditos con tabla de pagos (2026-12-10)
+
+- **Tasa mensual, no anual:** se guarda en `accounts.loan_monthly_rate` como % mensual (2.9990), que es como la da el
+  banco y como la usa la hoja de Excel del préstamo HSBC. El interés de cada pago es saldo × tasa ÷ pagos por mes
+  (2 en quincenal), redondeado al centavo (`Modules\Finanzas\Services\Amortizacion`, probado contra el Excel).
+- **El pago fijo sigue en `loan_monthly_payment_cents`:** en un crédito quincenal es el pago de cada quincena.
+- **Fechas:** salen del primer pago (`loan_first_payment_on`). Quincenal: el día del primer pago y ese día ± 15 (15 y
+  30; el 30 en febrero es su último día). Mensual: el mismo día cada mes (o el último si el mes es corto).
+- **Pagos reales, del libro:** un pago es una transferencia al crédito con intereses (Ledger::transferencia): el
+  capital baja la deuda y los intereses son gasto "Intereses" en la cuenta de origen. La tabla junta las dos partes.
+  El interés propuesto se corrige con el del estado de cuenta (el banco cuenta días exactos y cobra un poco distinto).
+- **Siguiente pago:** la primera fecha del calendario posterior al último pago + 3 días (un pago hecho un par de días
+  antes o después cubre su fecha; un abono a capital entre quincenas no salta la siguiente).
+- **Proyección:** desde lo que debes hoy, con el pago fijo, hasta llegar a cero (el último paga solo lo que falta). Si
+  el pago no cubre los intereses no se proyecta y se avisa. `loan_payments` (pagos pactados) es solo informativo.
+
+- **Pendiente (rama `dev`, 2026-12-10):** correr `CreditosTest` (y toda la suite) contra una base de pruebas; correr
+  `Modules/Finanzas/database/sql/04_finanzas_creditos.sql` en VITAE / VITAE_TEST y su copia `mysql/` en producción
+  (con visto bueno); probar la pantalla; unir a `main` y desplegar. Luego cargar el préstamo HSBC (163,930 al 2.999 %
+  mensual, quincenas de 2,970.82 desde el 15/05/2026, abierto el 01/05/2026, pagos desde Nómina HSBC) con sus 14 pagos
+  del Excel `2026 Prestamo HSBC.xlsx` (filas 10 a 23 de la hoja Pagos: pago = col. F, intereses = col. G). Falta decidir
+  si el saldo inicial de Nómina HSBC se sube por el total pagado ($42,505.88) para que siga en $0.

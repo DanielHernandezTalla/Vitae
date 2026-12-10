@@ -2,6 +2,7 @@
 
 namespace Modules\Finanzas\Entities;
 
+use App\Casts\Decimal;
 use App\Models\Concerns\BelongsToUser;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -36,6 +37,12 @@ class Account extends Model
         'loan' => 'debts',
     ];
 
+    /** Cada cuánto se paga un crédito personal */
+    public const FRECUENCIAS = [
+        'monthly' => 'Mensual',
+        'biweekly' => 'Quincenal',
+    ];
+
     public const NOMBRES_GRUPO = [
         'available' => 'Disponible',
         'passive' => 'Inversión pasiva',
@@ -48,6 +55,7 @@ class Account extends Model
     protected $fillable = [
         'name', 'institution', 'kind', 'opening_balance_cents', 'opened_on', 'credit_limit_cents',
         'statement_day', 'due_day', 'loan_original_cents', 'loan_monthly_payment_cents', 'loan_ends_on',
+        'loan_monthly_rate', 'loan_frequency', 'loan_payments', 'loan_first_payment_on',
         'color', 'position', 'archived_at',
     ];
 
@@ -61,6 +69,10 @@ class Account extends Model
         'loan_monthly_payment_cents' => 'integer',
         'opened_on' => 'date',
         'loan_ends_on' => 'date',
+        // Tasa MENSUAL en % como texto exacto (brick/math): '2.9990'
+        'loan_monthly_rate' => Decimal::class.':4',
+        'loan_payments' => 'integer',
+        'loan_first_payment_on' => 'date',
         'position' => 'integer',
         'archived_at' => 'datetime',
     ];

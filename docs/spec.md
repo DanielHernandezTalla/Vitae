@@ -180,7 +180,10 @@ El saldo de una cuenta es su saldo inicial más la suma de sus movimientos; nunc
 **Tarjetas de crédito y créditos**
 
 - Tarjeta: límite, día de corte y día límite de pago. Muestra deuda actual, crédito disponible y "paga antes del…".
-- Crédito personal: monto original, pago mensual y fecha de término (opcionales). Muestra lo que debes y cuánto has pagado.
+- Crédito personal: monto original, pago fijo y fecha de término (opcionales). Muestra lo que debes y cuánto has pagado.
+  Con tasa mensual, frecuencia (mensual o quincenal), pago fijo y fecha del primer pago arma su tabla de pagos: los
+  hechos (capital, intereses y saldo de cada uno) y los que faltan (estimados), el próximo pago, cuándo terminas y los
+  intereses por pagar. El botón Pagar propone el pago y sus intereses (saldo × tasa, ÷ 2 en quincenal), editables.
 
 **Inversiones a plazo (CETES, pagarés)**
 

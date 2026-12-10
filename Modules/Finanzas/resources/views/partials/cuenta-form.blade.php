@@ -70,18 +70,41 @@
             </div>
         </div>
 
-        {{-- Crédito personal --}}
-        <div x-show="esCredito" x-cloak class="grid gap-3 sm:grid-cols-3">
-            <div>
-                <label for="{{ $hoja }}-original" class="mb-1.5 block text-sm font-bold text-ink">Monto original</label>
-                <input id="{{ $hoja }}-original" name="loan_original" value="{{ old('loan_original', Dinero::aTexto($cuenta?->loan_original_cents)) }}" inputmode="decimal" class="v-campo cifra" placeholder="0.00">
+        {{-- Crédito personal: con tasa, frecuencia, pago fijo y primer pago se arma la tabla de pagos --}}
+        <div x-show="esCredito" x-cloak class="space-y-3">
+            <div class="grid gap-3 sm:grid-cols-3">
+                <div>
+                    <label for="{{ $hoja }}-original" class="mb-1.5 block text-sm font-bold text-ink">Monto del crédito</label>
+                    <input id="{{ $hoja }}-original" name="loan_original" value="{{ old('loan_original', Dinero::aTexto($cuenta?->loan_original_cents)) }}" inputmode="decimal" class="v-campo cifra" placeholder="0.00">
+                </div>
+                <div>
+                    <label for="{{ $hoja }}-tasa" class="mb-1.5 block text-sm font-bold text-ink">Tasa mensual (%)</label>
+                    <input id="{{ $hoja }}-tasa" name="loan_monthly_rate" value="{{ old('loan_monthly_rate', $cuenta?->loan_monthly_rate !== null ? rtrim(rtrim($cuenta->loan_monthly_rate, '0'), '.') : '') }}" inputmode="decimal" class="v-campo cifra" placeholder="Ej. 2.999">
+                </div>
+                <div>
+                    <label for="{{ $hoja }}-frecuencia" class="mb-1.5 block text-sm font-bold text-ink">Pagas cada</label>
+                    <select id="{{ $hoja }}-frecuencia" name="loan_frequency" class="v-campo">
+                        <option value="">—</option>
+                        <option value="biweekly" @selected(old('loan_frequency', $cuenta?->loan_frequency) === 'biweekly')>Quincena</option>
+                        <option value="monthly" @selected(old('loan_frequency', $cuenta?->loan_frequency) === 'monthly')>Mes</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="{{ $hoja }}-mensual" class="mb-1.5 block text-sm font-bold text-ink">Pago fijo</label>
+                    <input id="{{ $hoja }}-mensual" name="loan_monthly_payment" value="{{ old('loan_monthly_payment', Dinero::aTexto($cuenta?->loan_monthly_payment_cents)) }}" inputmode="decimal" class="v-campo cifra" placeholder="0.00">
+                </div>
+                <div>
+                    <label for="{{ $hoja }}-primero" class="mb-1.5 block text-sm font-bold text-ink">Primer pago</label>
+                    <input id="{{ $hoja }}-primero" type="date" name="loan_first_payment_on" value="{{ old('loan_first_payment_on', $cuenta?->loan_first_payment_on?->toDateString()) }}" class="v-campo">
+                </div>
+                <div>
+                    <label for="{{ $hoja }}-pagos" class="mb-1.5 block text-sm font-bold text-ink">Número de pagos</label>
+                    <input id="{{ $hoja }}-pagos" type="number" min="1" max="960" name="loan_payments" value="{{ old('loan_payments', $cuenta?->loan_payments) }}" class="v-campo" placeholder="Ej. 120">
+                </div>
             </div>
-            <div>
-                <label for="{{ $hoja }}-mensual" class="mb-1.5 block text-sm font-bold text-ink">Pago mensual</label>
-                <input id="{{ $hoja }}-mensual" name="loan_monthly_payment" value="{{ old('loan_monthly_payment', Dinero::aTexto($cuenta?->loan_monthly_payment_cents)) }}" inputmode="decimal" class="v-campo cifra" placeholder="0.00">
-            </div>
-            <div>
-                <label for="{{ $hoja }}-termina" class="mb-1.5 block text-sm font-bold text-ink">Termina</label>
+            <p class="m-0 text-xs text-muted">La tasa va mensual, como la da el banco (si te dan la anual, divídela entre 12). En quincenal, el interés de cada pago es saldo × tasa ÷ 2.</p>
+            <div class="sm:w-1/3">
+                <label for="{{ $hoja }}-termina" class="mb-1.5 block text-sm font-bold text-ink">Termina <span class="font-normal text-muted">(sin tasa)</span></label>
                 <input id="{{ $hoja }}-termina" type="date" name="loan_ends_on" value="{{ old('loan_ends_on', $cuenta?->loan_ends_on?->toDateString()) }}" class="v-campo">
             </div>
         </div>
