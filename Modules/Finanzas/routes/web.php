@@ -22,6 +22,7 @@ Route::prefix('finanzas')->middleware(['auth', 'verified', 'can:finanzas'])->nam
     Route::get('/cuentas/{account}', [AccountController::class, 'show'])->whereNumber('account')->name('cuentas.show');
     Route::put('/cuentas/{account}', [AccountController::class, 'update'])->whereNumber('account')->name('cuentas.update');
     Route::patch('/cuentas/{account}/archive', [AccountController::class, 'archive'])->whereNumber('account')->name('cuentas.archive');
+    Route::get('/cuentas/{account}/simular', [AccountController::class, 'simular'])->whereNumber('account')->name('cuentas.simular');
     Route::post('/cuentas/{account}/conciliar', [AccountController::class, 'reconcile'])->whereNumber('account')->name('cuentas.conciliar');
 
     // Gastos e ingresos (y la edición de rendimientos y ajustes)

@@ -63,6 +63,19 @@ class AccountController extends Controller
         ]);
     }
 
+    /** Crédito: qué pasa si abonas de más una vez o en cada pago (solo calcula, no guarda nada). */
+    public function simular(Request $request, Account $account, Creditos $creditos)
+    {
+        $this->authorize('view', $account);
+        abort_unless($creditos->configurado($account), 404);
+        $datos = $request->validate([
+            'extra' => ['required', Monto::regla()],
+            'modo' => ['required', 'in:una,cada'],
+        ], [], ['extra' => 'abono extra', 'modo' => 'cuándo']);
+
+        return response()->json($creditos->simular($account, Dinero::aCentavos($datos['extra']), $datos['modo']));
+    }
+
     /**
      * Cuenta a la vista: tasa vigente, historial y lo que rinde con el saldo de hoy (saldo × tasa ÷ 365 al día; el mes,
      * por 30 días). Es una estimación: lo real llega al conciliar.

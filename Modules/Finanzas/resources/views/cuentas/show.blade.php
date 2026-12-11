@@ -238,6 +238,75 @@
                 </section>
             @endif
 
+            {{-- Crédito: simulador de abonos extra --}}
+            @if ($credito && $credito['configurado'] && $credito['debes'] > 0 && $credito['alcanza'])
+                <section class="v-tarjeta space-y-3" aria-label="Simulador de abonos" x-data="simuladorCredito(@js(route('finanzas.cuentas.simular', $cuenta)))">
+                    <div>
+                        <span class="v-etiqueta">¿Y si abono de más?</span>
+                        <p class="m-0 mt-1 text-[13px] text-muted">Un abono extra va directo a capital: baja la deuda y con ella los intereses de los pagos siguientes. Esto solo calcula, no guarda nada.</p>
+                    </div>
+                    <div class="grid gap-3 sm:grid-cols-2">
+                        <div>
+                            <label for="sim-extra" class="mb-1.5 block text-sm font-bold text-ink">Abono extra</label>
+                            <input id="sim-extra" x-model="extra" inputmode="decimal" autocomplete="off" class="v-campo cifra" placeholder="1000">
+                        </div>
+                        <div>
+                            <span class="mb-1.5 block text-sm font-bold text-ink">Cuándo</span>
+                            <div class="grid grid-cols-2 gap-1 rounded-xl bg-soft/60 p-1" role="radiogroup" aria-label="Cuándo abonas">
+                                <button type="button" role="radio" :aria-checked="modo === 'una'" @click="modo = 'una'"
+                                    :class="modo === 'una' ? 'bg-surface text-ink shadow-sm' : 'text-muted'" class="min-h-[40px] rounded-lg text-sm font-bold">Una vez, hoy</button>
+                                <button type="button" role="radio" :aria-checked="modo === 'cada'" @click="modo = 'cada'"
+                                    :class="modo === 'cada' ? 'bg-surface text-ink shadow-sm' : 'text-muted'" class="min-h-[40px] rounded-lg text-sm font-bold">{{ $credito['frecuencia'] === 'biweekly' ? 'Cada quincena' : 'Cada mes' }}</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p x-show="error" x-cloak class="m-0 text-[13px] font-semibold text-loss" x-text="error"></p>
+                    <div x-show="resultado" x-cloak class="space-y-3" :class="cargando && 'opacity-60'">
+                        <template x-if="resultado && resultado.ahorroIntereses !== null">
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="rounded-xl bg-gain/10 px-3 py-2">
+                                    <span class="block text-[12px] font-semibold text-muted">Te ahorras en intereses</span>
+                                    <span class="cifra block text-[18px] font-bold text-gain" x-text="dinero(resultado.ahorroIntereses)"></span>
+                                </div>
+                                <div class="rounded-xl bg-gain/10 px-3 py-2">
+                                    <span class="block text-[12px] font-semibold text-muted">Terminas antes</span>
+                                    <span class="block text-[18px] font-bold text-gain" x-text="resultado.pagosMenos === 1 ? '1 pago menos' : resultado.pagosMenos + ' pagos menos'"></span>
+                                </div>
+                            </div>
+                        </template>
+                        <template x-if="resultado">
+                            <div class="overflow-hidden rounded-xl border border-soft text-[14px]">
+                                <div class="grid grid-cols-3 gap-2 bg-soft/50 px-3 py-2 text-[12px] font-bold uppercase tracking-wide text-muted">
+                                    <span></span><span class="text-right">Como vas</span><span class="text-right">Con el abono</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 border-t border-soft px-3 py-2">
+                                    <span class="text-muted">Terminas</span>
+                                    <span class="text-right font-semibold" x-text="mes(resultado.actual.termina)"></span>
+                                    <span class="text-right font-bold text-ink" x-text="mes(resultado.con.termina)"></span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 border-t border-soft px-3 py-2">
+                                    <span class="text-muted">Pagos que faltan</span>
+                                    <span class="text-right font-semibold" x-text="resultado.actual.pagos"></span>
+                                    <span class="text-right font-bold text-ink" x-text="resultado.con.pagos"></span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 border-t border-soft px-3 py-2">
+                                    <span class="text-muted">Intereses</span>
+                                    <span class="cifra text-right font-semibold" x-text="dinero(resultado.actual.intereses)"></span>
+                                    <span class="cifra text-right font-bold text-ink" x-text="dinero(resultado.con.intereses)"></span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 border-t border-soft px-3 py-2">
+                                    <span class="text-muted">Pagas en total</span>
+                                    <span class="cifra text-right font-semibold" x-text="dinero(resultado.actual.total)"></span>
+                                    <span class="cifra text-right font-bold text-ink" x-text="dinero(resultado.con.total)"></span>
+                                </div>
+                            </div>
+                        </template>
+                        <p class="m-0 text-[12px] text-muted">Con el interés de la fórmula (saldo × tasa{{ $credito['frecuencia'] === 'biweekly' ? ' ÷ 2' : '' }}); el banco puede cobrar un poco distinto. Para hacerlo de verdad: Pagar, con todo a capital.</p>
+                    </div>
+                </section>
+            @endif
+
             {{-- Cuenta a la vista: tasa vigente y lo que rinde --}}
             @if ($rendimiento)
                 @php $rv = $rendimiento['vigente']; @endphp

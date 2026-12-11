@@ -70,10 +70,36 @@
                     </div>
 
                     {{-- Intereses de un pago de tarjeta o crédito --}}
-                    <div x-show="tipo === 'transfer' && destinoEsDeuda">
-                        <label for="captura-intereses" class="mb-1.5 block text-sm font-bold text-ink">De eso, intereses <span class="font-normal text-muted">(opcional)</span></label>
-                        <input id="captura-intereses" x-model="form.interest" inputmode="decimal" autocomplete="off" placeholder="0.00" class="v-campo cifra">
-                        <p class="mt-1 text-xs text-muted">Los intereses cuentan como gasto; el resto baja tu deuda.</p>
+                    {{-- En un crédito se pueden sacar con lo que el banco dice que debes después del pago --}}
+                    <div x-show="tipo === 'transfer' && destinoEsDeuda" class="space-y-2">
+                        <div x-show="destinoEsCredito" class="grid grid-cols-2 gap-1 rounded-xl bg-soft/60 p-1" role="radiogroup" aria-label="Cómo separar los intereses">
+                            <button type="button" role="radio" :aria-checked="separarCon === 'saldo'" @click="separarCon = 'saldo'"
+                                :class="separarCon === 'saldo' ? 'bg-surface text-ink shadow-sm' : 'text-muted'"
+                                class="min-h-[40px] rounded-lg text-sm font-bold">Lo que debes ahora</button>
+                            <button type="button" role="radio" :aria-checked="separarCon === 'intereses'" @click="separarCon = 'intereses'"
+                                :class="separarCon === 'intereses' ? 'bg-surface text-ink shadow-sm' : 'text-muted'"
+                                class="min-h-[40px] rounded-lg text-sm font-bold">Intereses</button>
+                        </div>
+                        <div x-show="conSaldoDelBanco">
+                            <label for="captura-debe" class="mb-1.5 block text-sm font-bold text-ink">Lo que debes después del pago</label>
+                            <input id="captura-debe" x-model="form.debt_after" inputmode="decimal" autocomplete="off" placeholder="Lo que dice el banco" class="v-campo cifra">
+                            <p class="mt-1 text-xs" :class="separacion?.error ? 'font-semibold text-loss' : 'text-muted'">
+                                <template x-if="separacion && !separacion.error">
+                                    <span>Capital <strong class="cifra text-ink" x-text="separacion.capital"></strong> · intereses <strong class="cifra text-ink" x-text="separacion.interes"></strong></span>
+                                </template>
+                                <template x-if="separacion?.error">
+                                    <span>Con ese saldo no cuadra el pago: revisa los dos montos.</span>
+                                </template>
+                                <template x-if="!separacion">
+                                    <span>Lo que dice el banco que debes ya con este pago. Con eso se calcula cuánto fue a capital y cuánto a intereses.</span>
+                                </template>
+                            </p>
+                        </div>
+                        <div x-show="!conSaldoDelBanco">
+                            <label for="captura-intereses" class="mb-1.5 block text-sm font-bold text-ink">De eso, intereses <span class="font-normal text-muted">(opcional)</span></label>
+                            <input id="captura-intereses" x-model="form.interest" inputmode="decimal" autocomplete="off" placeholder="0.00" class="v-campo cifra">
+                            <p class="mt-1 text-xs text-muted">Los intereses cuentan como gasto; el resto baja tu deuda.</p>
+                        </div>
                     </div>
 
                     {{-- Categoría: toques grandes con su ícono --}}

@@ -3,7 +3,9 @@
 namespace Modules\Finanzas\Services;
 
 use App\Services\UserClock;
+use App\Support\Dinero;
 use Carbon\CarbonImmutable;
+use Illuminate\Validation\ValidationException;
 use Modules\Finanzas\Entities\Account;
 use Modules\Finanzas\Entities\Transaction;
 
@@ -99,10 +101,7 @@ class Creditos
             return $datos;
         }
 
-        $calc = $this->calculadora($cuenta);
-        $ancla = (int) $cuenta->loan_first_payment_on->day;
-        $primera = CarbonImmutable::parse($cuenta->loan_first_payment_on->toDateString());
-        $siguiente = $this->siguienteFecha($calc, $primera, $ancla, $pagos ? end($pagos)['fecha'] : null);
+        [$calc, $siguiente, $ancla] = $this->plan($cuenta, $pagos);
         $proyeccion = $calc->proyectar($debes, (int) $cuenta->loan_monthly_payment_cents, $siguiente, $ancla);
         $faltan = $proyeccion['pagos'];
         $proximo = $faltan[0] ?? null;
@@ -122,6 +121,82 @@ class Creditos
             // Para el botón "Pagar": el pago de hoy con el interés calculado sobre lo que debes hoy
             'sugerido' => $debes > 0 ? $this->sugerido($calc, $debes, (int) $cuenta->loan_monthly_payment_cents) : null,
         ]);
+    }
+
+    /**
+     * Separa un pago en capital e intereses a partir de lo que el banco dice que debes después de él: capital = lo
+     * que debías ese día (sin este pago) − lo que debes ahora; intereses = pago − capital. $grupo: el pago que se
+     * edita, para no contarlo en lo que debías.
+     *
+     * @return array{capital: int, interes: int, antes: int}
+     */
+    public function separar(Account $credito, int $pago, int $debeDespues, string $fecha, ?string $grupo = null): array
+    {
+        $movimientos = (int) Transaction::where('account_id', $credito->id)
+            ->where('occurred_on', '<=', $fecha)
+            ->when($grupo, fn ($q) => $q->where(fn ($q) => $q->whereNull('transfer_group')->orWhere('transfer_group', '!=', $grupo)))
+            ->sum('amount_cents');
+        $antes = -((int) $credito->opening_balance_cents + $movimientos);
+        $capital = $antes - $debeDespues;
+
+        if ($capital <= 0) {
+            throw ValidationException::withMessages(['debt_after' => 'Con ese saldo tu deuda no bajó (debías '.Dinero::formato($antes).'). Revisa lo que dice el banco.']);
+        }
+        if ($capital > $pago) {
+            throw ValidationException::withMessages(['debt_after' => 'Con ese saldo la deuda bajó '.Dinero::formato($capital).', más de lo que pagaste. Revisa el pago o el saldo (debías '.Dinero::formato($antes).').']);
+        }
+
+        return ['capital' => $capital, 'interes' => $pago - $capital, 'antes' => $antes];
+    }
+
+    /**
+     * Simulación: lo que falta con el pago fijo contra lo que faltaría abonando $extra a capital una vez (hoy) o en cada
+     * pago. Ahorro = intereses que ya no pagas.
+     */
+    public function simular(Account $cuenta, int $extra, string $modo): array
+    {
+        $debes = max(0, -(int) $cuenta->balance_cents);
+        $pago = (int) $cuenta->loan_monthly_payment_cents;
+        $pagos = array_values(array_filter($this->historial($cuenta), fn ($f) => $f['tipo'] === 'pago'));
+        [$calc, $siguiente, $ancla] = $this->plan($cuenta, $pagos);
+
+        $resumir = function (array $p) {
+            $filas = $p['pagos'];
+
+            return [
+                'alcanza' => $p['alcanza'],
+                'pagos' => count($filas),
+                'termina' => $filas ? end($filas)['fecha'] : null,
+                'intereses' => array_sum(array_column($filas, 'interes')),
+                'total' => array_sum(array_column($filas, 'pago')),
+            ];
+        };
+        $actual = $resumir($calc->proyectar($debes, $pago, $siguiente, $ancla));
+        $con = $modo === 'cada'
+            ? $resumir($calc->proyectar($debes, $pago + $extra, $siguiente, $ancla))
+            : $resumir($calc->proyectar(max(0, $debes - $extra), $pago, $siguiente, $ancla));
+        if ($modo === 'una') {
+            $con['total'] += min($extra, $debes);   // el abono también sale de tu bolsa
+        }
+
+        return [
+            'extra' => $extra,
+            'modo' => $modo,
+            'actual' => $actual,
+            'con' => $con,
+            'ahorroIntereses' => $actual['alcanza'] && $con['alcanza'] ? $actual['intereses'] - $con['intereses'] : null,
+            'pagosMenos' => $actual['alcanza'] && $con['alcanza'] ? $actual['pagos'] - $con['pagos'] : null,
+        ];
+    }
+
+    /** Calculadora, fecha del siguiente pago y día ancla del calendario. */
+    private function plan(Account $cuenta, array $pagos): array
+    {
+        $calc = $this->calculadora($cuenta);
+        $ancla = (int) $cuenta->loan_first_payment_on->day;
+        $primera = CarbonImmutable::parse($cuenta->loan_first_payment_on->toDateString());
+
+        return [$calc, $this->siguienteFecha($calc, $primera, $ancla, $pagos ? end($pagos)['fecha'] : null), $ancla];
     }
 
     /** Monto e intereses que se proponen al registrar el siguiente pago. */

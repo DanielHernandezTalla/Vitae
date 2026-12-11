@@ -171,7 +171,7 @@
     "src": "public/images/cochitox.jpg"
   },
   "resources/css/app.css": {
-    "file": "assets/app-68bf5b45.css",
+    "file": "assets/app-140046e6.css",
     "isEntry": true,
     "src": "resources/css/app.css"
   },
@@ -209,7 +209,7 @@
     "src": "resources/js/apexcharts.js"
   },
   "resources/js/app.js": {
-    "file": "assets/app-91a0226a.js",
+    "file": "assets/app-1ffcbeff.js",
     "isEntry": true,
     "src": "resources/js/app.js"
   },

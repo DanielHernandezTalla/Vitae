@@ -39,6 +39,13 @@ export function dinero(centavos, signo = false) {
 /** Centavos → "1250.50" para un campo. */
 const aTexto = (centavos) => (centavos ? (Math.abs(centavos) / 100).toFixed(2) : '');
 
+/** "1,250.50" → 125050 centavos; null si no es un monto. */
+const aCentavos = (texto) => {
+    const limpio = String(texto ?? '').replace(/[,$\s]/g, '');
+    if (!/^\d+(\.\d{0,2})?$|^\.\d{1,2}$/.test(limpio)) return null;
+    return Math.round(parseFloat(limpio) * 100);
+};
+
 /** Guarda un aviso para mostrarlo después de recargar (con "Deshacer" opcional, que hace POST a esa URL). */
 export function avisoTrasRecargar(texto, deshacer = null) {
     try {
@@ -87,6 +94,8 @@ export function capturaDinero(urls) {
         guardando: false,
         error: null,
         confirmarBorrar: false,
+        // Pago a un crédito: separar capital e intereses con lo que debes ahora según el banco ('saldo') o escribiendo los intereses
+        separarCon: 'saldo',
 
         get titulo() {
             if (this.editando) {
@@ -110,6 +119,26 @@ export function capturaDinero(urls) {
             return !!this.catalogo.cuentas.find((c) => c.id === this.form.to_account_id)?.esDeuda;
         },
 
+        get destinoEsCredito() {
+            return this.catalogo.cuentas.find((c) => c.id === this.form.to_account_id)?.kind === 'loan';
+        },
+
+        get conSaldoDelBanco() {
+            return this.tipo === 'transfer' && this.destinoEsCredito && this.separarCon === 'saldo';
+        },
+
+        /** Capital e intereses estimados con lo que debes hoy (el servidor los calcula con lo que debías en la fecha). */
+        get separacion() {
+            if (!this.conSaldoDelBanco || this.editando) return null;
+            const pago = aCentavos(this.form.amount);
+            const despues = aCentavos(this.form.debt_after);
+            const credito = this.catalogo.cuentas.find((c) => c.id === this.form.to_account_id);
+            if (pago === null || despues === null || !credito) return null;
+            const capital = -credito.saldo - despues;
+            if (capital <= 0 || capital > pago) return { error: true };
+            return { capital: dinero(capital), interes: dinero(pago - capital) };
+        },
+
         async cargar() {
             if (this.cargado) return;
             try {
@@ -122,7 +151,7 @@ export function capturaDinero(urls) {
 
         vacio() {
             return {
-                account_id: null, to_account_id: null, amount: '', interest: '', category_id: null,
+                account_id: null, to_account_id: null, amount: '', interest: '', debt_after: '', category_id: null,
                 occurred_on: this.catalogo.hoy, note: '',
             };
         },
@@ -138,6 +167,7 @@ export function capturaDinero(urls) {
 
             const m = detalle.movimiento;
             this.form = this.vacio();
+            this.separarCon = m ? 'intereses' : 'saldo';
 
             if (m) {
                 // Editar: una transferencia se edita como grupo
@@ -207,7 +237,9 @@ export function capturaDinero(urls) {
                 if (this.tipo === 'transfer') {
                     const cuerpo = {
                         from_account_id: this.form.account_id, to_account_id: this.form.to_account_id,
-                        amount: this.form.amount, interest: this.destinoEsDeuda ? this.form.interest : null,
+                        amount: this.form.amount,
+                        interest: this.destinoEsDeuda && !this.conSaldoDelBanco ? this.form.interest : null,
+                        debt_after: this.conSaldoDelBanco ? this.form.debt_after : null,
                         occurred_on: this.form.occurred_on, note: this.form.note,
                     };
                     respuesta = this.editando
@@ -273,6 +305,57 @@ export function cuentaForm(inicial = {}) {
         },
         get esDeuda() {
             return this.esTarjeta || this.esCredito;
+        },
+    };
+}
+
+/**
+ * Simulador de un crédito: cuánto te ahorras abonando de más una vez o en cada pago. Pide el cálculo al servidor
+ * (el mismo de la tabla de pagos) al dejar de escribir.
+ */
+export function simuladorCredito(url) {
+    return {
+        extra: '1000',
+        modo: 'una',
+        resultado: null,
+        error: null,
+        cargando: false,
+        espera: null,
+
+        init() {
+            this.calcular();
+            this.$watch('extra', () => this.programar());
+            this.$watch('modo', () => this.calcular());
+        },
+
+        programar() {
+            clearTimeout(this.espera);
+            this.espera = setTimeout(() => this.calcular(), 400);
+        },
+
+        async calcular() {
+            this.error = null;
+            if (aCentavos(this.extra) === null || aCentavos(this.extra) <= 0) {
+                this.resultado = null;
+                return;
+            }
+            this.cargando = true;
+            try {
+                this.resultado = await api(`${url}?${new URLSearchParams({ extra: this.extra, modo: this.modo })}`);
+            } catch (e) {
+                this.error = e.message;
+                this.resultado = null;
+            } finally {
+                this.cargando = false;
+            }
+        },
+
+        dinero: (centavos) => dinero(centavos),
+
+        mes(fecha) {
+            if (!fecha) return '—';
+            const texto = new Date(`${fecha}T12:00:00`).toLocaleDateString('es-MX', { month: 'long', year: 'numeric' });
+            return texto.charAt(0).toUpperCase() + texto.slice(1);
         },
     };
 }

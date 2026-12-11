@@ -24,6 +24,8 @@ class GuardarTransferenciaRequest extends FormRequest
             'to_account_id' => ['required', 'integer', 'different:from_account_id', $suyas],
             'amount' => ['required', Monto::regla()],
             'interest' => ['nullable', Monto::regla(false)],
+            // Pago a un crédito: lo que el banco dice que debes después del pago; de ahí salen capital e intereses
+            'debt_after' => ['nullable', Monto::regla(false)],
             'occurred_on' => ['required', 'date_format:Y-m-d'],
             'note' => ['nullable', 'string', 'max:255'],
         ];
@@ -40,7 +42,7 @@ class GuardarTransferenciaRequest extends FormRequest
 
     public function attributes(): array
     {
-        return ['from_account_id' => 'cuenta de origen', 'to_account_id' => 'cuenta destino', 'amount' => 'monto', 'interest' => 'intereses', 'occurred_on' => 'fecha'];
+        return ['from_account_id' => 'cuenta de origen', 'to_account_id' => 'cuenta destino', 'amount' => 'monto', 'interest' => 'intereses', 'debt_after' => 'lo que debes ahora', 'occurred_on' => 'fecha'];
     }
 
     public function de(): Account
@@ -61,6 +63,12 @@ class GuardarTransferenciaRequest extends FormRequest
     public function intereses(): int
     {
         return Dinero::aCentavos($this->input('interest')) ?? 0;
+    }
+
+    /** Lo que debes después del pago según el banco (centavos), o null si no se escribió. */
+    public function debeDespues(): ?int
+    {
+        return $this->filled('debt_after') && $this->a()->kind === 'loan' ? Dinero::aCentavos($this->input('debt_after')) : null;
     }
 
     public function nota(): ?string
