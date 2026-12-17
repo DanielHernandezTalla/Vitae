@@ -2,6 +2,7 @@
 
 namespace Modules\Finanzas\Http\Controllers;
 
+use Illuminate\Support\Facades\DB;
 use Modules\Finanzas\Services\Apartados;
 use App\Http\Controllers\Controller;
 use App\Services\UserClock;
@@ -30,9 +31,39 @@ class AccountController extends Controller
 
         return view('finanzas::cuentas.index', [
             'grupos' => $this->cuentas->grupos(),
+            // Organizar (celular): todas las activas en el orden de la pila de Finanzas
+            'orden' => Account::active()->orderBy('position')->orderBy('name')->get()
+                ->map(fn ($c) => ['id' => $c->id, 'nombre' => $c->name, 'tipo' => $c->kindLabel(), 'color' => $c->color, 'oculta' => (bool) $c->hidden_in_summary])
+                ->values()->all(),
             'archivadas' => $archivadas->map(fn ($c) => $this->cuentas->json($c))->all(),
             'hoy' => $reloj->todayString(),
         ]);
+    }
+
+    /** Orden de las cuentas en Finanzas: ids en el orden nuevo (las que falten quedan después). */
+    public function order(Request $request)
+    {
+        $ids = $request->validate(['ids' => ['required', 'array', 'max:200'], 'ids.*' => ['integer']])['ids'];
+        $cuentas = Account::whereIn('id', $ids)->get()->keyBy('id');
+        abort_if($cuentas->count() !== count(array_unique($ids)), 404);
+        DB::transaction(function () use ($ids, $cuentas) {
+            foreach (array_values(array_unique($ids)) as $i => $id) {
+                $cuentas[$id]->update(['position' => $i + 1]);
+            }
+        });
+
+        return $request->wantsJson() ? response()->json(['mensaje' => 'Orden guardado.']) : back()->with('success', 'Orden guardado.');
+    }
+
+    /** Mostrar u ocultar una cuenta en la pila de Finanzas (sigue contando en el patrimonio). */
+    public function visibility(Request $request, Account $account)
+    {
+        $this->authorize('update', $account);
+        $oculta = $request->validate(['hidden' => ['required', 'boolean']])['hidden'];
+        $account->update(['hidden_in_summary' => (bool) $oculta]);
+        $mensaje = $oculta ? $account->name.' ya no sale en Finanzas.' : $account->name.' vuelve a salir en Finanzas.';
+
+        return $request->wantsJson() ? response()->json(['mensaje' => $mensaje]) : back()->with('success', $mensaje);
     }
 
     public function show(Request $request, Account $account, UserClock $reloj)

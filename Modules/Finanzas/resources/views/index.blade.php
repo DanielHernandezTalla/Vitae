@@ -1,7 +1,7 @@
 {{--
     Patrimonio: cifra grande del neto, cambio del mes en gain/loss, gráfica de evolución, barra apilada por grupo y
     desglose por cuenta con su peso. A la derecha (abajo en celular): por liquidar, intereses por cobrar, vencimientos,
-    pagos de tarjetas y el mes por categoría.
+    pagos de tarjetas y el mes por categoría. En el celular: partials/inicio-movil.
 --}}
 @php
     use Carbon\CarbonImmutable;
@@ -20,7 +20,9 @@
             texto="Agrega tu efectivo, tu banco y tus tarjetas con su saldo de hoy. Desde ahí, cada gasto cambia el saldo exacto."
             boton="Agregar cuenta" :href="route('finanzas.cuentas', ['nueva' => 1])" />
     @else
-        <div class="xl:grid xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start xl:gap-6">
+        @include('finanzas::partials.inicio-movil')
+
+        <div class="hidden lg:block xl:grid xl:grid-cols-[minmax(0,1fr)_340px] xl:items-start xl:gap-6">
             <div class="space-y-4">
                 {{-- ===== Neto ===== --}}
                 <section class="v-tarjeta space-y-4" aria-label="Patrimonio neto">

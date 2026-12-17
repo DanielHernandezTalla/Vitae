@@ -20,6 +20,8 @@ Route::prefix('finanzas')->middleware(['auth', 'verified', 'can:finanzas'])->nam
     // Cuentas
     Route::get('/cuentas', [AccountController::class, 'index'])->name('cuentas');
     Route::post('/cuentas', [AccountController::class, 'store'])->name('cuentas.store');
+    Route::put('/cuentas/orden', [AccountController::class, 'order'])->name('cuentas.orden');
+    Route::patch('/cuentas/{account}/visible', [AccountController::class, 'visibility'])->whereNumber('account')->name('cuentas.visible');
     Route::get('/cuentas/{account}', [AccountController::class, 'show'])->whereNumber('account')->name('cuentas.show');
     Route::put('/cuentas/{account}', [AccountController::class, 'update'])->whereNumber('account')->name('cuentas.update');
     Route::patch('/cuentas/{account}/archive', [AccountController::class, 'archive'])->whereNumber('account')->name('cuentas.archive');

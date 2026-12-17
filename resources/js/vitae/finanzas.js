@@ -359,3 +359,36 @@ export function simuladorCredito(url) {
         },
     };
 }
+
+/** Organizar cuentas (celular): orden de la pila de Finanzas y ocultar. Optimista con reversión y aviso. */
+export function organizarCuentas(cuentas, rutas, activo = false) {
+    const aviso = (texto) => window.Alpine.store('aviso').mostrar(texto);
+    return {
+        cuentas,
+        activo,
+
+        async mover(i, dir) {
+            const j = i + dir;
+            if (j < 0 || j >= this.cuentas.length) return;
+            const antes = [...this.cuentas];
+            [this.cuentas[i], this.cuentas[j]] = [this.cuentas[j], this.cuentas[i]];
+            try {
+                await window.api(rutas.orden, 'PUT', { ids: this.cuentas.map((c) => c.id) });
+            } catch (e) {
+                this.cuentas = antes;
+                aviso(e.message);
+            }
+        },
+
+        async ocultar(c) {
+            c.oculta = !c.oculta;
+            try {
+                const r = await window.api(`${rutas.base}/${c.id}/visible`, 'PATCH', { hidden: c.oculta });
+                aviso(r.mensaje);
+            } catch (e) {
+                c.oculta = !c.oculta;
+                aviso(e.message);
+            }
+        },
+    };
+}

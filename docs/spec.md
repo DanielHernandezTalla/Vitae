@@ -716,8 +716,8 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
 
 **Fase R3 — Finanzas con apartados**
 
-- [ ] Finanzas: evolución del patrimonio, cuentas apiladas, grupos y últimos movimientos
-- [ ] Detalle de cuenta, Cuadrar, editar, ordenar y ocultar cuentas
+- [x] Finanzas: evolución del patrimonio, cuentas apiladas, grupos y últimos movimientos
+- [ ] Detalle de cuenta, Cuadrar, editar, ordenar y ocultar cuentas (ordenar y ocultar listos; falta el detalle con el estilo nuevo)
 - [x] Apartados: crear, apartar, regresar y borrar, con tests (nunca más de lo disponible)
 - [ ] Captura de dinero con teclado propio
 - [ ] Inversiones y acciones con el estilo nuevo

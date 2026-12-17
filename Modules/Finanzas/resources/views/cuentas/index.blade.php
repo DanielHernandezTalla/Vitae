@@ -1,6 +1,11 @@
-{{-- Cuentas: por grupo con su total, las archivadas al final y la hoja "Nueva cuenta" (?nueva=1 la abre). --}}
+{{--
+    Cuentas: por grupo con su total, las archivadas al final y la hoja "Nueva cuenta" (?nueva=1 la abre).
+    Celular: "Organizar" (?organizar=1) cambia la lista por el orden de la pila de Finanzas, con flechas y el ojo para ocultar.
+--}}
 <x-vitae-layout titulo="Cuentas" seccion="finanzas" subtitulo="Tus cuentas, tarjetas y créditos con su saldo exacto"
     :botones="[['name' => 'Nueva cuenta', 'icon' => 'plus-lg', 'href' => route('finanzas.cuentas', ['nueva' => 1]), 'onclick' => 'event.preventDefault(); window.abrirHoja(\'nueva-cuenta\')']]">
+
+    @include('finanzas::partials.organizar-cuentas')
 
     <div x-data x-init="@if (request()->boolean('nueva') || ($errors->any() && old('kind'))) $nextTick(() => window.abrirHoja('nueva-cuenta')) @endif" class="mx-auto max-w-3xl space-y-4">
         @forelse ($grupos as $g)

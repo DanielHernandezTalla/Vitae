@@ -6,6 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Services\UserClock;
 use Modules\Finanzas\Entities\Account;
 use Modules\Finanzas\Entities\TermDeposit;
+use Modules\Finanzas\Entities\AccountPocket;
+use Modules\Finanzas\Entities\Transaction;
+use Modules\Finanzas\Services\Apartados;
 use Modules\Finanzas\Services\Cuentas;
 use Modules\Finanzas\Services\MoneySummary;
 use Modules\Finanzas\Services\NetWorth;
@@ -17,6 +20,12 @@ use Modules\Finanzas\Services\TermDeposits;
  */
 class NetWorthController extends Controller
 {
+    /** Color de la tarjeta en la pila cuando la cuenta no tiene uno propio. */
+    private const COLORES = [
+        'cash' => '#2F6B58', 'bank' => '#2D4F86', 'demand_yield' => '#2E6E8E', 'fixed_term' => '#3B5B92',
+        'brokerage' => '#5B4B8A', 'credit_card' => '#8E4450', 'loan' => '#7A4A2E',
+    ];
+
     public function index(NetWorth $patrimonio, TermDeposits $plazos, Cuentas $cuentas, MoneySummary $resumen, UserClock $reloj)
     {
         $plazos->refrescarEstados();
@@ -42,7 +51,49 @@ class NetWorthController extends Controller
             'vencimientos' => $inversiones->where('estado', 'active')->take(5)->values()->all(),
             'resumen' => $resumen->mes($hoy),
             'hayCuentas' => $activas->isNotEmpty(),
+            'pila' => $this->pila($activas, $t, $cuentas),
+            'ocultas' => $activas->where('hidden_in_summary', true)->count(),
+            'recientes' => Transaction::with(['account', 'category'])->whereIn('type', ['expense', 'income', 'interest'])
+                ->orderByDesc('occurred_on')->orderByDesc('id')->limit(5)->get()
+                ->map(fn ($m) => $cuentas->movimiento($m))->all(),
             'hoy' => $hoy->toDateString(),
         ]);
+    }
+
+    /**
+     * Celular: las cuentas visibles en el orden que eligió el usuario, con el valor del patrimonio (plazos con su
+     * capital) y, en las de dinero, lo apartado.
+     */
+    private function pila($activas, array $total, Cuentas $cuentas): array
+    {
+        $valores = collect($total['grupos'])->flatMap(fn ($g) => $g['cuentas'])->filter(fn ($l) => $l['id'])->keyBy('id');
+        $apartado = AccountPocket::query()->selectRaw('account_id, SUM(amount_cents) AS total')->groupBy('account_id')
+            ->pluck('total', 'account_id');
+        $hoy = app(UserClock::class)->today();
+
+        return $activas->where('hidden_in_summary', false)->sortBy([['position', 'asc'], ['name', 'asc']])->values()
+            ->map(function (Account $c) use ($valores, $apartado, $cuentas, $hoy) {
+                $valor = (int) ($valores[$c->id]['valor'] ?? $c->balance_cents);
+                $ap = in_array($c->kind, Apartados::TIPOS, true) ? (int) ($apartado[$c->id] ?? 0) : 0;
+                $pie = $c->institution ?: $c->kindLabel();
+                if ($c->kind === 'credit_card') {
+                    $t = $cuentas->tarjeta($c);
+                    if ($t['pago'] && $t['deuda'] > 0) {
+                        $pie = 'Paga antes del '.\Carbon\CarbonImmutable::parse($t['pago'])->locale('es_MX')->isoFormat('D [de] MMMM');
+                    }
+                }
+
+                return [
+                    'id' => $c->id,
+                    'nombre' => $c->name,
+                    'color' => $c->color ?: (self::COLORES[$c->kind] ?? '#3A4A68'),
+                    'esDeuda' => $c->isDebt(),
+                    'valor' => $valor,
+                    'apartado' => $ap,
+                    'disponible' => $valor - $ap,
+                    'rotulo' => $c->isDebt() ? 'Debes' : ($ap ? 'Disponible' : 'Saldo'),
+                    'pie' => $ap ? 'Saldo '.\App\Support\Dinero::formato($valor).', '.\App\Support\Dinero::formato($ap).' apartados' : $pie,
+                ];
+            })->all();
     }
 }

@@ -56,7 +56,7 @@ class Account extends Model
         'name', 'institution', 'kind', 'opening_balance_cents', 'opened_on', 'credit_limit_cents',
         'statement_day', 'due_day', 'loan_original_cents', 'loan_monthly_payment_cents', 'loan_ends_on',
         'loan_monthly_rate', 'loan_frequency', 'loan_payments', 'loan_first_payment_on',
-        'color', 'position', 'archived_at',
+        'color', 'position', 'hidden_in_summary', 'archived_at',
     ];
 
     protected $casts = [
@@ -74,6 +74,7 @@ class Account extends Model
         'loan_payments' => 'integer',
         'loan_first_payment_on' => 'date',
         'position' => 'integer',
+        'hidden_in_summary' => 'boolean',
         'archived_at' => 'datetime',
     ];
 

@@ -172,3 +172,9 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   dinero primero. Editar un movimiento viejo no lo revisa. Apartar, regresar y borrar esperan la respuesta del servidor
   antes de cambiar la lista (es dinero). El mismo script agrega `accounts.position` y `accounts.hidden_in_summary` para
   ordenar y ocultar cuentas en Finanzas.
+- **Finanzas en celular:** la pila de cuentas usa el valor del patrimonio (plazos con su capital) y, en las de dinero,
+  muestra el disponible; tocar abre la tarjeta y "Abrir" lleva al detalle. Sin color propio, cada tipo trae uno. Los
+  grupos llevan a Cuentas, Inversiones o Acciones. Últimos movimientos: los 5 gastos, ingresos o rendimientos más recientes.
+  La gráfica se queda en 6 meses (sin selector de rango por ahora).
+- **Organizar cuentas:** en Cuentas (celular), con flechas y el ojo; cada cambio se guarda al momento. El orden es el de
+  `accounts.position`, que ya existía; ocultar usa `hidden_in_summary`.
