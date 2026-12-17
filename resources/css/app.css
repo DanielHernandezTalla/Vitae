@@ -1,6 +1,7 @@
 /* Tipografías de Vitae desde npm (sin CDN): Nunito Sans (texto y cifras), Barlow Condensed (títulos y etiquetas),
    Caveat (solo el saludo y la frase del día). JetBrains Mono se queda para folios de las pantallas heredadas. */
 @import '@fontsource-variable/nunito-sans/wght.css';
+@import '@fontsource-variable/inter/wght.css'; /* celular (Diseño móvil) */
 @import '@fontsource/barlow-condensed/600.css';
 @import '@fontsource/caveat/600.css';
 @import '@fontsource/caveat/700.css'; /* logotipo */
@@ -25,6 +26,13 @@
         --v-gold: 229 169 59;       /* #E5A93B acento: logros, rachas, botón principal */
         --v-gain: 47 138 104;       /* #2F8A68 ingresos, ganancias */
         --v-loss: 194 72 63;        /* #C2483F gastos, deudas, pérdidas, atrasos */
+        /* Piezas del diseño móvil; en computadora toman los colores de siempre */
+        --v-linea: 225 231 240;
+        --v-borde: 95 107 128;
+        --v-azul: 30 42 68;
+        --v-boton: 30 42 68;
+        --fuente-texto: "Nunito Sans Variable";
+        --fuente-titulo: "Barlow Condensed";
         color-scheme: light;
     }
 
@@ -37,7 +45,45 @@
         --v-gold: 240 188 85;       /* #F0BC55 */
         --v-gain: 77 179 140;       /* #4DB38C */
         --v-loss: 226 117 108;      /* #E2756C */
+        --v-linea: 36 48 73;
+        --v-borde: 152 163 184;
+        --v-azul: 230 235 243;
+        --v-boton: 59 77 112;
         color-scheme: dark;
+    }
+
+    /* Diseño móvil (docs/diseno-visual.md): solo las pantallas de Vitae en el celular */
+    @media (max-width: 1023.98px) {
+        .vitae {
+            --v-ink: 17 19 24;          /* #111318 */
+            --v-muted: 102 102 110;     /* #66666E */
+            --v-canvas: 242 242 247;    /* #F2F2F7 */
+            --v-soft: 232 232 237;      /* #E8E8ED */
+            --v-linea: 220 220 225;     /* #DCDCE1 separadores */
+            --v-borde: 142 142 151;     /* #8E8E97 casilla sin marcar */
+            --v-azul: 43 98 201;        /* #2B62C9 enlaces e íconos de acción */
+            --v-boton: 43 98 201;       /* #2B62C9 botón principal y casilla marcada */
+            --v-gold: 211 155 53;       /* #D39B35 avance de la rutina */
+            --v-gain: 28 122 69;        /* #1C7A45 */
+            --v-loss: 184 53 45;        /* #B8352D */
+            --fuente-texto: -apple-system, "Inter Variable";
+            --fuente-titulo: -apple-system, "Inter Variable";
+        }
+
+        .dark .vitae {
+            --v-ink: 244 244 246;       /* #F4F4F6 */
+            --v-muted: 163 163 172;     /* #A3A3AC */
+            --v-canvas: 0 0 0;
+            --v-surface: 28 28 30;      /* #1C1C1E */
+            --v-soft: 46 46 50;         /* #2E2E32 */
+            --v-linea: 56 56 60;        /* #38383C */
+            --v-borde: 124 124 133;     /* #7C7C85 */
+            --v-azul: 130 171 255;      /* #82ABFF */
+            --v-boton: 47 107 219;      /* #2F6BDB */
+            --v-gold: 224 176 90;       /* #E0B05A */
+            --v-gain: 76 201 138;       /* #4CC98A */
+            --v-loss: 255 138 128;      /* #FF8A80 */
+        }
     }
 }
 
@@ -94,12 +140,144 @@
     .v-avance > span {
         @apply block h-full rounded-full bg-gold transition-[width] duration-300;
     }
+
+    /* ===== Piezas del diseño móvil ===== */
+
+    /* Título de sección con su enlace a la derecha */
+    .v-seccion {
+        @apply mx-4 mb-2 mt-[26px] flex items-baseline justify-between gap-3;
+    }
+    .v-seccion > h2 {
+        @apply m-0 text-xl font-semibold tracking-[-0.02em] text-ink;
+    }
+    /* Enlace de texto: 44 px de alto tocable sin mover el renglón */
+    .v-liga {
+        @apply -my-3 inline-flex min-h-[44px] items-center text-[15px] text-azul no-underline;
+    }
+
+    /* Lista agrupada: las filas se separan con una línea que empieza donde empieza el texto (--sangria) */
+    .v-lista {
+        --sangria: 52px;
+        @apply m-0 list-none overflow-hidden rounded-[24px] bg-surface p-0;
+    }
+    .v-lista-teja {
+        --sangria: 60px;
+    }
+    .v-fila {
+        @apply relative flex min-h-[52px] w-full items-center gap-3 px-4 py-[7px] text-left text-[17px] leading-snug tracking-[-0.02em] text-ink no-underline;
+    }
+    .v-fila::before {
+        content: '';
+        left: var(--sangria);
+        @apply absolute right-4 top-0 hidden h-px bg-linea;
+    }
+    /* Solo entre filas (los <template> de Alpine no cuentan) */
+    .v-lista > .v-fila ~ .v-fila::before,
+    .v-lista > li ~ li > .v-fila::before {
+        display: block;
+    }
+    .v-secundario {
+        @apply text-sm tracking-[-0.01em] text-muted;
+    }
+
+    /* Ícono blanco en cuadro de color */
+    .v-teja {
+        @apply grid h-8 w-8 shrink-0 place-items-center rounded-[10px] text-white;
+    }
+
+    /* Casilla: .v-casilla-hecha cuando está marcada */
+    .v-casilla {
+        @apply grid h-6 w-6 shrink-0 place-items-center rounded-full border-[1.5px] border-borde text-transparent transition-colors duration-150;
+    }
+    .v-casilla-hecha {
+        @apply border-boton bg-boton text-white;
+    }
+
+    /* Selector de pantallas (segmentos); con muchas, se desliza */
+    .v-selector {
+        @apply flex overflow-x-auto rounded-[22px] bg-soft p-0.5 dark:bg-surface;
+        scrollbar-width: none;
+    }
+    .v-selector::-webkit-scrollbar {
+        display: none;
+    }
+    .v-selector > * {
+        @apply flex min-h-[40px] flex-1 shrink-0 items-center justify-center whitespace-nowrap rounded-[20px] px-3.5 text-sm font-medium text-ink no-underline;
+    }
+    .v-selector > [aria-current] {
+        @apply bg-surface shadow-[0_2px_8px_rgba(0,0,0,0.12)] dark:bg-[#48484D];
+    }
+
+    /* Botón circular del encabezado */
+    .v-redondo {
+        @apply relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-ink no-underline shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-transform active:scale-95;
+    }
+
+    /* Barra de abajo y botón "+": translúcidos */
+    .v-vidrio {
+        background: rgb(250 250 252 / 0.86);
+        -webkit-backdrop-filter: blur(22px) saturate(1.6);
+        backdrop-filter: blur(22px) saturate(1.6);
+        box-shadow: 0 6px 28px rgb(0 0 0 / 0.13), inset 0 0 0 0.5px rgb(255 255 255 / 0.9);
+    }
+    .dark .v-vidrio {
+        background: rgb(38 38 42 / 0.86);
+        box-shadow: 0 6px 28px rgb(0 0 0 / 0.4), inset 0 0 0 0.5px rgb(255 255 255 / 0.14);
+    }
+
+    /* Las piezas de siempre, con el diseño móvil en el celular */
+    @media (max-width: 1023.98px) {
+        .v-tarjeta {
+            @apply rounded-[24px] border-0 p-4;
+        }
+        .v-etiqueta {
+            @apply bg-transparent p-0 text-[17px] font-semibold normal-case leading-snug tracking-[-0.02em];
+        }
+        .v-titulo {
+            @apply font-semibold tracking-[-0.02em];
+        }
+        .v-btn {
+            @apply rounded-full font-semibold focus-visible:ring-azul;
+        }
+        .v-btn-principal {
+            @apply bg-boton text-white;
+        }
+        .v-btn-secundario {
+            @apply bg-soft text-azul;
+        }
+        .v-btn-suave {
+            @apply border-0 bg-soft;
+        }
+        .v-campo {
+            @apply rounded-2xl border-transparent bg-soft focus:border-azul focus:ring-azul;
+        }
+    }
+}
+
+/* Celular: fondo liso (sin cuadrícula) y letra más ligera: nada arriba de 600 */
+@media (max-width: 1023.98px) {
+    .vitae main.mtiss-cuadricula-clara {
+        background: rgb(var(--v-canvas));
+    }
+    .vitae :is(.font-bold, .font-extrabold, strong, b) {
+        font-weight: 600;
+    }
+    .vitae :is(h1, h2, h3, .font-titulo) {
+        font-family: var(--fuente-titulo), ui-sans-serif, system-ui, sans-serif;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
 }
 
 /* Foco visible con teclado: anillo dorado de 2 px */
 .vitae :focus-visible {
     outline: 2px solid rgb(var(--v-gold));
     outline-offset: 2px;
+}
+@media (max-width: 1023.98px) {
+    .vitae :focus-visible {
+        outline-color: rgb(var(--v-azul));
+    }
 }
 
 /* Muesca y barra de inicio del celular */

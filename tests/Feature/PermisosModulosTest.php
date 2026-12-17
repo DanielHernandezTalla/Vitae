@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Support\NavegacionVitae;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Modules\Finanzas\Entities\Account;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
@@ -66,6 +68,34 @@ class PermisosModulosTest extends TestCase
             ->assertSee(route('rutina.index'))
             ->assertDontSee(route('finanzas.index'))
             ->assertDontSee(route('diario.index'));
+    }
+
+    #[Test]
+    public function plan_junta_rutina_tareas_y_semana_segun_los_permisos(): void
+    {
+        $todo = NavegacionVitae::pestanas($this->usuarioCon('tareas', 'rutina', 'semana', 'diario', 'finanzas'));
+        $this->assertSame(['hoy', 'plan', 'finanzas', 'diario'], array_keys($todo));
+        $this->assertSame(route('rutina.index'), $todo['plan']['url']);
+
+        // Sin Rutina, Plan abre lo primero que sí puede ver; sin ninguno de los tres, no hay Plan
+        $usuario = $this->usuarioCon('tareas', 'semana');
+        $this->assertSame(route('tareas.index'), NavegacionVitae::pestanas($usuario)['plan']['url']);
+        $this->assertSame(['tareas', 'semana'], array_keys(NavegacionVitae::plan($usuario)));
+        $this->assertArrayNotHasKey('plan', NavegacionVitae::pestanas($this->usuarioCon('diario')));
+    }
+
+    #[Test]
+    public function un_detalle_de_finanzas_lleva_regresar_en_el_celular(): void
+    {
+        // Las pantallas de la sección salen del rol (menú del Core), no de permisos sueltos
+        $usuario = $this->usuarioCon();
+        $usuario->assignRole('Personal');
+        $this->actingAs($usuario->fresh());
+        $cuenta = Account::create(['name' => 'Banco', 'kind' => 'bank', 'opening_balance_cents' => 0, 'opened_on' => '2026-01-01']);
+
+        $this->get("/finanzas/cuentas/{$cuenta->id}")->assertOk()
+            ->assertSee('href="' . route('finanzas.cuentas') . '" class="v-redondo"', false);
+        $this->get('/finanzas/cuentas')->assertOk()->assertSee('Pantallas de Finanzas');
     }
 
     #[Test]

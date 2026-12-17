@@ -39,7 +39,7 @@
                     <header class="flex items-center justify-between gap-3 px-4 pb-2 pt-4 lg:px-5">
                         <button type="button" class="flex items-center gap-2" @click="plegadas[g.clave] = !plegadas[g.clave]"
                             :aria-expanded="!plegadas[g.clave]">
-                            <span class="v-etiqueta" :class="g.clave === 'atrasadas' && '!bg-loss !text-white'">
+                            <span class="v-etiqueta" :class="g.clave === 'atrasadas' && 'max-lg:!text-loss lg:!bg-loss lg:!text-white'">
                                 <span x-text="g.nombre"></span>
                                 <span class="opacity-70" x-text="'· ' + g.tareas.length"></span>
                             </span>

@@ -1,6 +1,7 @@
 {{--
     Hoy: encabezado marino con saludo y fecha (hora local del usuario) y un bloque por cada módulo permitido.
-    Celular: una columna. Escritorio: izquierda ánimo y rutina; derecha lo que sigue, pendientes y finanzas.
+    Celular: partials/hoy-movil (Diseño móvil). Escritorio: izquierda ánimo y rutina; derecha lo que sigue, pendientes y
+    finanzas. Las dos vistas comparten el mismo hoyApp.
     Datos: Modules\Vitae\Services\Hoy ($hoy); interactividad: resources/js/vitae/hoy.js (hoyApp).
 --}}
 @php
@@ -15,7 +16,7 @@
     $hayBloques = collect(['animo', 'rutina', 'agenda', 'tareas', 'finanzas'])->contains(fn ($b) => $hoy[$b] !== null);
 @endphp
 
-<x-vitae-layout titulo="Hoy" seccion="hoy">
+<x-vitae-layout titulo="Hoy" seccion="hoy" :antetitulo="$hoy['fechaTexto']">
     {{-- Encabezado de Hoy con el patrón Órbitas: sol en la mañana y la tarde, luna en la noche --}}
     <x-slot:encabezado>
         <header class="relative shrink-0 overflow-hidden rounded-b-[28px] text-white lg:rounded-none"
@@ -35,7 +36,10 @@
             <x-estado-vacio texto="Todavía no tienes módulos asignados. Pide al administrador que te dé acceso." />
         </section>
     @else
-        <div x-data="hoyApp({ datos: @js($hoy), rutas: @js($rutas) })" class="grid gap-4 lg:grid-cols-2 lg:items-start lg:gap-6">
+        <div x-data="hoyApp({ datos: @js($hoy), rutas: @js($rutas) })">
+        @include('vitae::partials.hoy-movil')
+
+        <div class="hidden gap-6 lg:grid lg:grid-cols-2 lg:items-start">
             {{-- ===== Izquierda: ánimo y rutina ===== --}}
             <div class="space-y-4 lg:space-y-6">
                 @if ($hoy['animo'] !== null)
@@ -193,6 +197,7 @@
                     </section>
                 @endif
             </div>
+        </div>
         </div>
     @endif
 </x-vitae-layout>

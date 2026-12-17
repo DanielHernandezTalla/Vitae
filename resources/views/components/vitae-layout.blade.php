@@ -3,30 +3,50 @@
 
     Computadora (lg+): menú lateral de la base (x-navegacion.lateral: riel de secciones + panel con sus pantallas,
     favoritos y recientes), buscador Ctrl K (x-navegacion.buscador), encabezado oscuro y área con cuadrícula clara.
-    Celular: barra marina con logo, buscador y cuenta; encabezado oscuro; carrusel con las pantallas de la sección;
-    barra de pestañas abajo y botón "+" de captura rápida.
+    Celular (docs/diseno-visual.md, "Diseño móvil"): encabezado claro con buscador y cuenta (x-encabezado-movil), selector
+    con las pantallas de la sección, barra de pestañas flotante y botón "+" de captura rápida.
 
     <x-vitae-layout titulo="Movimientos" seccion="finanzas"> ... </x-vitae-layout>
     - seccion: clave de App\Support\NavegacionVitae (marca la pestaña activa en el celular).
     - Encabezado: por defecto <x-page-header variante="oscuro"> con el título; el slot "encabezado" lo reemplaza
-      (Hoy usa el suyo con el saludo). :botones = los "buttons" de x-page-header (el primero, dorado).
+      (Hoy usa el suyo con el saludo), solo en computadora. :botones = los "buttons" de x-page-header (el primero, dorado).
+    - antetitulo: renglón chico arriba del título en el celular (la fecha en Hoy).
 --}}
-@props(['titulo' => null, 'seccion' => 'hoy', 'subtitulo' => null, 'botones' => []])
+@props(['titulo' => null, 'seccion' => 'hoy', 'subtitulo' => null, 'botones' => [], 'antetitulo' => null])
 
 @php
     $usuario = auth()->user();
     $tema = $usuario?->theme ?? 'auto';
 
-    // Carrusel del celular: las pantallas de la sección actual que el usuario puede abrir (las mismas del panel).
-    // Rutina y Mi semana comparten pestaña, así que juntan sus pantallas (Rutina de hoy | Rutina semanal | Mi semana | Semana tipo)
-    $grupo = \App\Support\NavegacionVitae::grupoCarrusel($seccion);
-    $fuentes = $grupo
-        ? collect($modulos ?? [])->filter(fn ($m) => in_array(mb_strtolower($m->name), $grupo, true))
-        : collect([$modulo])->filter();
-    $pantallasSeccion = $fuentes->flatMap(fn ($m) => collect($m->categorias ?? []))->sortBy('orden')
+    // Pantallas del módulo actual que el usuario puede abrir (las mismas del panel de computadora)
+    $pantallas = collect($modulo?->categorias ?? [])->sortBy('orden')
         ->flatMap(fn ($c) => collect($c->typePermissions ?? [])->sortBy('orden'))
         ->filter(fn ($p) => $p->route_name && Route::has($p->route_name))
+        ->map(fn ($p) => ['texto' => $p->name, 'url' => route($p->route_name), 'activa' => request()->routeIs($p->route_name)])
         ->values();
+
+    // Celular: Plan junta Rutina, Tareas y Semana en un selector; las pantallas de cada una van en un segundo renglón
+    $plan = isset(\App\Support\NavegacionVitae::PLAN[$seccion]) ? \App\Support\NavegacionVitae::plan($usuario) : [];
+    $selector = $plan
+        ? collect($plan)->map(fn ($p, $clave) => ['texto' => $p['texto'], 'url' => $p['url'], 'activa' => $clave === $seccion])->values()
+        : $pantallas;
+    $subselector = $plan ? $pantallas : collect();
+
+    // Celular: un detalle (una cuenta, una inversión) o Ajustes lleva Regresar a la pantalla de la que cuelga
+    $regresar = null;
+    if ($seccion === 'ajustes') {
+        $regresar = route('home.home');
+    } elseif ($seccion === 'finanzas' && $pantallas->isNotEmpty() && ! $pantallas->contains('activa', true)) {
+        $padre = $pantallas->filter(fn ($p) => str_starts_with(url()->current(), $p['url'] . '/'))->sortByDesc(fn ($p) => strlen($p['url']))->first();
+        $regresar = ($padre ?? $pantallas->first())['url'];
+    }
+    $tituloMovil = $regresar ? $titulo : match (true) {
+        (bool) $plan => 'Plan',
+        $seccion === 'finanzas' => 'Finanzas',
+        default => $titulo,
+    };
+    // En las pantallas principales solo se muestra el subtítulo que dice de qué fecha es
+    $subtituloMovil = $regresar || in_array($seccion, ['rutina', 'semana', 'diario'], true) ? $subtitulo : null;
 @endphp
 
 <!DOCTYPE html>
@@ -56,7 +76,14 @@
             var sistema = window.matchMedia('(prefers-color-scheme: dark)');
             var aplicar = function() {
                 var tema = raiz.dataset.tema;
-                raiz.classList.toggle('dark', tema === 'dark' || (tema === 'auto' && sistema.matches));
+                var oscuro = tema === 'dark' || (tema === 'auto' && sistema.matches);
+                raiz.classList.toggle('dark', oscuro);
+                // Celular: la barra de estado toma el color del fondo
+                if (window.matchMedia('(max-width: 1023.98px)').matches) {
+                    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m) {
+                        m.content = oscuro ? '#000000' : '#F2F2F7';
+                    });
+                }
             };
             aplicar();
             sistema.addEventListener('change', aplicar);
@@ -79,50 +106,35 @@
         @endauth
 
         <div class="relative flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
-            {{-- Celular: logo, buscador y cuenta (en computadora están en el menú lateral) --}}
-            <div class="pt-seguro relative bg-grafito-800 text-white lg:hidden">
-                <x-fondo-mtiss :anillo="false" />
-                <div class="relative flex h-14 items-center gap-2 px-4">
-                    <a href="{{ route('home.home') }}" class="flex items-center no-underline" aria-label="Vitae, ir a Hoy">
-                        <x-vitae-logo :tam="30" />
-                    </a>
-                    <span class="flex-1"></span>
-                    <button type="button" x-data @click="$dispatch('buscador:abrir')"
-                        class="flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white">
-                        <x-lucide-search class="h-5 w-5" />
-                        <span class="sr-only">Buscar pantalla</span>
-                    </button>
-                    <a href="{{ Route::has('ajustes.index') ? route('ajustes.index') : route('perfil.index') }}"
-                        class="flex h-11 w-11 items-center justify-center rounded-full bg-[#E1E7F0] font-bold text-[#1E2A44] no-underline">
-                        {{ mb_strtoupper(mb_substr($usuario?->name ?? '?', 0, 1)) }}
-                        <span class="sr-only">Mi cuenta y ajustes</span>
-                    </a>
-                </div>
+            <x-encabezado-movil :titulo="$tituloMovil" :antetitulo="$antetitulo" :subtitulo="$subtituloMovil" :botones="$botones" :regresar="$regresar" />
+
+            <div class="hidden shrink-0 lg:block">
+                @isset($encabezado)
+                    {{ $encabezado }}
+                @else
+                    <x-page-header variante="oscuro" :title="$titulo" :subtitle="$subtitulo" :buttons="$botones" />
+                @endisset
             </div>
 
-            @isset($encabezado)
-                {{ $encabezado }}
-            @else
-                <x-page-header variante="oscuro" :title="$titulo" :subtitle="$subtitulo" :buttons="$botones" />
-            @endisset
-
-            {{-- Celular: las pantallas de la sección como carrusel (el x-module-carousel de la base) --}}
-            @if ($pantallasSeccion->count() > 1)
-                <nav class="sticky top-0 z-20 flex gap-2 overflow-x-auto border-b border-soft bg-surface px-4 py-2.5 lg:hidden" aria-label="Pantallas de {{ $modulo->name }}">
-                    @foreach ($pantallasSeccion as $p)
-                        @php $activa = request()->routeIs($p->route_name); @endphp
-                        <a href="{{ route($p->route_name) }}" @if ($activa) aria-current="page" @endif
-                            @class([
-                                'flex min-h-[36px] shrink-0 items-center rounded-full px-3.5 text-sm no-underline',
-                                'bg-ink font-extrabold text-surface' => $activa,
-                                'border border-soft font-bold text-muted' => !$activa,
-                            ])>{{ $p->name }}</a>
+            {{-- Celular: selector de pantallas de la sección (en un detalle no, ahí va Regresar) --}}
+            @if (! $regresar && $selector->count() > 1)
+                <nav x-data x-init="$el.scrollLeft = ($el.querySelector('[aria-current]')?.offsetLeft ?? 0) - 60" class="v-selector relative mx-4 mt-3 lg:hidden" aria-label="Pantallas de {{ $tituloMovil }}">
+                    @foreach ($selector as $p)
+                        <a href="{{ $p['url'] }}" @if ($p['activa']) aria-current="page" @endif>{{ $p['texto'] }}</a>
+                    @endforeach
+                </nav>
+            @endif
+            @if ($subselector->count() > 1)
+                <nav class="mt-2 flex gap-5 overflow-x-auto px-5 lg:hidden" aria-label="Más de {{ $titulo }}">
+                    @foreach ($subselector as $p)
+                        <a href="{{ $p['url'] }}" @if ($p['activa']) aria-current="page" @endif
+                            class="flex min-h-[44px] shrink-0 items-center text-[15px] no-underline {{ $p['activa'] ? 'font-medium text-ink' : 'text-azul' }}">{{ $p['texto'] }}</a>
                     @endforeach
                 </nav>
             @endif
 
             <main class="mtiss-cuadricula-clara flex-1">
-                <div class="mx-auto w-full max-w-[1200px] px-4 pb-32 pt-5 lg:px-8 lg:pb-12 lg:pt-7">
+                <div class="mx-auto w-full max-w-[1200px] px-4 pb-32 pt-4 lg:px-8 lg:pb-12 lg:pt-7">
                     {{ $slot }}
                 </div>
             </main>

@@ -72,6 +72,15 @@ class User extends Authenticatable implements MustVerifyEmail
         'desactivado_at' => 'datetime',
     ];
 
+    /**
+     * SQL Server en español lee "2026-12-17" como año-día-mes en las columnas `datetime` heredadas (email_verified_at):
+     * "20261217" no depende del idioma. En MySQL se queda el formato normal.
+     */
+    public function getDateFormat(): string
+    {
+        return $this->getConnection()->getDriverName() === 'sqlsrv' ? 'Ymd H:i:s.v' : parent::getDateFormat();
+    }
+
     public function verificationUrl()
     {
         return URL::temporarySignedRoute(

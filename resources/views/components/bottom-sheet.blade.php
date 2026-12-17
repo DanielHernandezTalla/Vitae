@@ -15,7 +15,7 @@
     class="fixed inset-0 z-50 flex items-end justify-center lg:items-center lg:p-6"
     role="dialog" aria-modal="true" @if ($titulo) aria-label="{{ $titulo }}" @endif>
 
-    <div x-show="abierta" x-transition.opacity.duration.200ms class="absolute inset-0 bg-[#0E1422]/50" @click="cerrar()"></div>
+    <div x-show="abierta" x-transition.opacity.duration.200ms class="absolute inset-0 bg-black/45" @click="cerrar()"></div>
 
     <div x-show="abierta" x-ref="panel"
         x-transition:enter="transition ease-out duration-[250ms]"
@@ -32,7 +32,7 @@
         {{-- Asa: arrastrarla hacia abajo cierra la hoja --}}
         <div class="sticky top-0 z-10 -mx-5 flex justify-center bg-surface pb-2 pt-3 lg:hidden"
             @touchstart.passive="empezarArrastre($event)" @touchmove.passive="moverArrastre($event)" @touchend="soltarArrastre()">
-            <span class="h-1.5 w-10 rounded-full bg-soft"></span>
+            <span class="h-[5px] w-9 rounded-full bg-borde/70"></span>
         </div>
 
         @if ($titulo)

@@ -24,7 +24,7 @@ Vitae es una app web personal, hecha en Laravel e integrada a tu proyecto base c
 | Diario | Una entrada por día con estado de ánimo |
 | Finanzas | Cuentas, deudas, inversiones a plazo y a la vista, acciones y patrimonio neto |
 
-**No entra en la v1** (queda para después): metas a largo plazo, presupuestos por categoría, tareas y gastos recurrentes, notificaciones push, precios de acciones automáticos, cuentas en dólares, modo sin conexión, compartir con otras personas.
+**No entra en la v1** (parte de esto llega con el "Rediseño móvil (v1.1)"): metas a largo plazo, presupuestos por categoría, tareas y gastos recurrentes, notificaciones push, precios de acciones automáticos, cuentas en dólares, modo sin conexión, compartir con otras personas.
 
 ## Decisiones técnicas
 
@@ -676,6 +676,62 @@ Son 7 fases para tener la v1 en producción hacia el 28 de diciembre, usarla y a
 
 - [ ] Usarla todos los días y anotar lo que estorba o falta
 - [ ] Ajustar y decidir qué entra en la v1.1 (metas, presupuestos, recurrentes)
+
+## Rediseño móvil (v1.1)
+
+Aprobado el 17 de diciembre de 2026 sobre el prototipo "Vitae móvil"
+(https://claude.ai/artifact/PZmCSsWVLivwX6fKC4PUqQ). Cambia cómo se ve y se navega Vitae **en el celular** (menos de
+1024 px) y suma funciones que la v1 dejó para después. En computadora se queda el diseño híbrido. Lo visual está en
+`docs/diseno-visual.md`, sección "Diseño móvil". Donde choque con lo de arriba sobre el celular, manda esta sección.
+
+**Navegación en el celular:** 4 pestañas flotantes (Hoy, Plan, Finanzas, Diario) y el botón "+" a su derecha. Plan junta
+Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, ajustes y buscador van en el encabezado.
+
+**Reglas de lo nuevo**
+
+- **Apartados:** separan dinero dentro de una cuenta de banco, ahorro o a la vista. No son cuentas ni movimientos: el
+  saldo no cambia. Disponible = saldo − apartado. No se gasta desde un apartado: primero se regresa al disponible.
+- **Cuentas:** en Finanzas van apiladas, en el orden que elija el usuario, y puede ocultar las que no quiera ver ahí
+  (siguen contando en el patrimonio). "Cuadrar" es la conciliación que ya existe; no puede dejar menos de lo apartado.
+- **Semana:** mapa de los 7 días con bloques por hora y color de etiqueta, horas por etiqueta, agenda del día para marcar
+  lo hecho, pendientes de ese día y notas de la semana.
+- **Presupuesto:** un monto mensual por categoría de gasto; avisa al 85 % y al pasarse.
+- **Gastos fijos:** se repiten cada mes (u otro periodo) y los confirma el usuario; nunca se registran solos.
+- **Tareas que se repiten:** al completar una se crea la siguiente.
+- **Metas personales:** con pasos y avance; pueden ligarse a un apartado.
+- **Notificaciones:** push de la PWA (Android): pagos por vencer, gastos fijos, tareas de hoy y rutina. Cada tipo se apaga.
+
+**Fase R1 — Estilo, navegación y Hoy**
+
+- [x] Colores, letra y piezas del diseño móvil, en claro y oscuro, sin cambiar la computadora
+- [x] Encabezado claro, 4 pestañas flotantes, botón "+" y selector de Plan
+- [x] Hoy en celular: rutina y ánimo, lo que toca ahora, pendientes y dinero
+- [ ] El botón Regresar de Android cierra primero la hoja abierta (programado; falta probarlo en el celular)
+
+**Fase R2 — Plan y Diario**
+
+- [ ] Rutina y Tareas con las listas nuevas
+- [ ] Semana: mapa, horas por etiqueta, agenda del día, pendientes y notas
+- [ ] Rutina semanal, semana tipo y Diario con el estilo nuevo
+
+**Fase R3 — Finanzas con apartados**
+
+- [ ] Finanzas: evolución del patrimonio, cuentas apiladas, grupos y últimos movimientos
+- [ ] Detalle de cuenta, Cuadrar, editar, ordenar y ocultar cuentas
+- [ ] Apartados: crear, apartar, regresar y borrar, con tests (nunca más de lo disponible)
+- [ ] Captura de dinero con teclado propio
+- [ ] Inversiones y acciones con el estilo nuevo
+
+**Fase R4 — Presupuesto y lo que se repite**
+
+- [ ] Presupuesto por categoría con aviso al 85 %
+- [ ] Gastos fijos: calendario del mes y confirmar el pago
+- [ ] Tareas que se repiten
+
+**Fase R5 — Metas y notificaciones**
+
+- [ ] Metas con pasos y avance, dentro de Plan
+- [ ] Notificaciones push y centro de avisos (campana en Hoy)
 
 ## Anexo: tu rutina y tu semana actuales
 

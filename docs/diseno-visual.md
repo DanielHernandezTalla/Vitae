@@ -181,3 +181,36 @@ Decidido el 2 de diciembre en el canvas "Logo de Vitae" (https://claude.ai/artif
 | Escena de noche (luna, anillo tenue, destello perdido) | Páginas de error (`x-error-card`) | `vitae-noche.svg` |
 
 Cada lugar tiene su propio fondo para que la app no se vea igual en todos lados; todos salen de las mismas piezas (destello, pincelada del anillo y puntos de la semana). Todo es ilustración propia en SVG, sin imágenes de internet.
+
+## Diseño móvil
+
+Aprobado el 17 de diciembre de 2026. Prototipo "Vitae móvil": https://claude.ai/artifact/PZmCSsWVLivwX6fKC4PUqQ.
+Aplica en el celular (menos de 1024 px) y ahí manda sobre todo lo anterior. En computadora sigue el diseño híbrido.
+
+**Dirección:** limpio y ligero, al estilo de las apps de Apple. Fondo gris claro, listas blancas redondeadas, una letra
+neutra y pocos pesos. El azul marca lo que se toca; el dorado queda solo para el avance de la rutina.
+
+| Token | Uso | Claro | Oscuro |
+| --- | --- | --- | --- |
+| `canvas` | Fondo | `#F2F2F7` | `#000000` |
+| `surface` | Listas, tarjetas y hojas | `#FFFFFF` | `#1C1C1E` |
+| `ink` | Texto | `#111318` | `#F4F4F6` |
+| `muted` | Texto secundario | `#66666E` | `#A3A3AC` |
+| `soft` | Campos, selector, riel | `#E8E8ED` | `#2E2E32` |
+| `linea` | Separadores | `#DCDCE1` | `#38383C` |
+| `borde` | Casilla sin marcar | `#8E8E97` | `#7C7C85` |
+| `azul` | Enlaces e íconos de acción | `#2B62C9` | `#82ABFF` |
+| `boton` | Botón principal y casilla marcada, con texto blanco | `#2B62C9` | `#2F6BDB` |
+| `gold` | Avance de la rutina | `#D39B35` | `#E0B05A` |
+| `gain` / `loss` | Dinero que entra / deuda, atraso | `#1C7A45` / `#B8352D` | `#4CC98A` / `#FF8A80` |
+
+- **Letra:** Inter (npm); en iPhone, la del sistema. Pesos 400, 500 y 600, nunca más. Título de pantalla 34 px, título de
+  sección 20 px, texto 17 px, secundario 14 px, pestañas 11 px. Sin Barlow, sin mayúsculas sostenidas y sin Caveat.
+- **Piezas** (`resources/css/app.css`): `.v-lista` y `.v-fila` (listas de 24 px de radio, filas de 52 px o más),
+  `.v-seccion` (título con enlace a la derecha), `.v-teja` (ícono blanco en cuadro de color), `.v-casilla`,
+  `.v-selector` (segmentos), `.v-redondo` (botón circular de 44 px), `.v-vidrio` (barra y "+" translúcidos), `.v-liga`.
+- **Encabezado:** fondo claro, título grande a la izquierda y botones circulares a la derecha. En un detalle: Regresar a
+  la izquierda y título al centro.
+- **Barra de abajo:** flotante, 4 pestañas; la activa en azul sobre un óvalo gris. El "+" va aparte, a la derecha.
+- **Sin** fondos ilustrados, cuadrícula ni franja marina en el celular.
+- **Movimiento:** 120–340 ms, solo al tocar; nada con `prefers-reduced-motion`.

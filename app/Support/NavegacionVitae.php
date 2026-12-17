@@ -15,7 +15,7 @@ class NavegacionVitae
      * clave => [texto, ruta, ícono Lucide, permiso (null = todos), secciones que la marcan como activa]
      */
     public const SECCIONES = [
-        'hoy' => ['Hoy', 'home.home', 'house', null, ['hoy']],
+        'hoy' => ['Hoy', 'home.home', 'sun', null, ['hoy']],
         'tareas' => ['Tareas', 'tareas.index', 'square-check-big', 'tareas', ['tareas']],
         'rutina' => ['Rutina', 'rutina.index', 'sun', 'rutina', ['rutina']],
         'semana' => ['Mi semana', 'semana.index', 'calendar-days', 'semana', ['semana']],
@@ -23,20 +23,11 @@ class NavegacionVitae
         'finanzas' => ['Finanzas', 'finanzas.index', 'wallet', 'finanzas', ['finanzas']],
     ];
 
-    /** Las 5 pestañas del celular: Mi semana vive dentro de Rutina (selector Hoy | Semana | Mi semana). */
-    public const PESTANAS = ['hoy', 'tareas', 'rutina', 'diario', 'finanzas'];
+    /** Pestañas del celular. "plan" junta las secciones de PLAN en una sola pestaña con un selector arriba. */
+    public const PESTANAS = ['hoy', 'plan', 'finanzas', 'diario'];
 
-    /** Módulos que comparten pestaña y carrusel en el celular (nombre de `modulos` en minúsculas). */
-    public const GRUPOS_CARRUSEL = [
-        'rutina' => ['rutina', 'semana'],
-        'semana' => ['rutina', 'semana'],
-    ];
-
-    /** @return list<string>|null */
-    public static function grupoCarrusel(?string $seccion): ?array
-    {
-        return self::GRUPOS_CARRUSEL[$seccion] ?? null;
-    }
+    /** Secciones dentro de Plan, en el orden del selector (clave => texto corto). */
+    public const PLAN = ['rutina' => 'Rutina', 'tareas' => 'Tareas', 'semana' => 'Semana'];
 
     /** @return array<string, array{texto: string, url: string, icono: string, activa: list<string>}> */
     public static function secciones(?User $usuario): array
@@ -56,16 +47,32 @@ class NavegacionVitae
         return $visibles;
     }
 
-    /** Pestañas del celular. Si no tiene Rutina pero sí Mi semana, la pestaña lleva a Mi semana. */
+    /** El selector de Plan: las secciones permitidas, en orden. Vacío si no tiene ninguna. */
+    public static function plan(?User $usuario): array
+    {
+        $secciones = self::secciones($usuario);
+        $plan = [];
+        foreach (self::PLAN as $clave => $texto) {
+            if (isset($secciones[$clave])) {
+                $plan[$clave] = ['texto' => $texto] + $secciones[$clave];
+            }
+        }
+
+        return $plan;
+    }
+
+    /** Pestañas del celular. Plan abre la primera sección permitida (Rutina, si la tiene). */
     public static function pestanas(?User $usuario): array
     {
         $secciones = self::secciones($usuario);
-
-        if (! isset($secciones['rutina']) && isset($secciones['semana'])) {
-            $secciones['rutina'] = $secciones['semana'];
-        }
-        if (isset($secciones['rutina'])) {
-            $secciones['rutina']['activa'] = ['rutina', 'semana'];
+        $plan = self::plan($usuario);
+        if ($plan) {
+            $secciones['plan'] = [
+                'texto' => 'Plan',
+                'url' => reset($plan)['url'],
+                'icono' => 'list-checks',
+                'activa' => array_keys(self::PLAN),
+            ];
         }
 
         $pestanas = [];

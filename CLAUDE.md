@@ -86,9 +86,12 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
   `x-page-header`, `x-fondo-mtiss`, `dsh-*`) ya llevan los colores de Vitae: úsalos, no hagas copias.
 - **Layout:** `<x-vitae-layout titulo seccion subtitulo :botones>`. Escritorio (lg+): `x-navegacion.lateral` (riel +
   panel, desde la base de datos) y buscador Ctrl K. Encabezado por defecto `x-page-header variante="oscuro"` (el slot
-  `encabezado` lo reemplaza, como en Hoy). Contenido en `.mtiss-cuadricula-clara` con `max-w-[1200px]`. Celular: barra
-  marina (logo, buscador, cuenta), carrusel con las pantallas de la sección, `<x-tab-bar>` (Hoy, Tareas, Rutina, Diario,
-  Finanzas) y botón "+" (`<x-quick-add>`).
+  `encabezado` lo reemplaza, como en Hoy). Contenido en `.mtiss-cuadricula-clara` con `max-w-[1200px]`. Celular:
+  `<x-encabezado-movil>` (título, buscador, cuenta), selector con las pantallas de la sección y `<x-tab-bar>` con el "+".
+- **Diseño móvil (v1.1, en proceso):** en menos de 1024 px manda `docs/diseno-visual.md`, sección "Diseño móvil"
+  (fases R1–R5 en `docs/spec.md`). Colores y letra propios en `.vitae` (media query de `app.css`), encabezado
+  `<x-encabezado-movil>`, 4 pestañas (Hoy, Plan, Finanzas, Diario) y piezas `.v-lista`, `.v-fila`, `.v-seccion`, `.v-teja`,
+  `.v-casilla`, `.v-selector`, `.v-redondo`, `.v-liga`. Plan junta Rutina, Tareas y Semana. Pesos de letra: máximo 600.
 - **Pantallas nuevas:** regístralas en `type_permissions` desde el script SQL del módulo (categoría y orden): así salen
   en el panel, el carrusel del celular, el buscador y favoritos.
 - **Marca y patrones** (`docs/diseno-visual.md`, "Marca final y patrones"): logo `<x-vitae-logo>` (anillo del día +

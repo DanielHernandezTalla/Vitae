@@ -12,7 +12,7 @@ const acentoMtiss = { 50: "#f3f5f9", 100: "#e1e7f0", 200: "#c5cfdf", 300: "#9ead
 // Tokens de Vitae (docs/diseno-visual.md): variables CSS en resources/css/app.css, que cambian con la clase "dark".
 // Se declaran como canales RGB para que funcione la opacidad (bg-gold/20).
 const token = (nombre) => "rgb(var(--v-" + nombre + ") / <alpha-value>)";
-const tokensVitae = Object.fromEntries(["ink", "muted", "canvas", "surface", "soft", "gold", "gain", "loss"].map((n) => [n, token(n)]));
+const tokensVitae = Object.fromEntries(["ink", "muted", "canvas", "surface", "soft", "gold", "gain", "loss", "linea", "borde", "azul", "boton"].map((n) => [n, token(n)]));
 
 const tonosFlowbite = {
     red: { 50: "#fdf2f2", 100: "#fde8e8", 200: "#fbd5d5", 300: "#f8b4b4", 400: "#f98080", 500: "#f05252", 600: "#e02424", 700: "#c81e1e", 800: "#9b1c1c", 900: "#771d1d" },
@@ -349,9 +349,10 @@ module.exports = {
             // Tipografías de Vitae desde npm (sin CDN; se importan en resources/css/app.css):
             // Nunito Sans = texto y cifras, Barlow Condensed = títulos y etiquetas, Caveat = toque a mano (solo saludo y frase)
             fontFamily: {
-                sans: ['"Nunito Sans Variable"', ...defaultTheme.fontFamily.sans],
+                // Con variables: en el celular las dos son Inter (Diseño móvil, resources/css/app.css)
+                sans: ['var(--fuente-texto)', ...defaultTheme.fontFamily.sans],
                 marca: ['"Barlow Condensed"', ...defaultTheme.fontFamily.sans],
-                titulo: ['"Barlow Condensed"', ...defaultTheme.fontFamily.sans],
+                titulo: ['var(--fuente-titulo)', ...defaultTheme.fontFamily.sans],
                 mano: ['Caveat', "cursive"],
                 mono: ['"JetBrains Mono Variable"', ...defaultTheme.fontFamily.mono],
             },

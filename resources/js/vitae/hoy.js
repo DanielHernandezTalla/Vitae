@@ -14,6 +14,7 @@ export function hoyApp({ datos, rutas }) {
         rutas,
         nuevaTarea: '',
         agregando: false,
+        animoAbierto: false,
         cargadoEn: Date.now(),
 
         init() {
@@ -72,6 +73,19 @@ export function hoyApp({ datos, rutas }) {
                 paso.hecho = !paso.hecho;
                 aviso(e.message);
             }
+        },
+
+        // Celular, "Ahora toca": los primeros pasos sin hacer (el recién marcado se ve un momento con su palomita)
+        get pasosAhora() {
+            return this.rutina ? this.rutina.pasos.filter((p) => !p.hecho || p.recien).slice(0, 3) : [];
+        },
+
+        async marcarAhora(paso) {
+            if (paso.hecho) return;
+            paso.recien = true;
+            setTimeout(() => { paso.recien = false; }, 450);
+            await this.alternarPaso(paso);
+            if (paso.hecho) aviso('Paso hecho', { accion: 'Deshacer', alHacer: () => this.alternarPaso(paso) });
         },
 
         // ---------- Pendientes ----------

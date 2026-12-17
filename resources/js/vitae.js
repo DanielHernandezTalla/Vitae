@@ -89,9 +89,18 @@ Alpine.data('vitaeHoja', (nombre) => ({
     abierta: false,
     arrastre: 0,
     inicioArrastre: null,
+    vigilante: null,
 
     abrir() {
         this.abierta = true;
+        // Android: Regresar cierra la hoja en vez de salir de la pantalla (CloseWatcher, sin tocar el historial)
+        if ('CloseWatcher' in window && !this.vigilante) {
+            this.vigilante = new window.CloseWatcher();
+            this.vigilante.onclose = () => {
+                this.vigilante = null;
+                if (this.abierta) this.cerrar();
+            };
+        }
         document.documentElement.classList.add('overflow-hidden');
         // Primer campo con foco solo en escritorio (en celular abriría el teclado sobre la hoja)
         if (window.matchMedia('(min-width: 1024px)').matches) {
@@ -102,6 +111,8 @@ Alpine.data('vitaeHoja', (nombre) => ({
     cerrar() {
         this.abierta = false;
         this.arrastre = 0;
+        this.vigilante?.destroy();
+        this.vigilante = null;
         document.documentElement.classList.remove('overflow-hidden');
         this.$dispatch('hoja:cerrada', this.nombre);
     },

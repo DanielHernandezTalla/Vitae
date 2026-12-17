@@ -150,3 +150,15 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   mensual, quincenas de 2,970.82 desde el 15/05/2026, abierto el 01/05/2026, pagos desde Nómina HSBC) con sus 14 pagos
   del Excel `2026 Prestamo HSBC.xlsx` (filas 10 a 23 de la hoja Pagos: pago = col. F, intereses = col. G). Falta decidir
   si el saldo inicial de Nómina HSBC se sube por el total pagado ($42,505.88) para que siga en $0.
+
+## Rediseño móvil, fase R1 (2026-12-17)
+
+- **Solo celular (menos de 1024 px):** los colores y la letra nuevos viven en `.vitae` dentro de una media query. La
+  computadora y la administración del Core no cambian.
+- **Hoy tiene dos vistas** (`partials/hoy-movil` y la de computadora) sobre el mismo `hoyApp` y los mismos datos.
+- **Hoy en celular es corta:** la actividad que sigue y hasta 3 pasos sin hacer en "Ahora toca", 3 pendientes y el dinero
+  del día. El patrimonio se ve en Finanzas. La campana llega con las notificaciones (R5).
+- **Plan abre en Rutina;** sin ese permiso, en Tareas o Semana. Rutina semanal y Semana tipo van en un segundo renglón.
+- **Regresar de Android** usa `CloseWatcher` (Chrome 126+), sin tocar el historial. Donde no exista, todo sigue igual.
+- **Fechas `datetime` de `users` en SQL Server:** se guardan como `Ymd`; con el servidor en español, `Y-m-d` fallaba a
+  partir del día 13 de cada mes. En MySQL no pasaba.
