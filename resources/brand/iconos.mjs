@@ -95,8 +95,8 @@ function manifest(clave, app) {
         scope: app.alcance,
         display: 'standalone',
         orientation: 'any',
-        background_color: app.color,
-        theme_color: app.tema,
+        background_color: app.fondo ?? app.color,   // fondo: color de la app instalada (arranque y barra de navegación de Android)
+        theme_color: app.fondo ?? app.tema,
         lang: 'es',
         dir: 'ltr',
         categories: app.categorias,
