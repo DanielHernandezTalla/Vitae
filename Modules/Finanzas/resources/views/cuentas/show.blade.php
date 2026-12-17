@@ -38,6 +38,9 @@
                     <div class="min-w-0 flex-1">
                         <span class="v-etiqueta">{{ $datos['esDeuda'] ? ($saldoVisible >= 0 ? 'Debes' : 'Saldo a favor') : 'Saldo' }}</span>
                         <x-money :cents="abs($saldoVisible)" class="mt-2 block text-[34px] font-bold leading-tight lg:text-[44px] {{ $datos['esDeuda'] && $saldoVisible > 0 ? 'text-loss' : 'text-ink' }}" />
+                        @if ($apartados['apartado'] > 0)
+                            <span class="mt-1 block text-[15px] text-muted">Disponible <x-money :cents="$apartados['disponible']" class="text-ink" /> · el saldo incluye tus apartados</span>
+                        @endif
                     </div>
                 </div>
 
@@ -171,6 +174,11 @@
                     @endforeach
                 </div>
             </section>
+
+            {{-- Apartados: dinero separado dentro de la cuenta --}}
+            @if ($apartados['admite'])
+                @include('finanzas::partials.apartados')
+            @endif
 
             {{-- Crédito: tabla de pagos (hechos y los que faltan) --}}
             @if ($credito && ($credito['historial'] || ($credito['proyeccion'] ?? [])))

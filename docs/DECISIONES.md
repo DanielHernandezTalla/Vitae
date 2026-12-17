@@ -167,3 +167,8 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   etiqueta solo cuentan actividades con inicio y fin.
 - **`<x-casilla>`:** la casilla de Rutina, Tareas y Semana. En celular es azul y en computadora, dorada como antes.
 - **Diario en celular:** primero el editor y debajo la tira de 28 días y las entradas.
+- **Apartados (`account_pockets`, script `05_finanzas_apartados`):** en efectivo, banco e inversión a la vista. Un gasto o
+  una transferencia que sale de la cuenta, y Cuadrar, no pueden dejar el saldo por debajo de lo apartado: piden regresar
+  dinero primero. Editar un movimiento viejo no lo revisa. Apartar, regresar y borrar esperan la respuesta del servidor
+  antes de cambiar la lista (es dinero). El mismo script agrega `accounts.position` y `accounts.hidden_in_summary` para
+  ordenar y ocultar cuentas en Finanzas.

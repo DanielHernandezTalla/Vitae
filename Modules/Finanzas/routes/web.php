@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use Modules\Finanzas\Http\Controllers\AccountController;
+use Modules\Finanzas\Http\Controllers\AccountPocketController;
 use Modules\Finanzas\Http\Controllers\AccountRateController;
 use Modules\Finanzas\Http\Controllers\CapturaController;
 use Modules\Finanzas\Http\Controllers\CategoryController;
@@ -24,6 +25,12 @@ Route::prefix('finanzas')->middleware(['auth', 'verified', 'can:finanzas'])->nam
     Route::patch('/cuentas/{account}/archive', [AccountController::class, 'archive'])->whereNumber('account')->name('cuentas.archive');
     Route::get('/cuentas/{account}/simular', [AccountController::class, 'simular'])->whereNumber('account')->name('cuentas.simular');
     Route::post('/cuentas/{account}/conciliar', [AccountController::class, 'reconcile'])->whereNumber('account')->name('cuentas.conciliar');
+
+    // Apartados (dinero separado dentro de una cuenta; el saldo no cambia)
+    Route::post('/cuentas/{account}/apartados', [AccountPocketController::class, 'store'])->whereNumber('account')->name('apartados.store');
+    Route::put('/apartados/{pocket}', [AccountPocketController::class, 'update'])->whereNumber('pocket')->name('apartados.update');
+    Route::post('/apartados/{pocket}/mover', [AccountPocketController::class, 'move'])->whereNumber('pocket')->name('apartados.mover');
+    Route::delete('/apartados/{pocket}', [AccountPocketController::class, 'destroy'])->whereNumber('pocket')->name('apartados.destroy');
 
     // Gastos e ingresos (y la edición de rendimientos y ajustes)
     Route::post('/movimientos', [TransactionController::class, 'store'])->name('movimientos.store');

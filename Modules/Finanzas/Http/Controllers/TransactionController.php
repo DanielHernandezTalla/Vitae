@@ -2,6 +2,7 @@
 
 namespace Modules\Finanzas\Http\Controllers;
 
+use Modules\Finanzas\Services\Apartados;
 use App\Http\Controllers\Controller;
 use App\Services\UserClock;
 use Illuminate\Http\Request;
@@ -49,6 +50,9 @@ class TransactionController extends Controller
     public function store(GuardarMovimientoRequest $request)
     {
         $cuenta = $request->cuenta();
+        if ($request->input('type') === 'expense') {
+            app(Apartados::class)->asegurarSalida($cuenta, $request->centavos());
+        }
         $movimiento = $request->input('type') === 'expense'
             ? $this->ledger->gasto($cuenta, $request->centavos(), $request->categoria(), $request->input('occurred_on'), $request->nota())
             : $this->ledger->ingreso($cuenta, $request->centavos(), $request->categoria(), $request->input('occurred_on'), $request->nota());

@@ -2,6 +2,7 @@
 
 namespace Modules\Finanzas\Http\Controllers;
 
+use Modules\Finanzas\Services\Apartados;
 use App\Http\Controllers\Controller;
 use App\Services\UserClock;
 use App\Support\Dinero;
@@ -56,6 +57,7 @@ class AccountController extends Controller
             'hoy' => $hoy->toDateString(),
             'rendimiento' => $account->kind === 'demand_yield' ? $this->rendimiento($account, $hoy) : null,
             'credito' => $account->kind === 'loan' ? app(Creditos::class)->resumen($account) : null,
+            'apartados' => app(Apartados::class)->json($account),
             'inversiones' => $account->kind === 'fixed_term'
                 ? $account->termDeposits()->with('account')->orderByRaw("CASE WHEN status = 'settled' THEN 1 ELSE 0 END")->orderBy('matures_on')->get()
                     ->map(fn ($i) => app(TermDeposits::class)->json($i, $hoy))->all()
@@ -147,6 +149,7 @@ class AccountController extends Controller
         if ($account->isDebt()) {
             $real = -abs($real);
         }
+        app(Apartados::class)->asegurarSaldo($account, $real);
         $movimiento = $this->ledger->conciliar($account, $real, $request->input('occurred_on') ?: $reloj->todayString());
         $mensaje = $movimiento
             ? 'Saldo conciliado: '.Dinero::formato($movimiento->amount_cents, true).($movimiento->type === 'interest' ? ' de rendimiento.' : ' de ajuste.')

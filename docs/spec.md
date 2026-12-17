@@ -718,7 +718,7 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
 
 - [ ] Finanzas: evolución del patrimonio, cuentas apiladas, grupos y últimos movimientos
 - [ ] Detalle de cuenta, Cuadrar, editar, ordenar y ocultar cuentas
-- [ ] Apartados: crear, apartar, regresar y borrar, con tests (nunca más de lo disponible)
+- [x] Apartados: crear, apartar, regresar y borrar, con tests (nunca más de lo disponible)
 - [ ] Captura de dinero con teclado propio
 - [ ] Inversiones y acciones con el estilo nuevo
 

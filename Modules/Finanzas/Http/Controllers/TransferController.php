@@ -2,6 +2,7 @@
 
 namespace Modules\Finanzas\Http\Controllers;
 
+use Modules\Finanzas\Services\Apartados;
 use App\Http\Controllers\Controller;
 use App\Support\Dinero;
 use Illuminate\Http\Request;
@@ -18,6 +19,7 @@ class TransferController extends Controller
 
     public function store(GuardarTransferenciaRequest $request)
     {
+        app(Apartados::class)->asegurarSalida($request->de(), $request->centavos());
         $intereses = $this->intereses($request);
         $grupo = $this->ledger->transferencia(
             $request->de(), $request->a(), $request->centavos(), $request->input('occurred_on'), $request->nota(), $intereses
