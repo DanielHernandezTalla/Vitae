@@ -1,7 +1,8 @@
 {{--
     Mi semana: tu hoja "Mi semana organizada" con lo que vas a hacer y lo que hiciste.
     Escritorio: cuadrícula filas × 7 días (hoy con fondo dorado al 8 %), más el avance de la rutina y los pendientes
-    con fecha de cada día; notas de la semana abajo. Celular: selector L M M J V S D y la agenda del día por hora.
+    con fecha de cada día; notas de la semana abajo. Celular: partials/movil (mapa de la semana, horas por etiqueta,
+    agenda del día, pendientes y notas).
     Tocar una actividad abre su hoja: marcar hecha u omitida, o cambiarla solo esta semana. Lógica: semanaApp.
 --}}
 @php
@@ -14,7 +15,7 @@
     <div x-data="semanaApp(@js($datos))" @semana:nueva.window="nueva()" class="space-y-4">
 
         {{-- Navegación de semanas --}}
-        <nav class="flex flex-wrap items-center gap-2" aria-label="Cambiar de semana">
+        <nav class="hidden flex-wrap items-center gap-2 lg:flex" aria-label="Cambiar de semana">
             <a href="{{ route('semana.index', $anterior) }}" class="v-btn-suave !min-h-[44px] !px-3 no-underline">
                 <x-lucide-chevron-left class="h-5 w-5" /><span class="sr-only sm:not-sr-only">Anterior</span>
             </a>
@@ -30,73 +31,7 @@
             </a>
         </nav>
 
-        {{-- ===== Celular: selector de día + agenda ===== --}}
-        <div class="lg:hidden">
-            <div class="grid grid-cols-7 gap-1" role="tablist" aria-label="Día">
-                <template x-for="d in dias" :key="d.fecha">
-                    <button type="button" role="tab" @click="dia = d.fecha" :aria-selected="dia === d.fecha" :aria-label="d.largo"
-                        class="flex min-h-[64px] flex-col items-center justify-center gap-0.5 rounded-2xl border transition-colors"
-                        :class="dia === d.fecha ? 'border-ink bg-ink text-surface' : (d.fecha === hoy ? 'border-gold bg-gold/15 text-ink' : 'border-soft bg-surface text-ink')">
-                        <span class="text-xs font-extrabold uppercase opacity-80" x-text="d.inicial"></span>
-                        <span class="cifra text-lg font-extrabold leading-none" x-text="d.numero"></span>
-                        <span class="h-1.5 w-1.5 rounded-full" :class="avanceDe(d.fecha) === 100 ? 'bg-gold' : (avanceDe(d.fecha) ? 'bg-muted/60' : 'bg-transparent')"></span>
-                    </button>
-                </template>
-            </div>
-
-            <section class="v-tarjeta mt-4 !p-0">
-                <header class="flex items-center justify-between gap-3 px-[18px] pb-2 pt-[18px]">
-                    <span class="flex items-center gap-2">
-                        <span class="v-etiqueta" x-text="diaSel.largo"></span>
-                        <span x-show="colorAnimo(dia)" class="h-2.5 w-2.5 rounded-full" :style="`background: ${colorAnimo(dia)}`" title="Ánimo del diario"></span>
-                    </span>
-                    <span x-show="avanceDe(dia) !== null && avanceDe(dia) !== undefined" class="flex items-center gap-1 text-sm font-bold text-muted">
-                        <x-lucide-sun class="h-4 w-4" /> <span class="cifra" x-text="avanceDe(dia) + '%'"></span>
-                    </span>
-                </header>
-                <ul class="m-0 list-none p-0">
-                    <template x-for="e in agenda(dia)" :key="e.id">
-                        <li class="flex items-center gap-2 border-t border-soft pr-2 first:border-t-0">
-                            <button type="button" @click="editar(e)" class="flex min-h-[60px] min-w-0 flex-1 items-center gap-3 px-[18px] py-2 text-left">
-                                <span class="w-[52px] shrink-0 text-right text-[13px] font-bold leading-tight text-muted" x-text="horario(e.start_time, e.end_time) || '—'"></span>
-                                <span class="h-9 w-1 shrink-0 rounded-full" :style="`background: ${colorDe(e.tag_id)}`"></span>
-                                <span class="min-w-0 flex-1">
-                                    <span class="block text-base leading-snug" :class="e.status === 'skipped' ? 'text-muted line-through' : (e.status === 'done' ? 'text-muted' : 'text-ink')" x-text="e.title"></span>
-                                    <span class="block text-[13px] text-muted">
-                                        <span x-text="fila(e.row_id)"></span><span x-show="etiqueta(e.tag_id) && etiqueta(e.tag_id).name !== fila(e.row_id)" x-text="' · ' + etiqueta(e.tag_id)?.name"></span><span x-show="e.status === 'skipped'"> · Omitida</span>
-                                    </span>
-                                </span>
-                            </button>
-                            <button type="button" @click="marcar(e, 'done')" x-show="!esFuturo(e.date)" :aria-pressed="e.status === 'done'"
-                                :aria-label="(e.status === 'done' ? 'Desmarcar: ' : 'Marcar hecha: ') + e.title" class="flex h-11 w-11 shrink-0 items-center justify-center">
-                                <span class="flex h-7 w-7 items-center justify-center rounded-full border-2 transition-all duration-150"
-                                    :class="e.status === 'done' ? 'scale-105 border-gold bg-gold' : 'border-muted'">
-                                    <x-lucide-check class="h-4 w-4 text-[#1E2A44]" stroke-width="3" x-show="e.status === 'done'" />
-                                </span>
-                            </button>
-                        </li>
-                    </template>
-                </ul>
-                <p class="m-0 px-[18px] pb-4 text-[15px] text-muted" x-show="!agenda(dia).length">Nada planeado este día.</p>
-
-                <template x-if="tareas && tareasDe(dia).length">
-                    <div class="border-t border-soft px-[18px] py-3">
-                        <span class="mb-1 block text-xs font-extrabold uppercase tracking-wider text-muted">Pendientes</span>
-                        <template x-for="t in tareasDe(dia)" :key="t.id">
-                            <a href="{{ route('tareas.index') }}" class="flex min-h-[40px] items-center gap-2 text-[15px] no-underline" :class="t.completed ? 'text-muted line-through' : 'text-ink'">
-                                <x-lucide-square-check-big class="h-4 w-4 shrink-0 text-muted" /><span x-text="t.title"></span>
-                            </a>
-                        </template>
-                    </div>
-                </template>
-
-                <div class="border-t border-soft p-3">
-                    <button type="button" class="v-btn-suave w-full !min-h-[44px]" @click="nueva(dia)">
-                        <x-lucide-plus class="h-5 w-5" /> Agregar a este día
-                    </button>
-                </div>
-            </section>
-        </div>
+        @include('semana::partials.movil')
 
         {{-- ===== Escritorio: la cuadrícula de tu hoja ===== --}}
         <section class="v-tarjeta hidden overflow-x-auto !p-0 lg:block">
@@ -191,7 +126,7 @@
         </section>
 
         {{-- Leyenda --}}
-        <div class="flex flex-wrap gap-2" x-show="etiquetas.length">
+        <div class="hidden flex-wrap gap-2 lg:flex" x-show="etiquetas.length">
             <template x-for="t in etiquetas" :key="t.id">
                 <span class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[13px] font-semibold text-ink" :style="`background: ${fondoDe(t.id)}`">
                     <span class="h-2.5 w-2.5 rounded-full" :style="`background: ${t.color}`"></span><span x-text="t.name"></span>
@@ -201,11 +136,12 @@
 
         {{-- Notas de la semana --}}
         @if ($notas->isNotEmpty())
-            <div class="grid gap-4 md:grid-cols-2">
+            <div class="v-seccion lg:hidden"><h2>Notas de la semana</h2></div>
+            <div class="grid gap-4 max-lg:!mt-0 max-lg:gap-2 md:grid-cols-2">
                 @foreach ($notas as $nota)
                     <section class="v-tarjeta">
                         <span class="v-etiqueta">{{ $nota->title }}</span>
-                        <ul class="m-0 mt-3 space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink">
+                        <ul class="m-0 mt-3 space-y-1.5 pl-5 text-[15px] leading-relaxed text-ink max-lg:mt-1 max-lg:text-muted">
                             @foreach ($nota->lines() as $linea)
                                 <li>{{ $linea }}</li>
                             @endforeach

@@ -35,13 +35,13 @@
             </form>
 
             <template x-for="g in grupos" :key="g.clave">
-                <section x-show="g.tareas.length" class="v-tarjeta overflow-hidden !p-0">
-                    <header class="flex items-center justify-between gap-3 px-4 pb-2 pt-4 lg:px-5">
+                <section x-show="g.tareas.length" class="v-tarjeta overflow-hidden !p-0 max-lg:!bg-transparent">
+                    <header class="flex items-center justify-between gap-3 px-4 pb-2 pt-4 max-lg:pt-3 lg:px-5">
                         <button type="button" class="flex items-center gap-2" @click="plegadas[g.clave] = !plegadas[g.clave]"
                             :aria-expanded="!plegadas[g.clave]">
-                            <span class="v-etiqueta" :class="g.clave === 'atrasadas' && 'max-lg:!text-loss lg:!bg-loss lg:!text-white'">
+                            <span class="v-etiqueta max-lg:!text-xl" :class="g.clave === 'atrasadas' && 'max-lg:!text-loss lg:!bg-loss lg:!text-white'">
                                 <span x-text="g.nombre"></span>
-                                <span class="opacity-70" x-text="'· ' + g.tareas.length"></span>
+                                <span class="opacity-70 max-lg:ml-1 max-lg:text-sm max-lg:font-normal max-lg:text-muted" x-text="'· ' + g.tareas.length"></span>
                             </span>
                             <x-lucide-chevron-down class="h-4 w-4 text-muted transition-transform" ::class="plegadas[g.clave] && '-rotate-90'" />
                         </button>
@@ -49,9 +49,9 @@
                             class="min-h-[40px] rounded-lg px-2 text-sm font-semibold text-muted hover:text-loss">Borrar completadas</button>
                     </header>
 
-                    <ul x-show="!plegadas[g.clave]" class="m-0 list-none p-0">
+                    <ul x-show="!plegadas[g.clave]" class="m-0 list-none p-0 max-lg:v-lista">
                         <template x-for="t in g.tareas" :key="t.id">
-                            <li class="relative overflow-hidden border-t border-soft first:border-t-0"
+                            <li class="relative overflow-hidden border-t border-soft first:border-t-0 max-lg:border-linea"
                                 :draggable="!t.completed" @dragstart="empezarArrastre($event, t)" @dragover.prevent
                                 @drop.prevent="soltarSobre(t, g)" :class="arrastrando === t.id && 'opacity-40'">
                                 {{-- Fondos al deslizar (celular) --}}
@@ -67,18 +67,15 @@
                                     <button type="button" @click.stop="alternar(t)" :aria-pressed="t.completed"
                                         :aria-label="(t.completed ? 'Reabrir: ' : 'Completar: ') + t.title"
                                         class="flex h-11 w-11 shrink-0 items-center justify-center -ml-2">
-                                        <span class="flex h-7 w-7 items-center justify-center rounded-full border-2 transition-all duration-150"
-                                            :class="t.completed ? 'scale-105 border-gold bg-gold' : (g.clave === 'atrasadas' ? 'border-loss' : 'border-muted')">
-                                            <x-lucide-check class="h-4 w-4 text-[#1E2A44]" stroke-width="3" x-show="t.completed" />
-                                        </span>
+                                        <x-casilla hecho="t.completed" alerta="g.clave === 'atrasadas'" />
                                     </button>
 
                                     <button type="button" class="min-w-0 flex-1 py-2.5 text-left" @click="seleccionar(t)">
-                                        <span class="block break-words text-base leading-snug" :class="t.completed ? 'text-muted line-through' : 'text-ink'" x-text="t.title"></span>
+                                        <span class="block break-words text-base leading-snug max-lg:text-[17px]" :class="t.completed ? 'text-muted line-through' : 'text-ink'" x-text="t.title"></span>
                                         <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]" x-show="t.due_date || t.priority || t.notes">
                                             <span x-show="t.due_date" x-text="fecha(t)"
-                                                :class="!t.completed && t.due_date < hoy ? 'font-bold text-loss' : 'text-muted'"></span>
-                                            <span x-show="t.priority && !t.completed" class="inline-flex items-center gap-1 rounded-full bg-gold/20 px-2 font-bold text-ink">
+                                                :class="!t.completed && t.due_date < hoy ? 'font-bold text-loss max-lg:font-normal' : 'text-muted'"></span>
+                                            <span x-show="t.priority && !t.completed" class="inline-flex items-center gap-1 rounded-full bg-gold/20 px-2 font-bold text-ink max-lg:bg-transparent max-lg:px-0 max-lg:font-normal max-lg:text-muted">
                                                 <x-lucide-flag class="h-3 w-3" /> Alta
                                             </span>
                                             <x-lucide-sticky-note class="h-3.5 w-3.5 text-muted" x-show="t.notes" aria-label="Tiene notas" />

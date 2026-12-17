@@ -1,5 +1,6 @@
 {{--
-    Rutina de hoy. Celular: los 4 bloques en tarjetas; el del momento abierto y primero, los demás plegados.
+    Rutina de hoy. Celular (Diseño móvil): cada bloque con su título, su barra y su lista; el del momento abierto y
+    primero, los demás plegados.
     Escritorio: cuadrícula de 2 × 2, todos abiertos. "Editar pasos" muestra también los que hoy no aplican, con
     flechas para ordenar; tocar un paso abre su hoja. La lógica vive en resources/js/vitae/rutina.js (rutinaApp).
 --}}
@@ -21,52 +22,49 @@
                 </div>
                 <div class="v-avance mt-3"><span :style="`width: ${avanceDia ?? 0}%`"></span></div>
             </div>
-            <div class="mt-4 grid grid-cols-2 gap-2 sm:mt-0 sm:flex">
-                <a href="{{ route('rutina.semana') }}" class="v-btn-suave !min-h-[44px] !px-4 no-underline">
+            <div class="mt-4 grid grid-cols-1 gap-2 sm:mt-0 sm:flex lg:grid-cols-2">
+                <a href="{{ route('rutina.semana') }}" class="v-btn-suave !min-h-[44px] !px-4 no-underline max-lg:hidden">
                     <x-lucide-table class="h-5 w-5" /> Semana
                 </a>
-                <button type="button" class="v-btn-suave !min-h-[44px] !px-4" :class="editando && '!border-gold !bg-gold/15'" @click="editando = !editando" :aria-pressed="editando">
+                <button type="button" class="v-btn-suave !min-h-[44px] !px-4 max-lg:!min-h-[36px] max-lg:justify-self-start max-lg:!border-0 max-lg:!bg-transparent max-lg:!px-0 max-lg:!font-normal max-lg:!text-azul" :class="editando && 'lg:!border-gold lg:!bg-gold/15'" @click="editando = !editando" :aria-pressed="editando">
                     <x-lucide-pencil class="h-5 w-5" />
                     <span x-text="editando ? 'Listo' : 'Editar pasos'"></span>
                 </button>
             </div>
         </section>
 
-        <div class="flex flex-col gap-4 lg:grid lg:grid-cols-2 lg:items-start">
+        <div class="flex flex-col gap-1 lg:grid lg:grid-cols-2 lg:items-start lg:gap-4">
             @foreach (\Modules\Rutina\Entities\Habit::BLOQUES as $clave => $nombre)
-                <section class="v-tarjeta !p-0" :class="momento === @js($clave) && 'order-first lg:order-none'">
-                    <header class="flex items-center gap-3 px-[18px] pb-3 pt-[18px] lg:px-6 lg:pt-6">
+                <section class="v-tarjeta !p-0 max-lg:!bg-transparent" :class="momento === @js($clave) && 'order-first lg:order-none'">
+                    <header class="flex items-center gap-3 px-4 pb-2 pt-[22px] lg:px-6 lg:pb-3 lg:pt-6">
                         <button type="button" class="flex min-w-0 flex-1 items-center gap-2 text-left lg:pointer-events-none" @click="plegar(@js($clave))"
                             :aria-expanded="abierto(@js($clave))">
-                            <span class="v-etiqueta">
-                                <x-dynamic-component :component="'lucide-' . $iconos[$clave]" class="h-4 w-4" />
+                            <span class="v-etiqueta max-lg:!text-xl">
+                                <x-dynamic-component :component="'lucide-' . $iconos[$clave]" class="h-4 w-4 max-lg:hidden" />
                                 {{ $nombre }}
                             </span>
                             <span x-show="momento === @js($clave)" class="rounded-full bg-gold/20 px-2 py-0.5 text-xs font-bold text-ink">Ahora</span>
                         </button>
-                        <span class="cifra text-sm font-bold text-muted" x-text="`${avance(@js($clave)).hechos} de ${avance(@js($clave)).total}`"></span>
+                        <span class="cifra text-sm font-bold text-muted max-lg:font-normal" x-text="`${avance(@js($clave)).hechos} de ${avance(@js($clave)).total}`"></span>
                         <span class="text-muted transition-transform lg:hidden" :class="!abierto(@js($clave)) && '-rotate-90'">
                             <x-lucide-chevron-down class="h-4 w-4" />
                         </span>
                     </header>
-                    <div class="px-[18px] lg:px-6" x-show="avance(@js($clave)).total">
-                        <div class="v-avance"><span :style="`width: ${avance(@js($clave)).total ? avance(@js($clave)).hechos * 100 / avance(@js($clave)).total : 0}%`"></span></div>
+                    <div class="px-4 lg:px-6" x-show="avance(@js($clave)).total">
+                        <div class="v-avance max-lg:mb-2.5 max-lg:h-1.5 max-lg:bg-gold/20"><span :style="`width: ${avance(@js($clave)).total ? avance(@js($clave)).hechos * 100 / avance(@js($clave)).total : 0}%`"></span></div>
                     </div>
 
-                    <div x-show="abierto(@js($clave))" class="pb-3 pt-2">
-                        <ul class="m-0 list-none p-0">
+                    <div x-show="abierto(@js($clave))" class="pb-3 pt-2 max-lg:p-0">
+                        <ul class="m-0 list-none p-0 max-lg:v-lista">
                             <template x-for="p in pasosDe(@js($clave))" :key="p.id">
                                 <li class="flex items-center gap-1 pr-2 lg:pr-4">
                                     <button type="button" @click="alternar(p)" :aria-pressed="hecho(p)"
-                                        class="flex min-h-[52px] min-w-0 flex-1 items-center gap-3 px-[18px] text-left transition-colors hover:bg-canvas/60 lg:px-6"
+                                        class="flex min-h-[52px] min-w-0 flex-1 items-center gap-3 text-left transition-colors max-lg:v-fila lg:px-6 lg:hover:bg-canvas/60"
                                         :class="editando && !aplicaHoy(p) && 'opacity-50'">
-                                        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border-2 transition-all duration-150"
-                                            :class="hecho(p) ? 'scale-105 border-gold bg-gold' : 'border-muted'" x-show="!editando">
-                                            <x-lucide-check class="h-4 w-4 text-[#1E2A44]" stroke-width="3" x-show="hecho(p)" />
-                                        </span>
+                                        <x-casilla hecho="hecho(p)" x-show="!editando" />
                                         <x-lucide-pencil class="h-5 w-5 shrink-0 text-muted" x-show="editando" />
                                         <span class="min-w-0 flex-1 py-2">
-                                            <span class="block text-base leading-snug" :class="hecho(p) && !editando ? 'text-muted line-through decoration-gold/70' : 'text-ink'" x-text="p.name"></span>
+                                            <span class="block text-base leading-snug max-lg:text-[17px]" :class="hecho(p) && !editando ? 'text-muted lg:line-through lg:decoration-gold/70' : 'text-ink'" x-text="p.name"></span>
                                             <span class="block text-[13px] text-muted" x-show="editando || p.note" x-text="editando ? diasTexto(p) : p.note"></span>
                                         </span>
                                         <span x-show="!editando && racha(p)" class="flex shrink-0 items-center gap-1 text-xs font-bold text-muted" :title="'Racha: ' + racha(p)">
@@ -86,10 +84,10 @@
                                 </li>
                             </template>
                         </ul>
-                        <p class="m-0 px-[18px] py-3 text-[15px] text-muted lg:px-6" x-show="!pasosDe(@js($clave)).length">
+                        <p class="m-0 px-[18px] py-3 text-[15px] text-muted max-lg:rounded-[24px] max-lg:bg-surface lg:px-6" x-show="!pasosDe(@js($clave)).length">
                             {{ $clave === 'weekly' ? 'Sin pasos semanales.' : 'Hoy no hay pasos en este bloque.' }}
                         </p>
-                        <div class="px-[18px] pt-1 lg:px-6" x-show="editando">
+                        <div class="px-[18px] pt-1 max-lg:px-0 max-lg:pt-2 lg:px-6" x-show="editando">
                             <button type="button" class="v-btn-suave w-full !min-h-[44px]" @click="nuevo(@js($clave))">
                                 <x-lucide-plus class="h-5 w-5" /> Agregar paso a {{ mb_strtolower($nombre) }}
                             </button>
@@ -108,11 +106,11 @@
         </section>
 
         {{-- Frase del día (el "Tip extra" de tu hoja) --}}
-        <section class="relative overflow-hidden rounded-[20px] border border-gold/40 bg-gold/10 px-5 py-4 lg:px-6">
+        <section class="relative overflow-hidden rounded-[20px] border border-gold/40 bg-gold/10 px-5 py-4 max-lg:mt-6 max-lg:rounded-[24px] max-lg:border-0 max-lg:bg-surface lg:px-6">
             <div class="flex items-start gap-3">
                 <x-destello class="mt-1 h-5 w-5 shrink-0" />
                 <div class="min-w-0 flex-1" x-show="fraseEdit === null">
-                    <p class="m-0 font-mano text-[22px] leading-snug text-ink" x-show="frase" x-text="frase"></p>
+                    <p class="m-0 font-mano text-[22px] leading-snug text-ink max-lg:font-sans max-lg:text-[17px] max-lg:italic" x-show="frase" x-text="frase"></p>
                     <p class="m-0 text-[15px] text-muted" x-show="!frase">Escribe una frase que te acompañe cada día.</p>
                 </div>
                 <form class="min-w-0 flex-1" x-show="fraseEdit !== null" x-cloak @submit.prevent="guardarFrase()">

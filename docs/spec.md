@@ -710,9 +710,9 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
 
 **Fase R2 — Plan y Diario**
 
-- [ ] Rutina y Tareas con las listas nuevas
-- [ ] Semana: mapa, horas por etiqueta, agenda del día, pendientes y notas
-- [ ] Rutina semanal, semana tipo y Diario con el estilo nuevo
+- [x] Rutina y Tareas con las listas nuevas
+- [x] Semana: mapa, horas por etiqueta, agenda del día, pendientes y notas
+- [x] Rutina semanal, semana tipo y Diario con el estilo nuevo
 
 **Fase R3 — Finanzas con apartados**
 

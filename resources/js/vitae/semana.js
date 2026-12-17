@@ -16,6 +16,18 @@ export function horario(inicio, fin) {
     return '';
 }
 
+const PX_HORA = 9;
+const minutos = (h) => (h ? Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5)) : 0);
+/** 600 → "10 horas"; 70 → "1 h 10 min" */
+function duracion(m) {
+    if (m <= 0) return '';
+    const h = Math.floor(m / 60);
+    const r = m % 60;
+    if (!h) return `${r} min`;
+    if (!r) return h === 1 ? '1 hora' : `${h} horas`;
+    return `${h} h ${r} min`;
+}
+
 const porHora = (a, b) => (a.start_time ?? '99:99').localeCompare(b.start_time ?? '99:99') || (a.position - b.position) || (a.id - b.id);
 
 /** Lo común: etiquetas y su color al 12 % para los chips. */
@@ -45,6 +57,8 @@ export function semanaApp(d) {
         hoy: d.hoy,
         dia: d.dia,
         avance: d.avance,
+        hora: d.hora,
+        rango: d.rango,
         tareas: d.tareas,
         animo: d.animo,
         base: d.base,
@@ -73,6 +87,71 @@ export function semanaApp(d) {
                 || ((ordenFila[a.row_id] ?? 99) - (ordenFila[b.row_id] ?? 99))
                 || (a.position - b.position) || (a.id - b.id));
         },
+
+        // ---------- Celular: mapa de la semana ----------
+
+        /** Rango de horas del mapa: de las 5 a las 23, o más si alguna actividad se sale. */
+        get mapa() {
+            const conHora = this.entradas.filter((e) => e.start_time);
+            const desde = Math.min(5, ...conHora.map((e) => minutos(e.start_time) / 60).map(Math.floor));
+            const hasta = Math.max(23, ...conHora.map((e) => minutos(e.end_time ?? e.start_time) / 60).map(Math.ceil));
+            const px = PX_HORA;
+            const y = (m) => Math.round((m / 60 - desde) * px);
+            const ahora = minutos(this.hora);
+            return {
+                desde, px, y,
+                alto: (hasta - desde) * px,
+                eje: [6, 12, 18].filter((h) => h > desde && h < hasta).map((h) => ({ hora: h, y: (h - desde) * px })),
+                ahora: ahora / 60 >= desde && ahora / 60 <= hasta ? y(ahora) : null,
+            };
+        },
+
+        bloquesDe(fecha) {
+            const { y, px } = this.mapa;
+            return this.entradas.filter((e) => e.date === fecha && e.start_time && e.status !== 'skipped').map((e) => {
+                const ini = minutos(e.start_time);
+                const fin = e.end_time ? minutos(e.end_time) : ini + 30;
+                return { id: e.id, y: y(ini), alto: Math.max(6, Math.round((fin - ini) / 60 * px) - 1), color: this.colorDe(e.tag_id), luz: e.status === 'done' || fecha < this.hoy ? 0.4 : 1 };
+            });
+        },
+
+        /** Horas planeadas por etiqueta en la semana (sin las omitidas). */
+        get horasPorEtiqueta() {
+            const suma = {};
+            this.entradas.filter((e) => e.start_time && e.end_time && e.tag_id && e.status !== 'skipped')
+                .forEach((e) => { suma[e.tag_id] = (suma[e.tag_id] ?? 0) + Math.max(0, minutos(e.end_time) - minutos(e.start_time)); });
+            return this.etiquetas.filter((t) => suma[t.id]).map((t) => ({
+                id: t.id, name: t.name, color: t.color,
+                horas: suma[t.id] >= 60 ? `${Math.round(suma[t.id] / 60)} h` : `${suma[t.id]} min`,
+            }));
+        },
+
+        /** La siguiente actividad de hoy que no está hecha (la etiqueta "Sigue"). */
+        get sigue() {
+            if (this.dia !== this.hoy) return null;
+            return this.agenda(this.hoy).find((e) => e.status === 'planned' && e.start_time && (e.end_time ?? e.start_time) > this.hora)?.id ?? null;
+        },
+
+        altoAgenda(e) {
+            if (!e.start_time || !e.end_time) return 60;
+            return Math.min(100, Math.max(60, 44 + (minutos(e.end_time) - minutos(e.start_time)) / 60 * 7));
+        },
+
+        veloDe(id) {
+            const c = this.etiqueta(id)?.color;
+            return c ? `${c}${document.documentElement.classList.contains('dark') ? '33' : '1C'}` : 'transparent';
+        },
+
+        subAgenda(e) {
+            const partes = [];
+            if (e.start_time && e.end_time) partes.push(duracion(minutos(e.end_time) - minutos(e.start_time)));
+            const t = this.etiqueta(e.tag_id)?.name;
+            if (t && t !== e.title) partes.push(t);
+            if (e.status === 'skipped') partes.push('Omitida');
+            return partes.join(' · ') || this.fila(e.row_id);
+        },
+
+        hora12: (h) => (h ? h.replace(/^0(\d)/, '$1') : ''),
 
         fila(id) {
             return this.filas.find((f) => f.id === id)?.name ?? '';

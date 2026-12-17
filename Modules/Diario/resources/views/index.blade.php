@@ -1,5 +1,5 @@
 {{--
-    Diario: una entrada por día con ánimo y texto. Celular: tira de ánimo arriba y el editor a todo lo ancho.
+    Diario: una entrada por día con ánimo y texto. Celular: el editor primero y debajo la tira de ánimo y las entradas.
     Escritorio: editor al centro y, a la derecha, el calendario de ánimo de 28 días y las entradas anteriores.
     Autoguardado 1 s después de dejar de escribir (resources/js/vitae/diario.js, diarioApp). Sin JS, el botón Guardar.
 --}}
@@ -13,11 +13,6 @@
 
         {{-- ===== Editor ===== --}}
         <div class="space-y-4">
-            {{-- Tira de ánimo (celular) --}}
-            <section class="v-tarjeta lg:hidden" aria-label="Ánimo de los últimos 28 días">
-                @include('diario::partials.tira')
-            </section>
-
             <form method="POST" action="{{ route('diario.guardar', $dia->toDateString()) }}" class="v-tarjeta space-y-5" @submit.prevent="guardar()">
                 @csrf
                 @method('PUT')
@@ -68,7 +63,7 @@
 
         {{-- ===== Lado: calendario de ánimo y entradas anteriores ===== --}}
         <aside class="mt-4 space-y-4 lg:sticky lg:top-6 lg:mt-0">
-            <section class="v-tarjeta hidden lg:block" aria-label="Ánimo de los últimos 28 días">
+            <section class="v-tarjeta" aria-label="Ánimo de los últimos 28 días">
                 @include('diario::partials.tira')
             </section>
 

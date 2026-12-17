@@ -13,7 +13,21 @@
     <div x-data="rutinaSemanaApp(@js($datos))" class="space-y-4">
 
         {{-- Navegación de semanas --}}
-        <nav class="flex items-center gap-2" aria-label="Cambiar de semana">
+        {{-- Celular: flechas y rango (Diseño móvil) --}}
+        <nav class="flex items-center justify-between lg:hidden" aria-label="Cambiar de semana">
+            <a href="{{ route('rutina.semana', $anterior) }}" class="v-redondo"><x-lucide-chevron-left class="h-[21px] w-[21px]" /><span class="sr-only">Semana anterior</span></a>
+            <span class="text-center">
+                <span class="block text-[17px] font-semibold">{{ $rango }}</span>
+                @if ($esActual)
+                    <span class="v-secundario">Esta semana</span>
+                @else
+                    <a href="{{ route('rutina.semana') }}" class="v-liga !my-[-14px] !text-sm">Ir a esta semana</a>
+                @endif
+            </span>
+            <a href="{{ route('rutina.semana', $siguiente) }}" class="v-redondo"><x-lucide-chevron-right class="h-[21px] w-[21px]" /><span class="sr-only">Semana siguiente</span></a>
+        </nav>
+
+        <nav class="hidden items-center gap-2 lg:flex" aria-label="Cambiar de semana">
             <a href="{{ route('rutina.semana', $anterior) }}" class="v-btn-suave !min-h-[44px] !px-3 no-underline">
                 <x-lucide-chevron-left class="h-5 w-5" /><span class="sr-only sm:not-sr-only">Anterior</span>
             </a>
@@ -30,23 +44,22 @@
         </nav>
 
         {{-- Celular: un bloque a la vez --}}
-        <div class="flex gap-2 overflow-x-auto lg:hidden" role="tablist" aria-label="Bloque">
+        <div class="v-selector lg:hidden" role="tablist" aria-label="Bloque">
             <template x-for="b in bloques" :key="b.clave">
                 <button type="button" role="tab" @click="bloqueMovil = b.clave" :aria-selected="bloqueMovil === b.clave"
-                    class="min-h-[40px] shrink-0 rounded-full px-4 text-sm font-bold transition-colors"
-                    :class="bloqueMovil === b.clave ? 'bg-ink text-surface' : 'border border-soft bg-surface text-muted'" x-text="b.nombre"></button>
+                    x-text="b.nombre.replace('Durante el día', 'Día')"></button>
             </template>
         </div>
 
         <section class="v-tarjeta overflow-x-auto !p-0">
-            <table class="w-full min-w-[360px] border-collapse">
+            <table class="w-full border-collapse lg:min-w-[360px]">
                 <thead>
                     <tr>
                         <th class="sticky left-0 z-10 bg-surface px-4 py-3 text-left lg:px-6">
                             <span class="sr-only">Paso</span>
                         </th>
                         <template x-for="dia in dias" :key="dia.fecha">
-                            <th class="w-10 px-0.5 py-3 text-center lg:w-14" :class="dia.fecha === hoy && 'bg-gold/10'" :aria-label="dia.largo">
+                            <th class="w-[30px] px-0 py-3 text-center lg:w-14 lg:px-0.5" :class="dia.fecha === hoy && 'bg-gold/10'" :aria-label="dia.largo">
                                 <span class="block text-xs font-extrabold uppercase text-muted lg:hidden" x-text="dia.inicial"></span>
                                 <span class="hidden text-xs font-extrabold uppercase text-muted lg:block" x-text="dia.corto"></span>
                                 <span class="mt-0.5 inline-flex h-6 min-w-[24px] items-center justify-center rounded-full px-1 text-sm font-bold"
@@ -61,21 +74,21 @@
                         <tr>
                             <th colspan="8" class="border-t border-soft px-4 pb-2 pt-4 text-left lg:px-6">
                                 <span class="v-etiqueta">
-                                    <x-dynamic-component :component="'lucide-' . $iconos[$clave]" class="h-4 w-4" />
+                                    <x-dynamic-component :component="'lucide-' . $iconos[$clave]" class="h-4 w-4 max-lg:hidden" />
                                     {{ $nombre }}
                                 </span>
                             </th>
                         </tr>
                         <template x-for="p in pasosDe(@js($clave))" :key="p.id">
                             <tr class="hover:bg-canvas/50">
-                                <th scope="row" class="sticky left-0 z-10 max-w-[150px] bg-surface px-4 py-1.5 text-left text-[15px] font-normal leading-snug text-ink lg:max-w-none lg:px-6">
+                                <th scope="row" class="sticky left-0 z-10 max-w-[150px] bg-surface px-4 py-1.5 max-lg:max-w-[104px] max-lg:pl-4 max-lg:pr-1 text-left text-[15px] font-normal leading-snug text-ink lg:max-w-none lg:px-6">
                                     <span x-text="p.name"></span>
                                 </th>
                                 <template x-for="dia in dias" :key="dia.fecha">
-                                    <td class="px-0.5 py-1 text-center" :class="dia.fecha === hoy && 'bg-gold/10'">
+                                    <td class="px-0 py-1 text-center lg:px-0.5" :class="dia.fecha === hoy && 'bg-gold/10'">
                                         <button type="button" @click="alternar(p, dia)" :aria-label="titulo(p, dia)" :title="titulo(p, dia)"
                                             :aria-pressed="estado(p, dia) === 'hecho'" :disabled="estado(p, dia) === 'na'"
-                                            class="inline-flex h-10 w-9 items-center justify-center disabled:cursor-default">
+                                            class="inline-flex h-10 w-[30px] items-center justify-center disabled:cursor-default lg:w-9">
                                             <span class="flex h-6 w-6 items-center justify-center rounded-full border-2 transition-all duration-150"
                                                 :class="{
                                                     'border-gold bg-gold': estado(p, dia) === 'hecho',

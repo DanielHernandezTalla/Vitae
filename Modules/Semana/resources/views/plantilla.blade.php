@@ -8,7 +8,7 @@
 
     <div x-data="plantillaApp(@js($datos))" class="space-y-6">
 
-        <nav class="flex items-center gap-2">
+        <nav class="hidden items-center gap-2 lg:flex">
             <a href="{{ route('semana.index') }}" class="v-btn-suave !min-h-[44px] !px-4 no-underline">
                 <x-lucide-chevron-left class="h-5 w-5" /> Mi semana
             </a>
@@ -16,11 +16,10 @@
 
         {{-- ===== Celular: un día a la vez ===== --}}
         <div class="lg:hidden">
-            <div class="grid grid-cols-7 gap-1" role="tablist" aria-label="Día">
+            <div class="v-selector" role="tablist" aria-label="Día">
                 <template x-for="d in dias" :key="d.iso">
                     <button type="button" role="tab" @click="diaMovil = d.iso" :aria-selected="diaMovil === d.iso" :aria-label="d.nombre"
-                        class="flex min-h-[48px] items-center justify-center rounded-2xl border text-sm font-extrabold transition-colors"
-                        :class="diaMovil === d.iso ? 'border-ink bg-ink text-surface' : 'border-soft bg-surface text-ink'" x-text="d.inicial"></button>
+                        x-text="d.inicial"></button>
                 </template>
             </div>
             <section class="v-tarjeta mt-4 !p-0">
@@ -30,8 +29,8 @@
                 <template x-for="f in filas" :key="f.id">
                     <div class="border-t border-soft px-[18px] py-3 first-of-type:border-t-0">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold uppercase tracking-wider text-muted" x-text="f.name"></span>
-                            <button type="button" @click="nuevoItem(f.id, diaMovil)" class="flex h-10 w-10 items-center justify-center rounded-xl text-muted hover:bg-soft/60 hover:text-ink">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-muted max-lg:text-[13px] max-lg:font-normal max-lg:tracking-normal max-lg:normal-case" x-text="f.name"></span>
+                            <button type="button" @click="nuevoItem(f.id, diaMovil)" class="flex h-10 w-10 items-center justify-center rounded-xl text-azul hover:bg-soft/60">
                                 <x-lucide-plus class="h-5 w-5" /><span class="sr-only" x-text="'Agregar en ' + f.name"></span>
                             </button>
                         </div>

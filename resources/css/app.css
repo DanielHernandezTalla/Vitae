@@ -201,10 +201,11 @@
     .v-selector::-webkit-scrollbar {
         display: none;
     }
-    .v-selector > * {
+    .v-selector > :not(template) {
         @apply flex min-h-[40px] flex-1 shrink-0 items-center justify-center whitespace-nowrap rounded-[20px] px-3.5 text-sm font-medium text-ink no-underline;
     }
-    .v-selector > [aria-current] {
+    .v-selector > [aria-current],
+    .v-selector > [aria-selected="true"] {
         @apply bg-surface shadow-[0_2px_8px_rgba(0,0,0,0.12)] dark:bg-[#48484D];
     }
 

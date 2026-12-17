@@ -51,6 +51,8 @@ class WeekController extends Controller
             'datos' => $this->planner->semana($lunes) + [
                 'dias' => $dias,
                 'hoy' => $hoy->toDateString(),
+                'hora' => $reloj->now()->format('H:i'),
+                'rango' => DiasSemana::rango($lunes),
                 'dia' => $enSemana ? $hoy->toDateString() : $lunes->toDateString(),
                 'avance' => $usuario->can('rutina') ? app(RoutineBoard::class)->avanceSemana($lunes) : null,
                 'tareas' => $tareas,

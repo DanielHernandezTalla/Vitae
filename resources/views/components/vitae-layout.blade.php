@@ -46,7 +46,7 @@
         default => $titulo,
     };
     // En las pantallas principales solo se muestra el subtítulo que dice de qué fecha es
-    $subtituloMovil = $regresar || in_array($seccion, ['rutina', 'semana', 'diario'], true) ? $subtitulo : null;
+    $subtituloMovil = $regresar || in_array($seccion, ['rutina', 'diario'], true) ? $subtitulo : null;
 @endphp
 
 <!DOCTYPE html>

@@ -162,3 +162,8 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
 - **Regresar de Android** usa `CloseWatcher` (Chrome 126+), sin tocar el historial. Donde no exista, todo sigue igual.
 - **Fechas `datetime` de `users` en SQL Server:** se guardan como `Ymd`; con el servidor en español, `Y-m-d` fallaba a
   partir del día 13 de cada mes. En MySQL no pasaba.
+- **Mapa de Mi semana (celular):** de 5 a 23 h, o más si una actividad se sale; 9 px por hora. Las omitidas no se dibujan; las
+  hechas y las de días pasados, más tenues. "Sigue" marca la siguiente actividad de hoy que no está hecha. Las horas por
+  etiqueta solo cuentan actividades con inicio y fin.
+- **`<x-casilla>`:** la casilla de Rutina, Tareas y Semana. En celular es azul y en computadora, dorada como antes.
+- **Diario en celular:** primero el editor y debajo la tira de 28 días y las entradas.
