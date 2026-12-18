@@ -24,7 +24,8 @@ $scripts = @(
     'database\sql\01_VITAE_estructura.sql',
     'database\sql\02_VITAE_datos_iniciales.sql',
     'database\sql\03_VITAE_usuarios.sql',
-    'database\sql\04_VITAE_diseno_hibrido.sql'
+    'database\sql\04_VITAE_diseno_hibrido.sql',
+    'database\sql\05_VITAE_llaves_acceso.sql'
 )
 foreach ($modulo in 'Tareas', 'Rutina', 'Semana', 'Diario', 'Finanzas') {
     $carpeta = Join-Path $raiz "Modules\$modulo\database\sql"

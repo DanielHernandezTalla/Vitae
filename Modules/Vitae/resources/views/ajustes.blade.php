@@ -1,5 +1,6 @@
 {{--
-    Ajustes: perfil (zona horaria, apariencia, frase del día) y, con el permiso de Finanzas, las categorías de gasto e
+    Ajustes: perfil (zona horaria, apariencia, frase del día), entrar con huella (llaves de acceso por celular) y, con el
+    permiso de Finanzas, las categorías de gasto e
     ingreso (crear, renombrar, ícono, color y archivar). Formularios normales (POST y redirect).
 --}}
 @php
@@ -65,6 +66,34 @@
                 <button type="submit" class="v-btn-principal min-h-[48px]">Guardar ajustes</button>
             </div>
         </form>
+
+        {{-- ===== Entrar con huella ===== --}}
+        <section class="v-tarjeta space-y-4" aria-label="Entrar con huella"
+            x-data="huellaAjustes(@js($llaves), @js(['opciones' => route('ajustes.huella.opciones'), 'guardar' => route('ajustes.huella.store'), 'base' => url('/ajustes/huella')]))">
+            <span class="v-etiqueta">Entrar con huella</span>
+            <p class="m-0 text-[15px] text-muted">Activa la huella en tu celular y en el login solo pones el dedo. La huella nunca sale de tu celular: Vitae solo guarda una llave pública.</p>
+
+            <ul class="m-0 list-none divide-y divide-soft p-0" x-show="llaves.length">
+                <template x-for="l in llaves" :key="l.id">
+                    <li class="flex min-h-[56px] items-center gap-3 py-2">
+                        <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-soft text-ink"><x-lucide-fingerprint class="h-5 w-5" /></span>
+                        <span class="min-w-0 flex-1">
+                            <span class="block truncate text-[15px] text-ink" x-text="l.nombre"></span>
+                            <span class="block text-[13px] text-muted" x-text="l.usada ? 'Último uso: ' + fecha(l.usada) : 'Activada el ' + fecha(l.creada)"></span>
+                        </span>
+                        <button type="button" class="min-h-[40px] rounded-full px-3 text-[15px] text-loss hover:bg-loss/10" @click="quitar(l)">Quitar</button>
+                    </li>
+                </template>
+            </ul>
+
+            <p x-show="error" x-text="error" role="alert" class="m-0 text-sm text-loss"></p>
+            <template x-if="disponible === false">
+                <p class="m-0 text-[13px] text-muted">Este equipo no tiene huella o rostro configurado. Actívala desde tu celular.</p>
+            </template>
+            <button type="button" x-show="disponible" @click="activar()" :disabled="activando" class="v-btn-secundario min-h-[48px]">
+                <x-lucide-fingerprint class="h-5 w-5" /> <span x-text="activando ? 'Esperando tu huella…' : 'Activar en este celular'"></span>
+            </button>
+        </section>
 
         {{-- ===== Categorías ===== --}}
         @if ($categorias !== null)

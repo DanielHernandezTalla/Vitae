@@ -15,7 +15,7 @@ class PantallasPublicasTest extends TestCase
             ->assertOk()
             ->assertSee('vitae-amanecer.svg', false)
             ->assertSee('vitae-isotipo-claro.svg', false)
-            ->assertSee('Recordarme en este equipo')
+            ->assertSee('Recordarme')
             ->assertSee('name="remember"', false)
             ->assertDontSee('MTISS');
     }

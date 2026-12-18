@@ -64,6 +64,7 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
   sesión, también para el administrador; asigna `user_id` al crear). Las tablas hijas sin `user_id` (`habit_logs`,
   `account_rates`, `security_prices`) se filtran con `whereHas` del padre. Sin sesión no se ve nada: el scheduler y la
   siembra usan `Modelo::deUsuario($usuario)`. Además, una Policy por modelo en cada método que recibe un modelo.
+- **Login y huella:** `resources/views/auth/login.blade.php` + `resources/js/login.js` (entrada propia de Vite, sin Alpine). Entrar con huella: `App\Services\LlavesDeAcceso` (WebAuthn, `lbuchs/webauthn`), `Auth\PasskeyController`, tabla `user_passkeys`; se activa en Ajustes.
 - **Usuario nuevo:** `User::created` → `App\Services\VitaeStarterKit` (categorías, filas y etiquetas de Mi semana).
 
 ## Base de datos (riesgo alto)

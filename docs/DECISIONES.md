@@ -186,3 +186,13 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   inversiones o posiciones como listas; en acciones los botones van en fila y el desglose del resultado como lista.
 - **Organizar cuentas:** en Cuentas (celular), con flechas y el ojo; cada cambio se guarda al momento. El orden es el de
   `accounts.position`, que ya existía; ocultar usa `hidden_in_summary`.
+- **Login (rediseño):** misma escena del amanecer; en celular el formulario va directo sobre la hoja gris, correo y
+  contraseña en un solo bloque, botón azul marino (blanco en oscuro) y letra fina. Saludo según la hora del celular
+  (Caveat). El login sigue al modo oscuro del sistema (todavía no hay usuario para leer su ajuste).
+- **Cuenta recordada:** cada página de la app guarda en el celular (`localStorage` `vitae:cuenta`) el correo y el nombre;
+  el login dice "Hola, <nombre>" y solo pide la contraseña. "Usar otra cuenta" la olvida (y la marca de huella).
+- **Entrar con huella:** llaves de acceso (WebAuthn / passkeys) con `lbuchs/webauthn`, tabla `user_passkeys`
+  (`database/sql/05_VITAE_llaves_acceso.sql`). Se activa por celular en Ajustes; el login muestra el botón solo donde
+  se activó (`localStorage` `vitae:huella`) y el equipo tiene huella. Llaves "descubribles" (el login no pide correo),
+  verificación del usuario obligatoria, sin atestación. Entrar con huella equivale a "Recordarme". Los usuarios dados
+  de baja no entran. El sitio (rpId) es el host de la petición: una llave de vitae.mtiss.com.mx no sirve en otro dominio.

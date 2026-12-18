@@ -1,17 +1,27 @@
 <!doctype html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" data-tema="auto">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Iniciar sesión') · {{ config('app.name', 'Vitae') }}</title>
 
     @include('partials.favicon')
 
+    {{-- Modo oscuro según el sistema, antes de pintar --}}
+    <script>
+        (function() {
+            var sistema = window.matchMedia('(prefers-color-scheme: dark)');
+            var aplicar = function() { document.documentElement.classList.toggle('dark', sistema.matches); };
+            aplicar();
+            sistema.addEventListener('change', aplicar);
+        })();
+    </script>
+
     {{-- Letras de Vitae (Nunito Sans, Barlow Condensed y Caveat) desde app.css, sin descargas externas --}}
     @vite(['resources/css/app.css'])
 </head>
-<body class="min-h-screen bg-slate-50 text-gray-800 antialiased">
+<body class="vitae min-h-screen bg-canvas text-ink antialiased">
     <main id="app" class="min-h-screen">
         @yield('content')
     </main>

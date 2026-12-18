@@ -33,6 +33,7 @@ class SettingsController extends Controller
             'usuario' => $usuario,
             'zonas' => self::ZONAS_MEXICO,
             'categorias' => $categorias,
+            'llaves' => \App\Models\Passkey::latest()->get()->map(fn ($l) => \App\Http\Controllers\Auth\PasskeyController::json($l))->all(),
         ]);
     }
 

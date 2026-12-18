@@ -13,6 +13,7 @@ export default defineConfig({
                 "resources/css/dashboard.css",
                 "resources/css/calendar.css",
                 "resources/js/app.js",
+                "resources/js/login.js",
                 "resources/js/apexcharts.js",
                 "resources/css/flatpickr.css",
                 "resources/js/flatpickr.js",
