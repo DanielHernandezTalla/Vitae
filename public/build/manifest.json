@@ -256,7 +256,7 @@
     "src": "resources/js/flatpickr.js"
   },
   "resources/js/login.js": {
-    "file": "assets/login-982100d6.js",
+    "file": "assets/login-07278449.js",
     "imports": [
       "_huella-0655346a.js"
     ],

@@ -70,10 +70,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     @include('partials.app-head', ['pwa' => 'gsk'])
 
-    {{-- El login de este celular recuerda la cuenta ("Hola, Daniel" y solo la contraseña); "Usar otra cuenta" la olvida --}}
+    {{-- El login de este celular recuerda la cuenta ("Hola, Daniel" y solo la contraseña) y su tema; "Usar otra cuenta" la olvida --}}
     @auth
         <script>
-            try { localStorage.setItem('vitae:cuenta', JSON.stringify(@js(['correo' => Auth::user()->email, 'nombre' => Auth::user()->name]))); } catch (e) {}
+            try { localStorage.setItem('vitae:cuenta', JSON.stringify(@js(['correo' => Auth::user()->email, 'nombre' => Auth::user()->name, 'tema' => $tema]))); } catch (e) {}
         </script>
     @endauth
 

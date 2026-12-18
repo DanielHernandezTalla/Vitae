@@ -40,6 +40,7 @@ function iniciar() {
         localStorage.removeItem(CUENTA);
         localStorage.removeItem(MARCA_HUELLA);
         raiz.classList.remove('con-cuenta', 'con-huella');
+        window.vitaeTema?.(null);
         correo.value = '';
         correo.focus();
     });

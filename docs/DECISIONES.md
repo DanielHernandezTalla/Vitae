@@ -196,3 +196,5 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   se activó (`localStorage` `vitae:huella`) y el equipo tiene huella. Llaves "descubribles" (el login no pide correo),
   verificación del usuario obligatoria, sin atestación. Entrar con huella equivale a "Recordarme". Los usuarios dados
   de baja no entran. El sitio (rpId) es el host de la petición: una llave de vitae.mtiss.com.mx no sirve en otro dominio.
+- **Tema en el login:** la cuenta recordada guarda también su tema (Ajustes → Apariencia); el login lo aplica antes de
+  pintar. Sin cuenta recordada (o con "Usar otra cuenta"), sigue al sistema.

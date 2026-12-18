@@ -9,11 +9,17 @@
 
     @include('partials.favicon')
 
-    {{-- Modo oscuro según el sistema, antes de pintar --}}
+    {{-- Modo oscuro antes de pintar: el tema de la cuenta recordada en este celular (Ajustes → Apariencia) o el del sistema.
+         window.vitaeTema(null) vuelve al del sistema ("Usar otra cuenta"). --}}
     <script>
         (function() {
             var sistema = window.matchMedia('(prefers-color-scheme: dark)');
-            var aplicar = function() { document.documentElement.classList.toggle('dark', sistema.matches); };
+            var tema = 'auto';
+            try { tema = (JSON.parse(localStorage.getItem('vitae:cuenta') || 'null') || {}).tema || 'auto'; } catch (e) {}
+            var aplicar = function() {
+                document.documentElement.classList.toggle('dark', tema === 'dark' || (tema === 'auto' && sistema.matches));
+            };
+            window.vitaeTema = function(nuevo) { tema = nuevo || 'auto'; aplicar(); };
             aplicar();
             sistema.addEventListener('change', aplicar);
         })();
