@@ -23,7 +23,7 @@
                     <span class="v-secundario font-medium">Rutina</span>
                     <span class="flex items-center gap-3">
                         <svg viewBox="0 0 76 76" class="h-[62px] w-[62px] shrink-0 -rotate-90" aria-hidden="true">
-                            <circle cx="38" cy="38" r="32" fill="none" stroke-width="11" class="stroke-gold/25" />
+                            <circle cx="38" cy="38" r="32" fill="none" stroke-width="11" class="stroke-gold/25 dark:stroke-gold/35" />
                             <circle cx="38" cy="38" r="32" fill="none" stroke-width="11" stroke-linecap="round" pathLength="100"
                                 class="stroke-gold transition-[stroke-dasharray] duration-300" x-show="hechos" :stroke-dasharray="`${avanceBloque} 100`" />
                         </svg>

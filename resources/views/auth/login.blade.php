@@ -1,5 +1,5 @@
 {{--
-    Login (Diseño móvil): saludo según la hora del celular, correo y contraseña en un solo bloque, "Recordarme" y
+    Login (Diseño móvil): saludo según la hora del celular (letra normal: la letra a mano solo en el logo), correo y contraseña en un solo bloque, "Recordarme" y
     "Entrar con huella". Si en este celular ya entró alguien, sale "Hola, <nombre>" con su inicial y solo pide la
     contraseña ("Usar otra cuenta" lo olvida). La huella aparece solo donde se activó en Ajustes.
     Lógica: resources/js/login.js (clases con-cuenta / con-huella en [data-login]).
@@ -16,7 +16,7 @@
     <div data-login data-error="{{ $errors->any() ? 1 : 0 }}">
         <x-auth.shell title="Entra a tu día">
             <x-slot:encabezado>
-                <p data-saludo class="m-0 font-mano text-[30px] leading-none text-[#C8902A] dark:text-gold">Hola</p>
+                <p data-saludo class="m-0 text-[15px] font-medium text-muted">Hola</p>
                 <h1 class="m-0 mt-1 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-ink [.con-cuenta_&]:hidden">Entra a tu día</h1>
                 <div class="mt-2 hidden items-center gap-3 [.con-cuenta_&]:flex">
                     <span data-inicial class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1E2A44] text-[20px] font-semibold text-white dark:bg-white dark:text-[#111318]"></span>
@@ -70,7 +70,7 @@
                     {{-- Recordarme: en el celular no pide la contraseña cada vez --}}
                     <label class="flex cursor-pointer items-center gap-2.5 text-[15px] text-ink">
                         <input type="checkbox" name="remember" value="1" @checked(old('remember', true))
-                            class="h-5 w-5 rounded-[6px] border-borde text-[#1E2A44] focus:ring-azul/30 dark:bg-transparent">
+                            class="h-5 w-5 rounded-[6px] border-borde text-[#1E2A44] focus:ring-azul/30 dark:bg-transparent dark:text-[#2F6BDB]">
                         Recordarme
                     </label>
                     @if (Route::has('password.request'))

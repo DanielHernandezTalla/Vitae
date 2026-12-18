@@ -43,7 +43,7 @@
                                 <x-dynamic-component :component="'lucide-' . $iconos[$clave]" class="h-4 w-4 max-lg:hidden" />
                                 {{ $nombre }}
                             </span>
-                            <span x-show="momento === @js($clave)" class="rounded-full bg-gold/20 px-2 py-0.5 text-xs font-bold text-ink">Ahora</span>
+                            <span x-show="momento === @js($clave)" class="rounded-full bg-gold/20 px-2 py-0.5 text-xs font-bold text-ink dark:bg-gold/35">Ahora</span>
                         </button>
                         <span class="cifra text-sm font-bold text-muted max-lg:font-normal" x-text="`${avance(@js($clave)).hechos} de ${avance(@js($clave)).total}`"></span>
                         <span class="text-muted transition-transform lg:hidden" :class="!abierto(@js($clave)) && '-rotate-90'">
@@ -51,7 +51,7 @@
                         </span>
                     </header>
                     <div class="px-4 lg:px-6" x-show="avance(@js($clave)).total">
-                        <div class="v-avance max-lg:mb-2.5 max-lg:h-1.5 max-lg:bg-gold/20"><span :style="`width: ${avance(@js($clave)).total ? avance(@js($clave)).hechos * 100 / avance(@js($clave)).total : 0}%`"></span></div>
+                        <div class="v-avance max-lg:mb-2.5 max-lg:h-1.5 max-lg:bg-gold/20 max-lg:dark:bg-gold/30"><span :style="`width: ${avance(@js($clave)).total ? avance(@js($clave)).hechos * 100 / avance(@js($clave)).total : 0}%`"></span></div>
                     </div>
 
                     <div x-show="abierto(@js($clave))" class="pb-3 pt-2 max-lg:p-0">

@@ -12,6 +12,14 @@
 
 <x-vitae-layout titulo="Ajustes" seccion="ajustes" subtitulo="Tu zona horaria, la apariencia y tus categorías">
     <div class="mx-auto max-w-3xl space-y-4">
+        {{-- ===== Tu cuenta ===== --}}
+        <section class="v-tarjeta flex items-center gap-3.5" aria-label="Tu cuenta">
+            <span class="grid h-14 w-14 shrink-0 place-items-center rounded-full bg-[#1E2A44] text-[22px] font-semibold text-white dark:bg-white dark:text-[#111318]">{{ mb_strtoupper(mb_substr($usuario->name, 0, 1)) }}</span>
+            <span class="min-w-0 flex-1">
+                <span class="block truncate text-[19px] font-semibold text-ink">{{ $usuario->name }}</span>
+                <span class="block truncate text-[15px] text-muted">{{ $usuario->email }}</span>
+            </span>
+        </section>
 
         {{-- ===== Perfil ===== --}}
         <form method="POST" action="{{ route('ajustes.perfil') }}" class="v-tarjeta space-y-5">
@@ -202,5 +210,13 @@
                 </x-bottom-sheet>
             </section>
         @endif
+
+        {{-- ===== Cerrar sesión ===== --}}
+        <form method="POST" action="{{ route('logout') }}" class="m-0">
+            @csrf
+            <button type="submit" class="v-tarjeta flex w-full items-center justify-center gap-2 !py-3.5 text-[17px] font-medium text-loss hover:bg-loss/5">
+                <x-lucide-log-out class="h-5 w-5" /> Cerrar sesión
+            </button>
+        </form>
     </div>
 </x-vitae-layout>
