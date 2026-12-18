@@ -96,7 +96,9 @@ function manifest(clave, app) {
         display: 'standalone',
         orientation: 'any',
         background_color: app.fondo ?? app.color,   // fondo: color de la app instalada (arranque y barra de navegación de Android)
-        theme_color: app.fondo ?? app.tema,
+        // barraDelSistema: sin theme_color, Chrome pinta la barra de navegación de Android con el tema del celular
+        // (claro u oscuro); la barra de estado la sigue dando la meta theme-color de cada página.
+        ...(app.barraDelSistema ? {} : { theme_color: app.fondo ?? app.tema }),
         lang: 'es',
         dir: 'ltr',
         categories: app.categorias,

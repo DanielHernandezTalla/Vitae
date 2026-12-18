@@ -198,3 +198,7 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   de baja no entran. El sitio (rpId) es el host de la petición: una llave de vitae.mtiss.com.mx no sirve en otro dominio.
 - **Tema en el login:** la cuenta recordada guarda también su tema (Ajustes → Apariencia); el login lo aplica antes de
   pintar. Sin cuenta recordada (o con "Usar otra cuenta"), sigue al sistema.
+- **Barra de navegación de Android (app instalada):** con `theme_color` en el manifest Chrome la pintaba de un color fijo
+  (claro aunque el celular estuviera en oscuro). Ahora `barraDelSistema` en `resources/brand/apps.json` quita
+  `theme_color` del manifest para que siga el tema del celular; la barra de estado la da la meta `theme-color` de cada
+  página. El cambio llega cuando Chrome actualiza la app instalada (hasta un día) o al reinstalarla.

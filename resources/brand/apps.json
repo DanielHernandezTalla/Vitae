@@ -13,6 +13,7 @@
         "alcance": "/",
         "tema": "#1E2A44",
         "fondo": "#F2F2F7",
+        "barraDelSistema": true,
         "sw": "sw.js",
         "categorias": [
             "productivity",
