@@ -1,6 +1,6 @@
 {{--
-    Finanzas en el celular (docs/diseno-visual.md, "Diseño móvil"): patrimonio con su evolución, las cuentas apiladas como
-    en una cartera (tocar una la abre; "Abrir" lleva a su detalle), todo el dinero por grupo, lo que pide atención, el mes
+    Finanzas en el celular (docs/diseno-visual.md, "Diseño móvil"): patrimonio con su evolución, las cuentas como tarjetas en
+    fila con scroll horizontal (tocar una abre su detalle), todo el dinero por grupo, lo que pide atención, el mes
     y los últimos movimientos. Recibe lo mismo que index.blade.php más $pila, $ocultas y $recientes.
 --}}
 @php
@@ -16,7 +16,7 @@
     }
 @endphp
 
-<div class="lg:hidden" x-data="{ abierta: @js($pila[0]['id'] ?? null) }">
+<div class="lg:hidden">
     {{-- Patrimonio --}}
     <section class="v-tarjeta" aria-label="Patrimonio neto">
         <span class="v-secundario !text-[15px]">Patrimonio neto</span>
@@ -33,37 +33,32 @@
             <h2>Cuentas</h2>
             <a href="{{ route('finanzas.cuentas', ['organizar' => 1]) }}" class="v-liga">Organizar</a>
         </div>
-        <div class="overflow-hidden rounded-[24px]">
-            @foreach ($pila as $i => $c)
-                <div class="relative text-white transition-[height] duration-300 ease-out {{ $i ? '-mt-4' : '' }}"
-                    style="background: {{ $c['color'] }}; border-radius: 24px 24px 0 0; box-shadow: 0 -2px 10px rgba(0,0,0,.16)"
-                    :style="{ height: (abierta === {{ $c['id'] }} ? 176 : {{ $i === count($pila) - 1 ? 84 : 80 }}) + 'px' }">
-                    <button type="button" class="absolute inset-0 w-full" @click="abierta = abierta === {{ $c['id'] }} ? null : {{ $c['id'] }}"
-                        :aria-expanded="abierta === {{ $c['id'] }}" aria-label="{{ $c['nombre'] }}"></button>
-                    <div class="pointer-events-none absolute inset-x-4 top-0 flex h-16 items-center gap-3">
-                        <span class="min-w-0 flex-1">
-                            <span class="block truncate font-medium leading-5">{{ $c['nombre'] }}</span>
-                            <span class="block truncate text-[13px] opacity-85">{{ $c['rotulo'] }}</span>
-                        </span>
-                        <x-money :cents="$c['esDeuda'] ? $c['valor'] : $c['disponible']" class="text-[17px] font-semibold" />
-                    </div>
-                    <div class="pointer-events-none absolute inset-x-4 top-[68px]" x-show="abierta === {{ $c['id'] }}" x-transition.opacity>
+        {{-- Tarjetas en fila con scroll horizontal; tocar una abre su detalle. Al final, las ocultas y "Organizar". --}}
+        <div class="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+            @foreach ($pila as $c)
+                <a href="{{ route('finanzas.cuentas.show', $c['id']) }}"
+                    class="relative flex h-[104px] w-[158px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[20px] p-3.5 text-white no-underline active:scale-[.98] transition-transform"
+                    style="background: {{ $c['color'] }}">
+                    <span class="block truncate text-[14px] font-medium leading-tight">{{ $c['nombre'] }}</span>
+                    <span class="block">
+                        <x-money :cents="$c['esDeuda'] ? $c['valor'] : $c['disponible']" class="block text-[18px] font-semibold leading-tight" />
                         @if ($c['apartado'] > 0 && $c['valor'] > 0)
-                            <div class="mb-2 flex h-1.5 gap-[3px]" aria-hidden="true">
+                            <span class="mt-1.5 flex h-1 gap-[3px]" aria-hidden="true">
                                 <span class="rounded-full bg-white" style="flex: {{ max(0, $c['disponible']) }} 1 0"></span>
                                 <span class="rounded-full bg-white/45" style="flex: {{ $c['apartado'] }} 1 0"></span>
-                            </div>
+                            </span>
+                        @else
+                            <span class="block truncate text-[12px] opacity-80">{{ $c['rotulo'] }}</span>
                         @endif
-                        <span class="block truncate text-[13px] opacity-90">{{ $c['pie'] }}</span>
-                    </div>
-                    <a href="{{ route('finanzas.cuentas.show', $c['id']) }}" x-show="abierta === {{ $c['id'] }}" x-transition.opacity
-                        class="absolute bottom-4 right-4 rounded-full bg-white/20 px-4 py-1.5 text-[15px] font-medium text-white no-underline backdrop-blur">Abrir</a>
-                </div>
+                    </span>
+                </a>
             @endforeach
+            <a href="{{ route('finanzas.cuentas', ['organizar' => 1]) }}"
+                class="flex h-[104px] w-[104px] shrink-0 snap-start flex-col items-center justify-center gap-1.5 rounded-[20px] bg-surface text-center text-[13px] text-azul no-underline">
+                <x-lucide-arrow-up-down class="h-5 w-5" />
+                <span>{{ $ocultas ? ($ocultas === 1 ? '1 oculta' : $ocultas . ' ocultas') : 'Organizar' }}</span>
+            </a>
         </div>
-        @if ($ocultas)
-            <a href="{{ route('finanzas.cuentas', ['organizar' => 1]) }}" class="v-liga ml-4">{{ $ocultas === 1 ? '1 cuenta oculta' : $ocultas . ' cuentas ocultas' }}</a>
-        @endif
     @endif
 
     {{-- Todo el dinero por grupo --}}

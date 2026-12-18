@@ -172,9 +172,17 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   dinero primero. Editar un movimiento viejo no lo revisa. Apartar, regresar y borrar esperan la respuesta del servidor
   antes de cambiar la lista (es dinero). El mismo script agrega `accounts.position` y `accounts.hidden_in_summary` para
   ordenar y ocultar cuentas en Finanzas.
-- **Finanzas en celular:** la pila de cuentas usa el valor del patrimonio (plazos con su capital) y, en las de dinero,
-  muestra el disponible; tocar abre la tarjeta y "Abrir" lleva al detalle. Sin color propio, cada tipo trae uno. Los
-  grupos llevan a Cuentas, Inversiones o Acciones. Últimos movimientos: los 5 gastos, ingresos o rendimientos más recientes.
-  La gráfica se queda en 6 meses (sin selector de rango por ahora).
+- **Finanzas en celular:** las cuentas van como tarjetas de color en una fila con scroll horizontal (Daniel: la pila tipo
+  cartera ocupaba demasiado y con muchas cuentas parecía rayas; primero se intentó compactarla). Cada tarjeta muestra el
+  disponible (o lo que debes) y la barra de apartados; tocarla abre el detalle. La última tarjeta lleva a Organizar y dice
+  cuántas están ocultas. Sin color propio, cada tipo trae uno. Los grupos llevan a Cuentas, Inversiones o Acciones.
+  Últimos movimientos: los 5 gastos, ingresos o rendimientos más recientes. La gráfica se queda en 6 meses.
+- **Detalle de cuenta en celular:** tarjeta del color de la cuenta con el disponible (o lo que debes) y una barra por
+  apartado; botones en fila y movimientos por día como listas agrupadas.
+- **Captura con teclado propio (celular):** el monto se ve grande y se escribe con un teclado de 12 teclas fijo abajo de la
+  hoja junto a Guardar, sin abrir el del sistema; dos decimales como máximo, un solo punto y 9 dígitos enteros. El teclado
+  se esconde mientras escribes la nota u otro campo. Categorías en dos filas con scroll horizontal. En computadora, igual.
+- **Inversiones y acciones en celular:** el total arriba (invertido a plazo / valor actual con lo que vas ganando), y las
+  inversiones o posiciones como listas; en acciones los botones van en fila y el desglose del resultado como lista.
 - **Organizar cuentas:** en Cuentas (celular), con flechas y el ojo; cada cambio se guarda al momento. El orden es el de
   `accounts.position`, que ya existía; ocultar usa `hidden_in_summary`.

@@ -5,12 +5,15 @@
         detail.movimiento = un movimiento de Cuentas::movimiento() para editarlo.
     Las cuentas y categorías se piden al abrirla (GET /finanzas/captura). Recuerda la última cuenta usada.
     Lógica: resources/js/vitae/finanzas.js (capturaDinero).
+    Celular: el monto se ve grande y se escribe con un teclado propio fijo abajo (sin abrir el del sistema); las
+    categorías van en dos filas con scroll horizontal. El teclado se esconde mientras escribes la nota u otro campo.
 --}}
 @if (auth()->user()?->can('finanzas') && Route::has('finanzas.captura'))
     <div x-data="capturaDinero(@js(['catalogo' => route('finanzas.captura'), 'movimientos' => url('/finanzas/movimientos'), 'transferencias' => url('/finanzas/transferencias')]))"
         @finanzas:capturar.window="abrir($event.detail || {})">
         <x-bottom-sheet nombre="captura-dinero">
-            <form @submit.prevent="guardar()" class="space-y-4 pt-1 lg:pt-6" novalidate>
+            <form @submit.prevent="guardar()" class="space-y-4 pt-1 lg:pt-6" novalidate
+                @focusin="escribiendo = $event.target.matches('input:not([type=date]), textarea')" @focusout="escribiendo = false">
                 <div class="flex items-center justify-between gap-3">
                     <h2 class="font-titulo text-2xl leading-tight text-ink" x-text="titulo"></h2>
                     <button type="button" data-cerrar-hoja class="flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-soft/60 hover:text-ink">
@@ -39,8 +42,12 @@
                 </template>
 
                 <div x-show="cargado && catalogo.cuentas.length" class="space-y-4">
-                    {{-- Monto --}}
-                    <div>
+                    {{-- Monto: en celular, grande y con el teclado propio --}}
+                    <div class="py-1 text-center lg:hidden" aria-live="polite">
+                        <span class="v-secundario block" x-text="tipo === 'transfer' && destinoEsDeuda ? 'Cuánto pagaste' : 'Monto'"></span>
+                        <span class="cifra block text-[46px] font-semibold leading-tight tracking-tight" :class="form.amount ? 'text-ink' : 'text-muted'" x-text="montoVisible"></span>
+                    </div>
+                    <div class="max-lg:hidden">
                         <label for="captura-monto" class="mb-1.5 block text-sm font-bold text-ink" x-text="tipo === 'transfer' && destinoEsDeuda ? 'Cuánto pagaste' : 'Monto'"></label>
                         <div class="flex items-center gap-2 rounded-2xl border border-soft bg-canvas px-4 focus-within:ring-2 focus-within:ring-gold">
                             <span class="font-titulo text-3xl text-muted">$</span>
@@ -105,7 +112,7 @@
                     {{-- Categoría: toques grandes con su ícono --}}
                     <div x-show="conCategoria">
                         <span class="mb-1.5 block text-sm font-bold text-ink">Categoría</span>
-                        <div class="grid grid-cols-3 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Categoría">
+                        <div class="grid gap-2 lg:grid-cols-4 max-lg:-mx-5 max-lg:auto-cols-[78px] max-lg:grid-flow-col max-lg:grid-rows-2 max-lg:overflow-x-auto max-lg:px-5 max-lg:[scrollbar-width:none]" role="radiogroup" aria-label="Categoría">
                             <template x-for="c in categorias" :key="c.id">
                                 <button type="button" role="radio" :aria-checked="form.category_id === c.id" @click="form.category_id = c.id"
                                     :class="form.category_id === c.id ? 'border-ink bg-ink text-canvas' : 'border-soft text-ink hover:bg-soft/50'"
@@ -129,7 +136,19 @@
                         </div>
                     </div>
 
+                    {{-- Celular: teclado y Guardar fijos abajo de la hoja --}}
+                    <div class="space-y-3 max-lg:sticky max-lg:bottom-0 max-lg:-mx-5 max-lg:bg-surface max-lg:px-5 max-lg:pt-2">
                     <p x-show="error" x-text="error" class="rounded-xl bg-loss/10 px-3 py-2 text-sm font-semibold text-loss" role="alert"></p>
+
+                    <div class="grid grid-cols-3 gap-1.5 lg:hidden" x-show="!escribiendo" role="group" aria-label="Teclado del monto">
+                        <template x-for="k in ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', 'borrar']" :key="k">
+                            <button type="button" @click="tecla(k)" :aria-label="k === 'borrar' ? 'Borrar un dígito' : (k === '.' ? 'Punto decimal' : k)"
+                                class="cifra flex h-12 items-center justify-center rounded-[14px] bg-soft text-[24px] text-ink transition-colors active:bg-borde/60 dark:bg-[#2C2C2E]">
+                                <span x-show="k !== 'borrar'" x-text="k"></span>
+                                <x-lucide-delete x-show="k === 'borrar'" class="h-6 w-6" />
+                            </button>
+                        </template>
+                    </div>
 
                     <div class="flex items-center gap-2">
                         <button type="button" x-show="editando" @click="borrar()" :disabled="guardando"
@@ -139,6 +158,7 @@
                         <button type="submit" class="v-btn-principal ml-auto min-h-[48px] flex-1 justify-center sm:flex-none" :disabled="guardando">
                             <span x-text="guardando ? 'Guardando…' : 'Guardar'"></span>
                         </button>
+                    </div>
                     </div>
                 </div>
             </form>

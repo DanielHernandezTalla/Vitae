@@ -96,6 +96,38 @@ export function capturaDinero(urls) {
         confirmarBorrar: false,
         // Pago a un crédito: separar capital e intereses con lo que debes ahora según el banco ('saldo') o escribiendo los intereses
         separarCon: 'saldo',
+        // Celular: el teclado propio se esconde mientras se escribe en otro campo
+        escribiendo: false,
+
+        /** Monto como se ve en el celular: "$1,250.5" mientras se escribe. */
+        get montoVisible() {
+            const s = String(this.form.amount ?? '').replace(/[^0-9.]/g, '');
+            if (!s) return '$0';
+            const [entero, dec] = s.split('.');
+            return '$' + Number(entero || 0).toLocaleString('en-US') + (dec !== undefined ? '.' + dec : '');
+        },
+
+        /** Teclado propio: dígitos, un punto, dos decimales como máximo y borrar. */
+        tecla(k) {
+            let s = String(this.form.amount ?? '').replace(/[^0-9.]/g, '');
+            if (k === 'borrar') {
+                s = s.slice(0, -1);
+            } else if (k === '.') {
+                if (s.includes('.')) return;
+                s = (s || '0') + '.';
+            } else {
+                const [entero, dec] = s.split('.');
+                if (dec !== undefined) {
+                    if (dec.length >= 2) return;
+                    s += k;
+                } else {
+                    if (entero.length >= 9) return;
+                    s = entero === '0' ? k : s + k;
+                }
+            }
+            this.form.amount = s;
+            this.error = null;
+        },
 
         get titulo() {
             if (this.editando) {
@@ -198,7 +230,8 @@ export function capturaDinero(urls) {
                 if (detalle.intereses) this.form.interest = aTexto(detalle.intereses);
             }
 
-            this.$nextTick(() => this.$refs.monto?.focus());
+            // En el celular no se abre el teclado del sistema: el monto se escribe con el propio
+            if (!window.matchMedia('(max-width: 1023.98px)').matches) this.$nextTick(() => this.$refs.monto?.focus());
         },
 
         cambiarTipo(tipo) {

@@ -1,6 +1,7 @@
 {{--
     Acciones: resultado total arriba (gain/loss), luego una tarjeta por posición (celular) o tabla (escritorio) con
     títulos, costo, valor, plusvalía y fecha del precio. Acciones: Comprar, Vender, Dividendo, Capturar precios.
+    Celular (Diseño móvil): valor y resultado arriba, botones en fila, el desglose y las posiciones como listas.
 --}}
 @php
     use App\Support\Dinero;
@@ -16,8 +17,40 @@
     :botones="[['name' => 'Capturar precios', 'icon' => 'pencil-square', 'href' => route('finanzas.precios')]]">
 
     <div class="space-y-4">
+        {{-- ===== Celular: valor, resultado, botones y desglose ===== --}}
+        <div class="lg:hidden" x-data>
+            <section class="v-tarjeta" aria-label="Valor del portafolio">
+                <span class="v-secundario block">Valor actual</span>
+                <x-money :cents="$total['valor']" class="block text-[34px] font-semibold leading-tight tracking-tight text-ink" />
+                <span class="text-[15px] {{ $total['resultado'] >= 0 ? 'text-gain' : 'text-loss' }}">
+                    {{ $total['resultado'] >= 0 ? 'Le vas ganando' : 'Le vas perdiendo' }} {{ Dinero::formato(abs($total['resultado'])) }}@if ($total['porcentaje'] !== null) · {{ $total['resultado'] >= 0 ? '+' : '' }}{{ $total['porcentaje'] }}%@endif
+                </span>
+            </section>
+            <div class="mt-2.5 grid grid-cols-4 gap-2.5">
+                <button type="button" @click="window.dispatchEvent(new CustomEvent('acciones:operar', { detail: { side: 'buy' } }))" class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-[20px] bg-surface text-[13px] font-medium text-azul active:scale-95">
+                    <x-lucide-plus class="h-5 w-5" /> Comprar
+                </button>
+                <button type="button" @click="window.dispatchEvent(new CustomEvent('acciones:operar', { detail: { side: 'sell' } }))" class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-[20px] bg-surface text-[13px] font-medium text-azul active:scale-95">
+                    <x-lucide-minus class="h-5 w-5" /> Vender
+                </button>
+                <button type="button" @click="window.abrirHoja('dividendo')" class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-[20px] bg-surface text-[13px] font-medium text-azul active:scale-95">
+                    <x-lucide-coins class="h-5 w-5" /> Dividendo
+                </button>
+                <button type="button" @click="window.abrirHoja('instrumento')" class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-[20px] bg-surface text-[13px] font-medium text-azul active:scale-95">
+                    <x-lucide-tag class="h-5 w-5" /> Instrumento
+                </button>
+            </div>
+            <div class="v-seccion"><h2>Resultado</h2></div>
+            <ul class="v-lista">
+                @foreach ([['No realizada', $total['noRealizada'], true], ['Realizada', $total['realizada'], true], ['Dividendos', $total['dividendos'], true], ['Comisiones pagadas', $total['comisiones'], false]] as [$texto, $valor, $color])
+                    <li class="v-fila !min-h-[46px]"><span class="flex-1">{{ $texto }}</span><x-money :cents="$valor" :signo="$color" :color="$color" /></li>
+                @endforeach
+            </ul>
+            <p class="v-secundario m-0 mt-2 px-4">Resultado = no realizada + realizada + dividendos. Las comisiones ya van en el costo de tus compras y en lo que recibiste al vender.</p>
+        </div>
+
         {{-- ===== Resultado total ===== --}}
-        <section class="v-tarjeta space-y-4" aria-label="Resultado del portafolio">
+        <section class="v-tarjeta space-y-4 max-lg:!hidden" aria-label="Resultado del portafolio">
             <div class="flex flex-wrap items-end justify-between gap-3">
                 <div>
                     <span class="v-etiqueta">{{ $total['resultado'] >= 0 ? 'Le vas ganando' : 'Le vas perdiendo' }}</span>
@@ -51,28 +84,27 @@
 
         {{-- ===== Posiciones ===== --}}
         @if (count($activas))
-            {{-- Celular: tarjetas --}}
-            <div class="space-y-3 lg:hidden">
-                @foreach ($activas as $p)
-                    <a href="{{ route('finanzas.acciones.show', $p['id']) }}" class="v-tarjeta block space-y-2 no-underline">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="min-w-0">
-                                <span class="block font-titulo text-xl leading-tight text-ink">{{ $p['ticker'] }}</span>
-                                <span class="block truncate text-[13px] text-muted">{{ $p['nombre'] }}</span>
-                            </div>
-                            <div class="text-right">
-                                <x-money :cents="$p['valor']" class="block text-lg font-bold text-ink" />
-                                <span class="text-sm font-bold {{ $p['noRealizada'] >= 0 ? 'text-gain' : 'text-loss' }}">
-                                    {{ Dinero::formato($p['noRealizada'], true) }}@if ($p['porcentaje'] !== null) · {{ $p['noRealizada'] >= 0 ? '+' : '' }}{{ $p['porcentaje'] }}%@endif
+            {{-- Celular: lista --}}
+            <div class="lg:hidden">
+                <div class="v-seccion !mt-2"><h2>Posiciones</h2></div>
+                <ul class="v-lista">
+                    @foreach ($activas as $p)
+                        <li>
+                            <a href="{{ route('finanzas.acciones.show', $p['id']) }}" class="v-fila">
+                                <span class="min-w-0 flex-1">
+                                    <span class="block truncate">{{ $p['ticker'] }}</span>
+                                    <span class="v-secundario block truncate">{{ $p['nombre'] }} · {{ $p['titulos'] }} títulos</span>
                                 </span>
-                            </div>
-                        </div>
-                        <div class="flex flex-wrap justify-between gap-x-3 text-[13px] text-muted">
-                            <span>{{ $p['titulos'] }} títulos · costo <x-money :cents="$p['costo']" /></span>
-                            <span>Precio {{ $precio($p['precio']) }} · {{ $fechaPrecio($p['fechaPrecio']) }}</span>
-                        </div>
-                    </a>
-                @endforeach
+                                <span class="text-right">
+                                    <x-money :cents="$p['valor']" class="block" />
+                                    <span class="block text-sm {{ $p['noRealizada'] >= 0 ? 'text-gain' : 'text-loss' }}">{{ Dinero::formato($p['noRealizada'], true) }}@if ($p['porcentaje'] !== null) · {{ $p['noRealizada'] >= 0 ? '+' : '' }}{{ $p['porcentaje'] }}%@endif</span>
+                                </span>
+                                <x-lucide-chevron-right class="h-4 w-4 shrink-0 text-muted/60" />
+                            </a>
+                        </li>
+                    @endforeach
+                </ul>
+                <p class="v-secundario m-0 mt-2 px-4">Precios del {{ $fechaPrecio(collect($activas)->pluck('fechaPrecio')->filter()->min()) }} · <a href="{{ route('finanzas.precios') }}" class="text-azul no-underline">Capturar precios</a></p>
             </div>
 
             {{-- Escritorio: tabla --}}

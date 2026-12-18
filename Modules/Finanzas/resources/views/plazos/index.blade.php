@@ -1,6 +1,7 @@
 {{--
     Inversiones a plazo: por liquidar, intereses por cobrar, las vivas con su avance e historial de liquidadas con la
     ganancia real contra la estimada. "Nueva inversión" abre la hoja (?nueva=1 también).
+    Celular (Diseño móvil): el total invertido arriba y las inversiones como lista con su avance.
 --}}
 @php
     use Carbon\CarbonImmutable;
@@ -13,8 +14,73 @@
 
     <div x-data x-init="@if (request()->boolean('nueva') || ($errors->any() && old('term_days'))) $nextTick(() => window.abrirHoja('nueva-inversion')) @endif" class="mx-auto max-w-3xl space-y-4">
 
+        {{-- ===== Celular ===== --}}
+        @if (count($vivas) || count($porLiquidar))
+            <div class="lg:hidden">
+                <section class="v-tarjeta" aria-label="Total a plazo">
+                    <span class="v-secundario block">Invertido a plazo</span>
+                    <x-money :cents="collect($vivas)->sum('capital')" class="block text-[34px] font-semibold leading-tight tracking-tight text-ink" />
+                    <span class="text-[15px] text-muted">Llevas <x-money :cents="collect($vivas)->sum('ganadoALaFecha')" class="text-gain" /> de <x-money :cents="collect($vivas)->sum('estimado')" /> estimado</span>
+                </section>
+
+                @if (count($porLiquidar) || count($porCobrar))
+                    <div class="v-seccion"><h2>Por atender</h2></div>
+                    <ul class="v-lista">
+                        @foreach ($porLiquidar as $i)
+                            <li>
+                                <a href="{{ route('finanzas.plazos.show', $i['id']) }}" class="v-fila">
+                                    <span class="v-teja bg-gold text-[#1E2A44]"><x-lucide-calendar-check class="h-[18px] w-[18px]" /></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate">{{ $i['nombre'] }}</span>
+                                        <span class="v-secundario block truncate">Venció el {{ $fecha($i['vence'], 'D MMM') }} · {{ $i['cuenta'] }}</span>
+                                    </span>
+                                    <span class="text-[15px] text-azul">Liquidar</span>
+                                </a>
+                            </li>
+                        @endforeach
+                        @foreach ($porCobrar as $i)
+                            <li>
+                                <a href="{{ route('finanzas.plazos.show', $i['id']) }}" class="v-fila">
+                                    <span class="v-teja bg-gain text-white"><x-lucide-hand-coins class="h-[18px] w-[18px]" /></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate">{{ $i['nombre'] }}</span>
+                                        <span class="v-secundario block truncate">Interés del {{ $fecha($i['mensual']['siguiente'], 'D MMM') }}</span>
+                                    </span>
+                                    <span class="text-[15px] text-azul">Cobrar</span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+
+                @if (count($vivas))
+                    <div class="v-seccion"><h2>Vigentes</h2></div>
+                    <ul class="v-lista">
+                        @foreach ($vivas as $i)
+                            <li>
+                                <a href="{{ route('finanzas.plazos.show', $i['id']) }}" class="v-fila !py-2.5">
+                                    <span class="min-w-0 flex-1">
+                                        <span class="flex items-baseline justify-between gap-3">
+                                            <span class="truncate">{{ $i['nombre'] }}</span>
+                                            <x-money :cents="$i['capital']" class="shrink-0" />
+                                        </span>
+                                        <span class="v-secundario flex justify-between gap-3">
+                                            <span class="truncate">{{ $i['cuenta'] }} · {{ $i['tasaTexto'] }}</span>
+                                            <span class="shrink-0 text-gain">+{{ \App\Support\Dinero::formato($i['ganadoALaFecha']) }}</span>
+                                        </span>
+                                        <span class="mt-1.5 block h-1 overflow-hidden rounded-full bg-soft dark:bg-[#2C2C2E]"><span class="block h-full rounded-full bg-azul" style="width: {{ $i['avance'] }}%"></span></span>
+                                        <span class="v-secundario mt-1 block !text-[13px]">Vence el {{ $fecha($i['vence'], 'D MMM') }} · {{ $i['diasRestantes'] === 1 ? 'falta 1 día' : 'faltan ' . $i['diasRestantes'] . ' días' }}</span>
+                                    </span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                @endif
+            </div>
+        @endif
+
         @if (count($porLiquidar) || count($porCobrar))
-            <section class="v-tarjeta border-gold/60" aria-label="Por atender">
+            <section class="v-tarjeta border-gold/60 max-lg:!hidden" aria-label="Por atender">
                 <span class="v-etiqueta mb-2"><x-lucide-sparkle class="h-3.5 w-3.5 text-gold" /> Por atender</span>
                 <ul class="space-y-1">
                     @foreach ($porLiquidar as $i)
@@ -45,7 +111,7 @@
             </section>
         @endif
 
-        <section aria-label="Inversiones vivas" class="space-y-3">
+        <section aria-label="Inversiones vivas" class="space-y-3 {{ count($vivas) ? 'max-lg:hidden' : '' }}">
             @forelse ($vivas as $i)
                 <a href="{{ route('finanzas.plazos.show', $i['id']) }}" class="v-tarjeta block space-y-3 no-underline transition-colors hover:border-ink/30">
                     <div class="flex items-start justify-between gap-3">
@@ -77,7 +143,7 @@
         </section>
 
         @if (count($liquidadas))
-            <details class="v-tarjeta group">
+            <details class="v-tarjeta group max-lg:!mt-6">
                 <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-ink">
                     <span>Historial de liquidadas ({{ count($liquidadas) }})</span>
                     <x-lucide-chevron-down class="h-5 w-5 text-muted transition-transform group-open:rotate-180" />

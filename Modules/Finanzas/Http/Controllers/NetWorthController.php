@@ -21,7 +21,7 @@ use Modules\Finanzas\Services\TermDeposits;
 class NetWorthController extends Controller
 {
     /** Color de la tarjeta en la pila cuando la cuenta no tiene uno propio. */
-    private const COLORES = [
+    public const COLORES = [
         'cash' => '#2F6B58', 'bank' => '#2D4F86', 'demand_yield' => '#2E6E8E', 'fixed_term' => '#3B5B92',
         'brokerage' => '#5B4B8A', 'credit_card' => '#8E4450', 'loan' => '#7A4A2E',
     ];

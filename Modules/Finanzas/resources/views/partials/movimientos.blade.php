@@ -10,14 +10,14 @@
             $fecha = \Carbon\CarbonImmutable::parse($dia['fecha']);
             $etiqueta = $dia['fecha'] === $hoy ? 'Hoy' : ($dia['fecha'] === \Carbon\CarbonImmutable::parse($hoy)->subDay()->toDateString() ? 'Ayer' : ucfirst($fecha->locale('es_MX')->isoFormat('dddd D [de] MMMM')));
         @endphp
-        <section class="v-tarjeta !p-0" aria-label="{{ $etiqueta }}">
-            <header class="flex items-center justify-between gap-3 border-b border-soft px-4 py-2.5">
-                <h3 class="m-0 text-sm font-bold text-ink">{{ $etiqueta }}</h3>
+        <section class="v-tarjeta !p-0 max-lg:!bg-transparent" aria-label="{{ $etiqueta }}">
+            <header class="flex items-center justify-between gap-3 border-b border-soft px-4 py-2.5 max-lg:border-0 max-lg:pb-1.5 max-lg:pt-0">
+                <h3 class="m-0 text-sm font-bold text-ink max-lg:text-[15px] max-lg:font-semibold">{{ $etiqueta }}</h3>
                 @if ($dia['total'] !== 0)
                     <x-money :cents="$dia['total']" signo class="text-sm font-semibold text-muted" />
                 @endif
             </header>
-            <ul class="divide-y divide-soft">
+            <ul class="divide-y divide-soft max-lg:v-lista max-lg:divide-linea">
                 @foreach ($dia['movimientos'] as $m)
                     @php
                         $t = $m['transferencia'] ?? null;
@@ -51,12 +51,12 @@
                                 @endif
                             </span>
                             <span class="min-w-0 flex-1">
-                                <span class="block truncate text-[15px] font-semibold text-ink">{{ $titulo }}</span>
+                                <span class="block truncate text-[15px] font-semibold text-ink max-lg:text-[17px] max-lg:font-normal">{{ $titulo }}</span>
                                 @if ($detalle)
                                     <span class="block truncate text-[13px] text-muted">{{ $detalle }}</span>
                                 @endif
                             </span>
-                            <x-money :cents="$monto" :signo="! ($esTransfer && ! $cuentaId)" :color="! ($esTransfer && ! $cuentaId)" class="text-[15px] font-bold {{ $esTransfer && ! $cuentaId ? 'text-ink' : '' }}" />
+                            <x-money :cents="$monto" :signo="! ($esTransfer && ! $cuentaId)" :color="! ($esTransfer && ! $cuentaId)" class="text-[15px] font-bold max-lg:text-[17px] max-lg:font-normal {{ $esTransfer && ! $cuentaId ? 'text-ink' : '' }}" />
                         </button>
                     </li>
                 @endforeach

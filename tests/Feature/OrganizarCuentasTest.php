@@ -32,7 +32,7 @@ class OrganizarCuentasTest extends TestCase
             ->assertJsonPath('mensaje', 'Segunda cuenta ya no sale en Finanzas.');
         $this->assertTrue($b->fresh()->hidden_in_summary);
 
-        $pila = $this->get('/finanzas')->assertOk()->assertSee('1 cuenta oculta')->viewData('pila');
+        $pila = $this->get('/finanzas')->assertOk()->assertSee('1 oculta')->viewData('pila');
         $this->assertSame([$c->id, $a->id], array_column($pila, 'id'));
 
         $this->get('/finanzas/cuentas')->assertOk()->assertSee('Segunda cuenta');
