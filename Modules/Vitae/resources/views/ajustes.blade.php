@@ -1,5 +1,6 @@
 {{--
-    Ajustes: perfil (zona horaria, apariencia, frase del día), entrar con huella (llaves de acceso por celular) y, con el
+    Ajustes: perfil (zona horaria, apariencia, frase del día), entrar con huella (llaves de acceso por celular), avisos
+    (notificaciones push por tipo y hora) y, con el
     permiso de Finanzas, las categorías de gasto e
     ingreso (crear, renombrar, ícono, color y archivar). Formularios normales (POST y redirect).
 --}}
@@ -101,6 +102,65 @@
             <button type="button" x-show="disponible" @click="activar()" :disabled="activando" class="v-btn-secundario min-h-[48px]">
                 <x-lucide-fingerprint class="h-5 w-5" /> <span x-text="activando ? 'Esperando tu huella…' : 'Activar en este celular'"></span>
             </button>
+        </section>
+
+        {{-- ===== Avisos (notificaciones push) ===== --}}
+        <section class="v-tarjeta space-y-4" aria-label="Avisos" id="avisos"
+            x-data="avisosAjustes(@js($avisos + ['rutas' => ['suscribir' => route('avisos.suscribir'), 'desuscribir' => route('avisos.desuscribir'), 'probar' => route('avisos.probar'), 'ajustes' => route('ajustes.avisos')]]))">
+            <span class="v-etiqueta">Avisos</span>
+            <p class="m-0 text-[15px] text-muted">Vitae te avisa en el celular lo que toca. También los ves en la campana de Hoy, aunque no actives las notificaciones.</p>
+
+            @if (! $avisos['publica'])
+                <p class="m-0 text-[13px] text-muted">Las notificaciones todavía no están configuradas en este servidor.</p>
+            @else
+                <template x-if="!soporte">
+                    <p class="m-0 text-[13px] text-muted">Este navegador no recibe notificaciones. Instala Vitae en tu celular (Agregar a pantalla de inicio) y actívalas desde ahí.</p>
+                </template>
+                <template x-if="soporte && permiso === 'denied'">
+                    <p class="m-0 text-[13px] text-loss">Bloqueaste las notificaciones de Vitae. Para recibirlas, permítelas en los ajustes del celular (Notificaciones › Vitae).</p>
+                </template>
+                <div class="flex flex-wrap gap-2" x-show="soporte && permiso !== 'denied'">
+                    <button type="button" x-show="!activo" @click="activar()" :disabled="ocupado" class="v-btn-secundario min-h-[48px]">
+                        <x-lucide-bell-ring class="h-5 w-5" /> Activar en este celular
+                    </button>
+                    <template x-if="activo">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="flex items-center gap-1.5 text-[15px] text-gain"><x-lucide-check class="h-4 w-4" /> Activados en este celular</span>
+                            <button type="button" @click="probar()" :disabled="ocupado" class="v-btn-suave min-h-[40px]">Mandar una de prueba</button>
+                            <button type="button" @click="quitar()" :disabled="ocupado" class="min-h-[40px] rounded-full px-3 text-[15px] text-loss hover:bg-loss/10">Quitar</button>
+                        </div>
+                    </template>
+                </div>
+                <p class="m-0 text-[13px] text-muted" x-show="celulares" x-text="celulares === 1 ? 'Los recibes en 1 celular o navegador.' : 'Los recibes en ' + celulares + ' celulares o navegadores.'"></p>
+            @endif
+
+            @if ($avisos['tipos'])
+                <ul class="m-0 list-none divide-y divide-soft p-0">
+                    @foreach (['tareas' => ['Pendientes de hoy', 'Los de hoy y los atrasados, en la mañana.'], 'pagos' => ['Pagos de tarjeta', 'Cuando faltan 3 días o menos para pagar.'], 'fijos' => ['Gastos fijos', 'El día que toca pagarlos (y si se atrasan).'], 'rutina' => ['Rutina', 'En la noche, si te faltan pasos del día.']] as $tipo => [$texto, $ayuda])
+                        @if (in_array($tipo, $avisos['tipos'], true))
+                            <li class="flex min-h-[56px] items-center gap-3 py-2">
+                                <label for="aviso-{{ $tipo }}" class="min-w-0 flex-1 cursor-pointer">
+                                    <span class="block text-[15px] text-ink">{{ $texto }}</span>
+                                    <span class="block text-[13px] text-muted">{{ $ayuda }}</span>
+                                </label>
+                                <input id="aviso-{{ $tipo }}" type="checkbox" x-model="a.{{ $tipo }}" @change="guardar()" class="h-6 w-6 shrink-0 rounded-md border-borde text-boton focus:ring-azul">
+                            </li>
+                        @endif
+                    @endforeach
+                </ul>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="aviso-hora" class="mb-1.5 block text-sm font-bold text-ink">Resumen de la mañana</label>
+                        <input id="aviso-hora" type="time" x-model="a.hora" @change="guardar()" class="v-campo cifra">
+                    </div>
+                    @if (in_array('rutina', $avisos['tipos'], true))
+                        <div>
+                            <label for="aviso-hora-rutina" class="mb-1.5 block text-sm font-bold text-ink">Recordar la rutina</label>
+                            <input id="aviso-hora-rutina" type="time" x-model="a.hora_rutina" @change="guardar()" class="v-campo cifra">
+                        </div>
+                    @endif
+                </div>
+            @endif
         </section>
 
         {{-- ===== Categorías ===== --}}

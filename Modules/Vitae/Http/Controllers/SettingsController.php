@@ -2,7 +2,11 @@
 
 namespace Modules\Vitae\Http\Controllers;
 
+use App\Http\Controllers\Auth\PasskeyController;
 use App\Http\Controllers\Controller;
+use App\Models\Passkey;
+use App\Models\PushSubscription;
+use App\Services\Avisos;
 use DateTimeZone;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\Request;
@@ -33,7 +37,13 @@ class SettingsController extends Controller
             'usuario' => $usuario,
             'zonas' => self::ZONAS_MEXICO,
             'categorias' => $categorias,
-            'llaves' => \App\Models\Passkey::latest()->get()->map(fn ($l) => \App\Http\Controllers\Auth\PasskeyController::json($l))->all(),
+            'avisos' => [
+                'publica' => config('push.publica'),
+                'celulares' => PushSubscription::count(),
+                'ajustes' => app(Avisos::class)->ajustes($usuario),
+                'tipos' => collect(Avisos::PERMISOS)->filter(fn ($permiso) => $usuario->can($permiso))->keys()->all(),
+            ],
+            'llaves' => Passkey::latest()->get()->map(fn ($l) => PasskeyController::json($l))->all(),
         ]);
     }
 

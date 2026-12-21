@@ -70,6 +70,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'password' => 'hashed',
         'activo' => 'boolean',
         'desactivado_at' => 'datetime',
+        // Qué avisos manda y a qué hora (App\Services\Avisos::ajustes)
+        'notifications' => 'array',
     ];
 
     /**

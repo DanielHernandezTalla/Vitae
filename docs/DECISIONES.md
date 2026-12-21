@@ -239,3 +239,12 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   100 % pasa a "Logradas" sola. Ligar un apartado o un paso de la rutina pide el permiso de ese módulo; sin llave
   foránea (son de otros módulos): si se borra, la meta lo dice y se edita para ligar otro. Cambiar cómo se mide
   reinicia el avance a mano.
+- **Notificaciones (R5):** Web Push con llaves VAPID (`minishlink/web-push`, que ya venía de la base;
+  `php artisan vitae:llaves-push` las escribe en el .env de cada servidor). `vitae:avisos` corre en el scheduler cada
+  5 minutos y arma, a la hora local de cada usuario, un aviso por tipo y día: a la hora del resumen (08:00 por
+  defecto) los pendientes de hoy y atrasados, los pagos de tarjeta de hoy a 3 días y los gastos fijos que tocan; a la
+  hora de la rutina (21:00) los pasos del día que faltan. Si no hay nada que decir no manda nada; si el servidor se
+  atrasa más de 3 horas ese aviso ya no sale. Cada aviso se guarda en `notices` y se ve en la campana de Hoy (con el
+  número sin leer) aunque no se activen las notificaciones; abrir Avisos los marca leídos. En Ajustes › Avisos se
+  activa cada celular, se apaga cada tipo, se eligen las horas y se manda una de prueba. Un celular que quitó el
+  permiso se borra solo al fallar el envío.

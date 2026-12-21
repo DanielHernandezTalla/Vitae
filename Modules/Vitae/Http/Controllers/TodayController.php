@@ -3,6 +3,7 @@
 namespace Modules\Vitae\Http\Controllers;
 
 use App\Http\Controllers\Controller;
+use App\Models\Notice;
 use App\Support\NavegacionVitae;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -26,6 +27,8 @@ class TodayController extends Controller
         return view('vitae::hoy', [
             'hoy' => $datos,
             'secciones' => NavegacionVitae::secciones($request->user()),
+            // La campana: avisos sin leer (Ajustes › Avisos; los arma vitae:avisos)
+            'avisosSinLeer' => Notice::whereNull('read_at')->count(),
         ]);
     }
 }

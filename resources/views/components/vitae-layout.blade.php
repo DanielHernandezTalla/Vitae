@@ -34,7 +34,7 @@
 
     // Celular: un detalle (una cuenta, una inversión) o Ajustes lleva Regresar a la pantalla de la que cuelga
     $regresar = null;
-    if ($seccion === 'ajustes') {
+    if ($seccion === 'ajustes' || $seccion === 'avisos') {
         $regresar = route('home.home');
     } elseif ($seccion === 'finanzas' && $pantallas->isNotEmpty() && ! $pantallas->contains('activa', true)) {
         $padre = $pantallas->filter(fn ($p) => str_starts_with(url()->current(), $p['url'] . '/'))->sortByDesc(fn ($p) => strlen($p['url']))->first();

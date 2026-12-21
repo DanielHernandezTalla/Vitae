@@ -16,7 +16,8 @@
     $hayBloques = collect(['animo', 'rutina', 'agenda', 'tareas', 'finanzas'])->contains(fn ($b) => $hoy[$b] !== null);
 @endphp
 
-<x-vitae-layout titulo="Hoy" seccion="hoy" :antetitulo="$hoy['fechaTexto']">
+<x-vitae-layout titulo="Hoy" seccion="hoy" :antetitulo="$hoy['fechaTexto']"
+    :botones="[['name' => $avisosSinLeer ? 'Avisos, ' . $avisosSinLeer . ' sin leer' : 'Avisos', 'icon' => 'bell', 'href' => route('avisos.index'), 'badge' => $avisosSinLeer]]">
     {{-- Encabezado de Hoy con el patrón Órbitas: sol en la mañana y la tarde, luna en la noche --}}
     <x-slot:encabezado>
         <header class="relative shrink-0 overflow-hidden rounded-b-[28px] text-white lg:rounded-none"
@@ -24,6 +25,13 @@
             <img src="{{ asset('images/brand/vitae-orbitas-' . $hoy['momento'] . '.svg') }}" alt=""
                 class="pointer-events-none absolute right-0 top-1/2 h-[220px] w-auto max-w-none -translate-y-1/2 lg:h-[260px]">
             <div class="relative mx-auto max-w-[1200px] px-4 pb-8 pt-5 lg:px-8 lg:pb-10 lg:pt-8">
+                <a href="{{ route('avisos.index') }}" class="absolute right-8 top-8 hidden h-11 w-11 place-items-center rounded-full bg-white/10 text-white no-underline hover:bg-white/20 lg:grid">
+                    <x-lucide-bell class="h-5 w-5" />
+                    <span class="sr-only">{{ $avisosSinLeer ? 'Avisos, ' . $avisosSinLeer . ' sin leer' : 'Avisos' }}</span>
+                    @if ($avisosSinLeer)
+                        <span class="cifra absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-loss px-1 text-[11px] font-semibold text-white" aria-hidden="true">{{ $avisosSinLeer }}</span>
+                    @endif
+                </a>
                 <p class="m-0 hidden text-[13px] text-[#98A3B8] lg:block">Vitae <span class="px-1">›</span> <strong class="text-[#F0BC55]">Hoy</strong></p>
                 <p class="m-0 font-mano text-[27px] leading-none text-[#F0BC55] lg:mt-2 lg:text-[30px]">{{ $hoy['saludo'] }}, {{ $hoy['nombre'] }}</p>
                 <h1 class="m-0 mt-1.5 font-titulo text-[36px] leading-none text-white lg:text-[46px]">{{ $hoy['fechaTexto'] }}</h1>

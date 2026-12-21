@@ -19,6 +19,12 @@ class Kernel extends ConsoleKernel
             ->name('vitae:finanzas-diario')
             ->everyFiveMinutes()
             ->withoutOverlapping();
+
+        // Notificaciones: el resumen de la mañana y el recordatorio de la rutina, a la hora de cada usuario
+        $schedule->call(fn () => Artisan::call('vitae:avisos'))
+            ->name('vitae:avisos')
+            ->everyFiveMinutes()
+            ->withoutOverlapping();
     }
 
     /**
