@@ -4,14 +4,17 @@ namespace Modules\Finanzas\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use App\Services\UserClock;
+use App\Support\Dinero;
+use Carbon\CarbonImmutable;
 use Modules\Finanzas\Entities\Account;
-use Modules\Finanzas\Entities\TermDeposit;
 use Modules\Finanzas\Entities\AccountPocket;
+use Modules\Finanzas\Entities\TermDeposit;
 use Modules\Finanzas\Entities\Transaction;
 use Modules\Finanzas\Services\Apartados;
 use Modules\Finanzas\Services\Cuentas;
 use Modules\Finanzas\Services\MoneySummary;
 use Modules\Finanzas\Services\NetWorth;
+use Modules\Finanzas\Services\Presupuesto;
 use Modules\Finanzas\Services\TermDeposits;
 
 /**
@@ -26,7 +29,7 @@ class NetWorthController extends Controller
         'brokerage' => '#5B4B8A', 'credit_card' => '#8E4450', 'loan' => '#7A4A2E',
     ];
 
-    public function index(NetWorth $patrimonio, TermDeposits $plazos, Cuentas $cuentas, MoneySummary $resumen, UserClock $reloj)
+    public function index(NetWorth $patrimonio, TermDeposits $plazos, Cuentas $cuentas, MoneySummary $resumen, UserClock $reloj, Presupuesto $presupuesto)
     {
         $plazos->refrescarEstados();
         $hoy = $reloj->today();
@@ -50,6 +53,7 @@ class NetWorthController extends Controller
             'porCobrar' => $inversiones->filter(fn ($i) => $i['mensual']['porCobrar'] ?? false)->values()->all(),
             'vencimientos' => $inversiones->where('estado', 'active')->take(5)->values()->all(),
             'resumen' => $resumen->mes($hoy),
+            'presupuesto' => $presupuesto->actual(),
             'hayCuentas' => $activas->isNotEmpty(),
             'pila' => $this->pila($activas, $t, $cuentas),
             'ocultas' => $activas->where('hidden_in_summary', true)->count(),
@@ -72,14 +76,14 @@ class NetWorthController extends Controller
         $hoy = app(UserClock::class)->today();
 
         return $activas->where('hidden_in_summary', false)->sortBy([['position', 'asc'], ['name', 'asc']])->values()
-            ->map(function (Account $c) use ($valores, $apartado, $cuentas, $hoy) {
+            ->map(function (Account $c) use ($valores, $apartado, $cuentas) {
                 $valor = (int) ($valores[$c->id]['valor'] ?? $c->balance_cents);
                 $ap = in_array($c->kind, Apartados::TIPOS, true) ? (int) ($apartado[$c->id] ?? 0) : 0;
                 $pie = $c->institution ?: $c->kindLabel();
                 if ($c->kind === 'credit_card') {
                     $t = $cuentas->tarjeta($c);
                     if ($t['pago'] && $t['deuda'] > 0) {
-                        $pie = 'Paga antes del '.\Carbon\CarbonImmutable::parse($t['pago'])->locale('es_MX')->isoFormat('D [de] MMMM');
+                        $pie = 'Paga antes del '.CarbonImmutable::parse($t['pago'])->locale('es_MX')->isoFormat('D [de] MMMM');
                     }
                 }
 
@@ -92,7 +96,7 @@ class NetWorthController extends Controller
                     'apartado' => $ap,
                     'disponible' => $valor - $ap,
                     'rotulo' => $c->isDebt() ? 'Debes' : ($ap ? 'Disponible' : 'Saldo'),
-                    'pie' => $ap ? 'Saldo '.\App\Support\Dinero::formato($valor).', '.\App\Support\Dinero::formato($ap).' apartados' : $pie,
+                    'pie' => $ap ? 'Saldo '.Dinero::formato($valor).', '.Dinero::formato($ap).' apartados' : $pie,
                 ];
             })->all();
     }

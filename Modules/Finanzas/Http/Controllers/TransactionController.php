@@ -2,15 +2,16 @@
 
 namespace Modules\Finanzas\Http\Controllers;
 
-use Modules\Finanzas\Services\Apartados;
 use App\Http\Controllers\Controller;
 use App\Services\UserClock;
 use Illuminate\Http\Request;
 use Modules\Finanzas\Entities\Transaction;
 use Modules\Finanzas\Http\Requests\GuardarMovimientoRequest;
+use Modules\Finanzas\Services\Apartados;
 use Modules\Finanzas\Services\Cuentas;
 use Modules\Finanzas\Services\Ledger;
 use Modules\Finanzas\Services\MoneySummary;
+use Modules\Finanzas\Services\Presupuesto;
 
 /** Movimientos: todos los del mes con su resumen por categoría, y gastos e ingresos (crear, editar, borrar). */
 class TransactionController extends Controller
@@ -57,7 +58,11 @@ class TransactionController extends Controller
             ? $this->ledger->gasto($cuenta, $request->centavos(), $request->categoria(), $request->input('occurred_on'), $request->nota())
             : $this->ledger->ingreso($cuenta, $request->centavos(), $request->categoria(), $request->input('occurred_on'), $request->nota());
 
-        return $this->respuesta($request, $movimiento, $movimiento->type === 'expense' ? 'Gasto guardado.' : 'Ingreso guardado.', 201);
+        $mensaje = $movimiento->type === 'expense'
+            ? trim('Gasto guardado. '.app(Presupuesto::class)->avisoTrasGasto($movimiento->category_id, $movimiento->occurred_on->toDateString()))
+            : 'Ingreso guardado.';
+
+        return $this->respuesta($request, $movimiento, $mensaje, 201);
     }
 
     public function update(GuardarMovimientoRequest $request, Transaction $transaction)

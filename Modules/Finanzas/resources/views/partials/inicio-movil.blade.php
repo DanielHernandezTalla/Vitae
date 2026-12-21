@@ -126,6 +126,27 @@
         @endif
     </section>
 
+    {{-- Presupuesto: lo que queda hasta fin de mes y en qué cuidarse --}}
+    <ul class="v-lista v-lista-teja mt-3">
+        <li>
+            <a href="{{ route('finanzas.presupuesto') }}" class="v-fila min-h-[60px]">
+                <span class="v-teja bg-[#B9731F]"><x-lucide-chart-pie class="h-[18px] w-[18px]" /></span>
+                <span class="min-w-0 flex-1">
+                    <span class="block">Presupuesto</span>
+                    @if ($presupuesto['items'])
+                        <span class="v-secundario block truncate">Te quedan <x-money :cents="$presupuesto['quedaMes']" /> hasta fin de mes</span>
+                        @if ($presupuesto['nota'])
+                            <span class="v-secundario block truncate {{ $presupuesto['notaPasado'] ? '!text-loss' : '!text-[#8F5A12] dark:!text-[#E9B36C]' }}">{{ $presupuesto['nota'] }}</span>
+                        @endif
+                    @else
+                        <span class="v-secundario block truncate">Dale un monto a cada categoría</span>
+                    @endif
+                </span>
+                <x-lucide-chevron-right class="h-4 w-4 shrink-0 text-muted" />
+            </a>
+        </li>
+    </ul>
+
     {{-- Últimos movimientos --}}
     @if (count($recientes))
         <div class="v-seccion">

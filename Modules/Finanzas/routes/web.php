@@ -8,6 +8,7 @@ use Modules\Finanzas\Http\Controllers\CapturaController;
 use Modules\Finanzas\Http\Controllers\CategoryController;
 use Modules\Finanzas\Http\Controllers\NetWorthController;
 use Modules\Finanzas\Http\Controllers\PortfolioController;
+use Modules\Finanzas\Http\Controllers\PresupuestoController;
 use Modules\Finanzas\Http\Controllers\TermDepositController;
 use Modules\Finanzas\Http\Controllers\TransactionController;
 use Modules\Finanzas\Http\Controllers\TransferController;
@@ -46,6 +47,12 @@ Route::prefix('finanzas')->middleware(['auth', 'verified', 'can:finanzas'])->nam
     Route::put('/transferencias/{group}', [TransferController::class, 'update'])->name('transferencias.update');
     Route::delete('/transferencias/{group}', [TransferController::class, 'destroy'])->name('transferencias.destroy');
     Route::post('/transferencias/{group}/restaurar', [TransferController::class, 'restore'])->name('transferencias.restaurar');
+
+    // Presupuesto por categoría (semana, quincena o mes) y su historial
+    Route::get('/presupuesto', [PresupuestoController::class, 'index'])->name('presupuesto');
+    Route::get('/presupuesto/historial', [PresupuestoController::class, 'historial'])->name('presupuesto.historial');
+    Route::put('/presupuesto/{category}', [PresupuestoController::class, 'update'])->whereNumber('category')->name('presupuesto.update');
+    Route::delete('/presupuesto/{category}', [PresupuestoController::class, 'destroy'])->whereNumber('category')->name('presupuesto.destroy');
 
     // Tasas de las cuentas a la vista
     Route::post('/cuentas/{account}/tasas', [AccountRateController::class, 'store'])->whereNumber('account')->name('cuentas.tasas');

@@ -695,7 +695,13 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
   (siguen contando en el patrimonio). "Cuadrar" es la conciliación que ya existe; no puede dejar menos de lo apartado.
 - **Semana:** mapa de los 7 días con bloques por hora y color de etiqueta, horas por etiqueta, agenda del día para marcar
   lo hecho, pendientes de ese día y notas de la semana.
-- **Presupuesto:** un monto mensual por categoría de gasto; avisa al 85 % y al pasarse.
+- **Presupuesto:** un monto por categoría de gasto, cada una con su periodo (semana, quincena o mes) que se reinicia
+  solo; avisa al 85 % y al pasarse. Historial por mes: presupuestado contra gastado, si se cumplió, y por categoría cuántas
+  semanas o quincenas se cumplieron.
+- **Ingresos y reparto:** cada ingreso (nómina, comisiones…) dice cada cuánto llega, a qué cuenta entra y cómo se reparte:
+  destinos a cuentas (transferencia), apartados o deudas (abono), por cantidad fija o porcentaje de lo que entra. Al
+  anotar el ingreso se propone el reparto y **nada se mueve hasta que el usuario lo aprueba** (puede quitar destinos esa
+  vez); "Ahora no" lo deja en Por repartir.
 - **Gastos fijos:** se repiten cada mes (u otro periodo) y los confirma el usuario; nunca se registran solos.
 - **Tareas que se repiten:** al completar una se crea la siguiente.
 - **Metas personales:** con pasos y avance; pueden ligarse a un apartado.
@@ -724,7 +730,9 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
 
 **Fase R4 — Presupuesto y lo que se repite**
 
-- [ ] Presupuesto por categoría con aviso al 85 %
+- [x] Presupuesto por categoría con periodo (semana, quincena o mes) y aviso al 85 %
+- [x] Historial del presupuesto: presupuestado contra gastado por mes y por categoría
+- [ ] Ingresos con su reparto (cantidad o porcentaje) y aprobación en pantalla
 - [ ] Gastos fijos: calendario del mes y confirmar el pago
 - [ ] Tareas que se repiten
 

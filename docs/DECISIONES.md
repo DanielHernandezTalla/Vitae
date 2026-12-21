@@ -202,3 +202,11 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   (claro aunque el celular estuviera en oscuro). Ahora `barraDelSistema` en `resources/brand/apps.json` quita
   `theme_color` del manifest para que siga el tema del celular; la barra de estado la da la meta `theme-color` de cada
   página. El cambio llega cuando Chrome actualiza la app instalada (hasta un día) o al reinstalarla.
+- **Presupuesto por categoría (R4):** cada categoría de gasto tiene su periodo (semana de lunes a domingo, quincena del
+  1 al 15 y del 16 a fin de mes, o mes). Un cambio vale desde el inicio del periodo de hoy: crea una fila en
+  `category_budgets` (y borra las que empezaban después), así el historial compara cada periodo con el monto que tenía.
+  Un periodo que un cambio corta lleva la parte proporcional de sus días. Quitarlo es una fila con 0. Cada semana o
+  quincena cuenta en el mes en que empieza. Lo gastado son solo movimientos de tipo gasto (sin transferencias). "Te
+  quedan hasta fin de mes" suma lo que falta de cada periodo actual más los periodos que faltan del mes (las semanas en
+  proporción a sus días). El aviso al 85 % y al pasarse va en el mensaje de "Gasto guardado". Para agregar un
+  presupuesto se elige una categoría de gasto que ya existe; las categorías se siguen creando en Ajustes.
