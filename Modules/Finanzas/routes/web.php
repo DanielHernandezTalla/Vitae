@@ -6,6 +6,7 @@ use Modules\Finanzas\Http\Controllers\AccountPocketController;
 use Modules\Finanzas\Http\Controllers\AccountRateController;
 use Modules\Finanzas\Http\Controllers\CapturaController;
 use Modules\Finanzas\Http\Controllers\CategoryController;
+use Modules\Finanzas\Http\Controllers\IngresoController;
 use Modules\Finanzas\Http\Controllers\NetWorthController;
 use Modules\Finanzas\Http\Controllers\PortfolioController;
 use Modules\Finanzas\Http\Controllers\PresupuestoController;
@@ -53,6 +54,17 @@ Route::prefix('finanzas')->middleware(['auth', 'verified', 'can:finanzas'])->nam
     Route::get('/presupuesto/historial', [PresupuestoController::class, 'historial'])->name('presupuesto.historial');
     Route::put('/presupuesto/{category}', [PresupuestoController::class, 'update'])->whereNumber('category')->name('presupuesto.update');
     Route::delete('/presupuesto/{category}', [PresupuestoController::class, 'destroy'])->whereNumber('category')->name('presupuesto.destroy');
+
+    // Ingresos: fuentes, su reparto (porcentaje o cantidad hacia cuentas o apartados) y aprobarlo
+    Route::get('/ingresos', [IngresoController::class, 'index'])->name('ingresos');
+    Route::post('/ingresos', [IngresoController::class, 'store'])->name('ingresos.store');
+    Route::get('/ingresos/{source}', [IngresoController::class, 'show'])->whereNumber('source')->name('ingresos.show');
+    Route::put('/ingresos/{source}', [IngresoController::class, 'update'])->whereNumber('source')->name('ingresos.update');
+    Route::delete('/ingresos/{source}', [IngresoController::class, 'destroy'])->whereNumber('source')->name('ingresos.destroy');
+    Route::post('/ingresos/{source}/reglas', [IngresoController::class, 'storeRule'])->whereNumber('source')->name('ingresos.reglas.store');
+    Route::put('/ingresos/reglas/{rule}', [IngresoController::class, 'updateRule'])->whereNumber('rule')->name('ingresos.reglas.update');
+    Route::delete('/ingresos/reglas/{rule}', [IngresoController::class, 'destroyRule'])->whereNumber('rule')->name('ingresos.reglas.destroy');
+    Route::post('/ingresos/repartos/{split}/aprobar', [IngresoController::class, 'approve'])->whereNumber('split')->name('ingresos.aprobar');
 
     // Tasas de las cuentas a la vista
     Route::post('/cuentas/{account}/tasas', [AccountRateController::class, 'store'])->whereNumber('account')->name('cuentas.tasas');

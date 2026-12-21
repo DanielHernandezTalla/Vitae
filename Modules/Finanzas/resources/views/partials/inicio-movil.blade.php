@@ -145,6 +145,18 @@
                 <x-lucide-chevron-right class="h-4 w-4 shrink-0 text-muted" />
             </a>
         </li>
+        <li>
+            <a href="{{ route('finanzas.ingresos') }}" class="v-fila min-h-[60px]">
+                <span class="v-teja bg-[#2E7D5B]"><x-lucide-arrow-down-left class="h-[18px] w-[18px]" /></span>
+                <span class="min-w-0 flex-1">
+                    <span class="block">Ingresos</span>
+                    <span class="v-secundario block truncate {{ $ingresos['pendientes'] ? '!text-[#8F5A12] dark:!text-[#E9B36C]' : '' }}">
+                        {{ $ingresos['pendientes'] ? 'Por repartir: ' . implode(', ', $ingresos['pendientes']) : ($ingresos['fuentes'] ? 'Todo repartido' : 'De dónde te llega y a dónde va') }}
+                    </span>
+                </span>
+                <x-lucide-chevron-right class="h-4 w-4 shrink-0 text-muted" />
+            </a>
+        </li>
     </ul>
 
     {{-- Últimos movimientos --}}

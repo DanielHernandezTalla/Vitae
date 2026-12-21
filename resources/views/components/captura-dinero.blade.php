@@ -56,6 +56,18 @@
                         </div>
                     </div>
 
+                    {{-- Ingreso de una de tus fuentes: llena cuenta, categoría y monto, y luego propone el reparto --}}
+                    <div x-show="tipo === 'income' && !editando && catalogo.fuentes?.length">
+                        <span class="mb-1.5 block text-sm font-bold text-ink">Es de</span>
+                        <div class="flex gap-2 overflow-x-auto max-lg:-mx-5 max-lg:px-5 [scrollbar-width:none]" role="radiogroup" aria-label="De dónde viene">
+                            <template x-for="f in [...(catalogo.fuentes ?? []), { id: null, name: 'Otro' }]" :key="f.id ?? 'otro'">
+                                <button type="button" role="radio" :aria-checked="form.income_source_id === f.id" @click="elegirFuente(f)"
+                                    :class="form.income_source_id === f.id ? 'border-ink bg-ink text-canvas' : 'border-soft text-ink hover:bg-soft/50'"
+                                    class="min-h-[40px] shrink-0 whitespace-nowrap rounded-full border px-4 text-sm font-semibold transition-colors" x-text="f.name"></button>
+                            </template>
+                        </div>
+                    </div>
+
                     {{-- Cuenta(s) --}}
                     <div class="grid gap-3" :class="tipo === 'transfer' ? 'grid-cols-2' : ''">
                         <div>

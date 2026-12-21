@@ -7,6 +7,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 use Modules\Finanzas\Entities\Account;
 use Modules\Finanzas\Entities\Category;
+use Modules\Finanzas\Entities\IncomeSource;
 
 /** Gasto o ingreso (y, al editar, también un rendimiento o ajuste). Cuenta y categoría deben ser del usuario. */
 class GuardarMovimientoRequest extends FormRequest
@@ -33,6 +34,8 @@ class GuardarMovimientoRequest extends FormRequest
             ],
             'occurred_on' => ['required', 'date_format:Y-m-d'],
             'note' => ['nullable', 'string', 'max:255'],
+            // Ingreso de una de tus fuentes: se propone su reparto (Services\Reparto)
+            'income_source_id' => [$movimiento || $tipo !== 'income' ? 'prohibited' : 'nullable', 'integer', Rule::exists('income_sources', 'id')->where('user_id', $usuario)],
         ];
     }
 
@@ -58,6 +61,11 @@ class GuardarMovimientoRequest extends FormRequest
     public function categoria(): ?Category
     {
         return $this->filled('category_id') ? Category::findOrFail($this->integer('category_id')) : null;
+    }
+
+    public function fuente(): ?IncomeSource
+    {
+        return $this->filled('income_source_id') ? IncomeSource::findOrFail($this->integer('income_source_id')) : null;
     }
 
     public function centavos(): int

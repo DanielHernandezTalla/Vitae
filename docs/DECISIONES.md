@@ -210,3 +210,12 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   quedan hasta fin de mes" suma lo que falta de cada periodo actual más los periodos que faltan del mes (las semanas en
   proporción a sus días). El aviso al 85 % y al pasarse va en el mensaje de "Gasto guardado". Para agregar un
   presupuesto se elige una categoría de gasto que ya existe; las categorías se siguen creando en Ajustes.
+- **Ingresos con reparto (R4):** una fuente (Nómina, Comisiones) tiene su cuenta, su categoría de ingreso, cada cuándo
+  llega (semanal, quincenal, mensual o variable) y, opcional, cuánto llega normalmente. Su reparto son reglas de
+  porcentaje (sobre lo que entra cada vez) o cantidad fija, hacia otra cuenta (transferencia, o pago si es tarjeta o
+  crédito) o hacia un apartado; no hacia la misma cuenta donde entra (salvo un apartado suyo) ni a una inversión a plazo.
+  En la captura, "Es de" elige la fuente y llena cuenta, categoría y monto. Si tiene reglas, el ingreso queda "por
+  repartir" (`income_splits`) y se abre la hoja para aprobar en Ingresos: cada destino con su casilla; aprobar hace las
+  transferencias con la fecha de hoy (nota "Reparto de …") y luego aparta; sin casillas marcadas solo lo da por
+  repartido. "Ahora no" lo deja pendiente. No se puede repartir más de lo que entró. Borrar el ingreso lo saca de Por
+  repartir; borrar un apartado quita su regla; quitar una fuente no toca sus movimientos.

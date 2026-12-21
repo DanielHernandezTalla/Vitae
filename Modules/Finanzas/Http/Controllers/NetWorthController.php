@@ -8,6 +8,8 @@ use App\Support\Dinero;
 use Carbon\CarbonImmutable;
 use Modules\Finanzas\Entities\Account;
 use Modules\Finanzas\Entities\AccountPocket;
+use Modules\Finanzas\Entities\IncomeSource;
+use Modules\Finanzas\Entities\IncomeSplit;
 use Modules\Finanzas\Entities\TermDeposit;
 use Modules\Finanzas\Entities\Transaction;
 use Modules\Finanzas\Services\Apartados;
@@ -54,6 +56,11 @@ class NetWorthController extends Controller
             'vencimientos' => $inversiones->where('estado', 'active')->take(5)->values()->all(),
             'resumen' => $resumen->mes($hoy),
             'presupuesto' => $presupuesto->actual(),
+            'ingresos' => [
+                'pendientes' => IncomeSplit::pending()->with(['source', 'transaction'])->get()
+                    ->map(fn (IncomeSplit $s) => $s->source->name.' '.Dinero::formato((int) $s->transaction->amount_cents))->all(),
+                'fuentes' => IncomeSource::count(),
+            ],
             'hayCuentas' => $activas->isNotEmpty(),
             'pila' => $this->pila($activas, $t, $cuentas),
             'ocultas' => $activas->where('hidden_in_summary', true)->count(),

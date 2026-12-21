@@ -46,14 +46,15 @@ const aCentavos = (texto) => {
     return Math.round(parseFloat(limpio) * 100);
 };
 
-/** Guarda un aviso para mostrarlo después de recargar (con "Deshacer" opcional, que hace POST a esa URL). */
-export function avisoTrasRecargar(texto, deshacer = null) {
+/** Guarda un aviso para mostrarlo después de recargar (con "Deshacer" opcional, que hace POST a esa URL); con url, va a esa página. */
+export function avisoTrasRecargar(texto, deshacer = null, url = null) {
     try {
         window.sessionStorage.setItem(AVISO_PENDIENTE, JSON.stringify({ texto, deshacer }));
     } catch {
         // Sin almacenamiento: la recarga va sin aviso
     }
-    window.location.reload();
+    if (url) window.location.href = url;
+    else window.location.reload();
 }
 
 /** Muestra el aviso que dejó la página antes de recargar. Se llama una vez, ya iniciado Alpine. */
@@ -184,7 +185,7 @@ export function capturaDinero(urls) {
         vacio() {
             return {
                 account_id: null, to_account_id: null, amount: '', interest: '', debt_after: '', category_id: null,
-                occurred_on: this.catalogo.hoy, note: '',
+                occurred_on: this.catalogo.hoy, note: '', income_source_id: null,
             };
         },
 
@@ -232,6 +233,17 @@ export function capturaDinero(urls) {
 
             // En el celular no se abre el teclado del sistema: el monto se escribe con el propio
             if (!window.matchMedia('(max-width: 1023.98px)').matches) this.$nextTick(() => this.$refs.monto?.focus());
+        },
+
+        /** Ingreso de una fuente: su cuenta, su categoría y lo que llega normalmente (si no escribiste otro monto). */
+        elegirFuente(f) {
+            const antes = (this.catalogo.fuentes ?? []).find((x) => x.id === this.form.income_source_id);
+            this.form.income_source_id = f.id;
+            if (!f.id) return;
+            if (this.catalogo.cuentas.some((c) => c.id === f.account_id)) this.form.account_id = f.account_id;
+            if (this.categorias.some((c) => c.id === f.category_id)) this.form.category_id = f.category_id;
+            if (f.monto && (!this.form.amount || (antes && aCentavos(this.form.amount) === antes.monto))) this.form.amount = aTexto(f.monto);
+            this.error = null;
         },
 
         cambiarTipo(tipo) {
@@ -285,12 +297,17 @@ export function capturaDinero(urls) {
                     };
                     respuesta = this.editando
                         ? await api(`${this.urls.movimientos}/${this.editando.id}`, 'PUT', cuerpo)
-                        : await api(this.urls.movimientos, 'POST', { ...cuerpo, type: this.tipo });
+                        : await api(this.urls.movimientos, 'POST', {
+                            ...cuerpo, type: this.tipo, ...(this.tipo === 'income' && this.form.income_source_id ? { income_source_id: this.form.income_source_id } : {}),
+                        });
                 }
 
                 escribir(ULTIMA_CUENTA, String(this.form.account_id));
                 window.cerrarHoja('captura-dinero');
-                if (enFinanzas()) {
+                if (respuesta.repartir) {
+                    // Ingreso con reparto: se abre la hoja para aprobarlo en Ingresos
+                    avisoTrasRecargar(respuesta.mensaje, null, respuesta.repartir);
+                } else if (enFinanzas()) {
                     avisoTrasRecargar(respuesta.mensaje);
                 } else {
                     this.catalogo.cuentas = this.catalogo.cuentas.map((c) => (c.id === respuesta.cuenta?.id ? { ...c, saldo: respuesta.cuenta.saldo } : c));

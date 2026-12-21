@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\ServiceProvider;
 use Modules\Finanzas\Entities\Account;
 use Modules\Finanzas\Entities\Category;
+use Modules\Finanzas\Entities\IncomeSource;
 use Modules\Finanzas\Entities\Security;
 use Modules\Finanzas\Entities\StockTrade;
 use Modules\Finanzas\Entities\TermDeposit;
@@ -18,7 +19,7 @@ class FinanzasServiceProvider extends ServiceProvider
     {
         $this->loadViewsFrom(module_path('Finanzas', 'resources/views'), 'finanzas');
 
-        foreach ([Account::class, Transaction::class, Category::class, TermDeposit::class, Security::class, StockTrade::class] as $modelo) {
+        foreach ([Account::class, Transaction::class, Category::class, TermDeposit::class, Security::class, StockTrade::class, IncomeSource::class] as $modelo) {
             Gate::policy($modelo, DuenoPolicy::class);
         }
     }

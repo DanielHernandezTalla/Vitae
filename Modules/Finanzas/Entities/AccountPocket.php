@@ -22,6 +22,9 @@ class AccountPocket extends Model
     {
         // Sin user_id: se ven solo los de las cuentas del usuario en sesión
         static::addGlobalScope('user', fn (Builder $query) => $query->whereHas('account'));
+
+        // El reparto de un ingreso que iba a este apartado ya no tiene a dónde ir (sin cascada: SQL Server solo admite una)
+        static::deleting(fn (AccountPocket $apartado) => IncomeRule::where('to_pocket_id', $apartado->id)->delete());
     }
 
     public function account(): BelongsTo

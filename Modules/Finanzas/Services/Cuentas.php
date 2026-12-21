@@ -7,6 +7,7 @@ use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Modules\Finanzas\Entities\Account;
 use Modules\Finanzas\Entities\Category;
+use Modules\Finanzas\Entities\IncomeSource;
 use Modules\Finanzas\Entities\Transaction;
 
 /**
@@ -130,6 +131,10 @@ class Cuentas
             ])->all(),
             'categorias' => Category::active()->orderBy('type')->orderBy('position')->orderBy('name')->get()
                 ->map(fn (Category $c) => ['id' => $c->id, 'type' => $c->type, 'name' => $c->name, 'icon' => $c->icon, 'color' => $c->color])
+                ->all(),
+            // Fuentes de ingreso: al elegir una se llenan la cuenta, la categoría y el monto de siempre
+            'fuentes' => IncomeSource::orderBy('position')->orderBy('name')->get()
+                ->map(fn (IncomeSource $f) => ['id' => $f->id, 'name' => $f->name, 'account_id' => $f->account_id, 'category_id' => $f->category_id, 'monto' => $f->amount_cents])
                 ->all(),
             'hoy' => $this->reloj->todayString(),
         ];

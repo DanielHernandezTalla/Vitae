@@ -12,6 +12,7 @@ use Modules\Finanzas\Services\Cuentas;
 use Modules\Finanzas\Services\Ledger;
 use Modules\Finanzas\Services\MoneySummary;
 use Modules\Finanzas\Services\Presupuesto;
+use Modules\Finanzas\Services\Reparto;
 
 /** Movimientos: todos los del mes con su resumen por categoría, y gastos e ingresos (crear, editar, borrar). */
 class TransactionController extends Controller
@@ -62,7 +63,17 @@ class TransactionController extends Controller
             ? trim('Gasto guardado. '.app(Presupuesto::class)->avisoTrasGasto($movimiento->category_id, $movimiento->occurred_on->toDateString()))
             : 'Ingreso guardado.';
 
-        return $this->respuesta($request, $movimiento, $mensaje, 201);
+        // Ingreso de una fuente con reparto: queda por repartir y se abre la hoja para aprobarlo
+        $reparto = ($fuente = $request->fuente()) ? app(Reparto::class)->registrar($movimiento, $fuente) : null;
+        if ($reparto?->status === 'pending') {
+            $mensaje = 'Ingreso guardado. Revisa a dónde va cada parte.';
+            $repartir = route('finanzas.ingresos', ['repartir' => $reparto->id]);
+            if (! $request->wantsJson()) {
+                return redirect($repartir)->with('success', $mensaje);
+            }
+        }
+
+        return $this->respuesta($request, $movimiento, $mensaje, 201, $repartir ?? null);
     }
 
     public function update(GuardarMovimientoRequest $request, Transaction $transaction)
@@ -96,7 +107,7 @@ class TransactionController extends Controller
             : back()->with('success', 'Movimiento recuperado.');
     }
 
-    private function respuesta(Request $request, Transaction $movimiento, string $mensaje, int $estado = 200)
+    private function respuesta(Request $request, Transaction $movimiento, string $mensaje, int $estado = 200, ?string $repartir = null)
     {
         $movimiento->load(['account', 'category']);
 
@@ -105,6 +116,7 @@ class TransactionController extends Controller
                 'movimiento' => $this->cuentas->movimiento($movimiento),
                 'cuenta' => $this->cuentas->json($movimiento->account->fresh()),
                 'mensaje' => $mensaje,
+                'repartir' => $repartir,
             ], $estado)
             : redirect()->route('finanzas.cuentas.show', $movimiento->account_id)->with('success', $mensaje);
     }

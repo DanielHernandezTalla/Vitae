@@ -732,7 +732,7 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
 
 - [x] Presupuesto por categoría con periodo (semana, quincena o mes) y aviso al 85 %
 - [x] Historial del presupuesto: presupuestado contra gastado por mes y por categoría
-- [ ] Ingresos con su reparto (cantidad o porcentaje) y aprobación en pantalla
+- [x] Ingresos con su reparto (cantidad o porcentaje) y aprobación en pantalla
 - [ ] Gastos fijos: calendario del mes y confirmar el pago
 - [ ] Tareas que se repiten
 
