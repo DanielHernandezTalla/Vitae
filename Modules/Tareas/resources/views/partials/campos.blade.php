@@ -41,10 +41,10 @@
     <div>
         <button type="button" @click="{{ $m }}.priority = {{ $m }}.priority ? 0 : 1" :aria-pressed="!!{{ $m }}.priority"
             class="flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-3.5 text-left text-[15px] font-semibold"
-            :class="{{ $m }}.priority ? 'border-gold bg-gold/15 text-ink' : 'border-soft text-ink hover:bg-soft/40'">
-            <x-lucide-flag class="h-5 w-5" ::class="{{ $m }}.priority ? 'text-[#B07A16]' : 'text-muted'" />
+            :class="{{ $m }}.priority ? 'border-boton bg-boton text-white' : 'border-transparent bg-soft text-ink'">
+            <x-lucide-flag class="h-5 w-5" ::class="{{ $m }}.priority ? 'text-white' : 'text-muted'" />
             Prioridad alta
-            <span class="ml-auto text-sm font-bold" :class="{{ $m }}.priority ? 'text-ink' : 'text-muted'" x-text="{{ $m }}.priority ? 'Sí' : 'No'"></span>
+            <span class="ml-auto text-sm font-bold" :class="{{ $m }}.priority ? 'text-white' : 'text-muted'" x-text="{{ $m }}.priority ? 'Sí' : 'No'"></span>
         </button>
         <input type="hidden" name="priority" :value="{{ $m }}.priority ? 1 : 0">
     </div>

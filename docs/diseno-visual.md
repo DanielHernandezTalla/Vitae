@@ -198,6 +198,12 @@ piezas que el Diseño móvil (abajo), sin cortes por media query.
   `.v-btn-principal`; las demás `.v-btn-secundario`) y la campana como botón redondo.
 - **Contenido:** fondo liso `canvas`, ancho máximo 1080 px, márgenes de 40 px. Tarjetas de 20 px de radio.
 - **Hojas:** ventana centrada de 480 px, radio 22 px, título de 20 px y botón cerrar redondo.
+- **Pantallas (fase E2), una sola vista para los dos tamaños:** Hoy en dos columnas (izquierda Rutina con todos sus
+  pasos y Pendientes completos; derecha Lo que sigue, Ánimo con las cinco caritas y Dinero con Patrimonio neto). Tareas y
+  Rutina con las listas agrupadas del celular; Tareas lleva el panel de detalle a la derecha desde 1280 px y, entre 1024 y
+  1280, abre la misma hoja como ventana. Rutina en cuadrícula de 2 × 2. Mi semana: el mapa de los 7 días en grande a la
+  izquierda (22 px por hora, con el nombre de cada actividad) y la agenda del día a la derecha. Diario: editor a la
+  izquierda, tira de 28 días y entradas a la derecha.
 
 ## Diseño móvil
 

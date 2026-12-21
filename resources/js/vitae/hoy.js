@@ -16,8 +16,11 @@ export function hoyApp({ datos, rutas }) {
         agregando: false,
         animoAbierto: false,
         cargadoEn: Date.now(),
+        // Computadora (lg+): Pendientes muestra la lista completa en vez de los primeros 3
+        escritorio: window.matchMedia('(min-width: 1024px)').matches,
 
         init() {
+            window.matchMedia('(min-width: 1024px)').addEventListener('change', (e) => { this.escritorio = e.matches; });
             document.addEventListener('visibilitychange', () => {
                 if (document.visibilityState === 'visible' && Date.now() - this.cargadoEn > REFRESCAR_CADA) this.refrescar();
             });

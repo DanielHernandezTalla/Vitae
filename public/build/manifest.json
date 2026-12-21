@@ -202,7 +202,7 @@
     "src": "public/images/cochitox.jpg"
   },
   "resources/css/app.css": {
-    "file": "assets/app-1c95d8c5.css",
+    "file": "assets/app-e998e012.css",
     "isEntry": true,
     "src": "resources/css/app.css"
   },
@@ -240,7 +240,7 @@
     "src": "resources/js/apexcharts.js"
   },
   "resources/js/app.js": {
-    "file": "assets/app-582c0337.js",
+    "file": "assets/app-6781cd35.js",
     "imports": [
       "_huella-0655346a.js"
     ],

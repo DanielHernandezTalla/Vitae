@@ -778,9 +778,9 @@ pesos de letra hasta 600. Las hojas se abren como ventana al centro.
 
 **Fase E2 — Hoy, Plan y Diario**
 
-- [ ] Hoy en dos columnas con las piezas del celular (una sola vista)
-- [ ] Rutina y Tareas: lista a la izquierda y detalle a la derecha, sin apretarse a 1024 px
-- [ ] Semana con el mapa grande, Metas y Diario
+- [x] Hoy en dos columnas con las piezas del celular (una sola vista)
+- [x] Rutina y Tareas: lista a la izquierda y detalle a la derecha, sin apretarse a 1024 px
+- [x] Semana con el mapa grande, Metas y Diario
 
 **Fase E3 — Finanzas**
 

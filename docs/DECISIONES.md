@@ -256,3 +256,11 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   la barra: siguen en el buscador Ctrl K. Ajustes y Avisos no llevan "Regresar" en computadora porque la barra lateral ya
   lleva a Hoy. `x-casilla` es azul también en computadora y el aviso (toast) pasa a gris oscuro con la acción en azul (en
   el celular también). Las pantallas conservan su acomodo y algunos detalles dorados; eso se ajusta en las fases E2 y E3.
+- **Computadora v1.2 (fase E2):** Hoy, Tareas, Rutina, Mi semana y Diario usan una sola vista para celular y
+  computadora: los parciales `hoy-movil` y `semana::partials.movil` pasan a `hoy-bloques` y `semana-bloques`, y se
+  borran la cuadrícula de escritorio de Mi semana (filas × 7 días) y el título viejo de Hoy (`hoy-titulo`). Mi semana en
+  computadora ya no muestra las filas de la hoja como tabla: muestra el mismo mapa del celular, más alto (22 px por hora)
+  y con el nombre en cada bloque; las filas se siguen editando en Semana tipo. El panel de detalle de Tareas solo
+  aparece desde 1280 px para no apretar los títulos a 1024; antes se abre la hoja de edición como ventana. Los botones
+  elegidos de las hojas (bloque y días de Rutina, Hecha de Mi semana, Prioridad alta de Tareas) pasan del dorado al
+  azul; el dorado queda solo en la barra de avance de la rutina. `x-mood-picker` (solo lo usa Diario) pierde el borde.

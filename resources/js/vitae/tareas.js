@@ -173,7 +173,8 @@ export function tareasApp({ tareas, hoy, manana, base, abrirNueva = false }) {
         seleccionar(t) {
             if (this.desliz.activo) return;
             this.sel = { ...t, notes: t.notes ?? '', repeat: t.repeat ?? '' };
-            if (!window.matchMedia('(min-width: 1024px)').matches) window.abrirHoja('editar-tarea');
+            // El panel de detalle solo existe en computadora ancha (xl); antes, la hoja de edición
+            if (!window.matchMedia('(min-width: 1280px)').matches) window.abrirHoja('editar-tarea');
         },
 
         cerrarEdicion() {

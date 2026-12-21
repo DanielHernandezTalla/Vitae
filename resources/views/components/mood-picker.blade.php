@@ -15,8 +15,8 @@
 <div {{ $attributes->merge(['class' => 'grid grid-cols-5 gap-2']) }} role="group" aria-label="Estado de ánimo">
     @foreach ($animos as $n => [$nombre, $color])
         <button type="button" @click="elegirAnimo({{ $n }})" :aria-pressed="mood === {{ $n }}" title="{{ $nombre }}"
-            class="flex flex-col items-center gap-1 rounded-2xl border px-1 py-2 transition-all duration-150 {{ $tam === 'chico' ? 'min-h-[52px]' : 'min-h-[68px]' }}"
-            :class="mood === {{ $n }} ? 'scale-[1.03] border-transparent' : 'border-soft hover:bg-soft/40'"
+            class="flex flex-col items-center gap-1 rounded-2xl px-1 py-2 transition-all duration-150 {{ $tam === 'chico' ? 'min-h-[52px]' : 'min-h-[68px]' }}"
+            :class="mood === {{ $n }} ? '' : 'bg-soft/60 hover:bg-soft'"
             :style="mood === {{ $n }} ? 'background: {{ $color }}26; box-shadow: inset 0 0 0 2px {{ $color }}' : ''">
             <svg viewBox="0 0 24 24" class="{{ $tam === 'chico' ? 'h-6 w-6' : 'h-8 w-8' }}" aria-hidden="true">
                 <circle cx="12" cy="12" r="10" fill="{{ $color }}" :fill-opacity="mood === null || mood === {{ $n }} ? 1 : .45" />
@@ -24,7 +24,7 @@
                 <circle cx="15" cy="10" r="1.2" fill="#1E2A44" />
                 <path d="{{ $bocas[$n] }}" fill="none" stroke="#1E2A44" stroke-width="1.6" stroke-linecap="round" />
             </svg>
-            <span class="text-[11px] font-bold leading-tight text-ink {{ $tam === 'chico' ? 'sr-only' : '' }}">{{ $nombre }}</span>
+            <span class="text-xs leading-tight text-muted {{ $tam === 'chico' ? 'sr-only' : '' }}">{{ $nombre }}</span>
         </button>
     @endforeach
 </div>

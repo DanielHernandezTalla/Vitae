@@ -16,7 +16,10 @@ export function horario(inicio, fin) {
     return '';
 }
 
+// Alto de una hora en el mapa: 9 px en el celular, 22 px en computadora (mapa grande con el nombre en cada bloque)
 const PX_HORA = 9;
+const PX_HORA_ESCRITORIO = 22;
+const consultaEscritorio = window.matchMedia('(min-width: 1024px)');
 const minutos = (h) => (h ? Number(h.slice(0, 2)) * 60 + Number(h.slice(3, 5)) : 0);
 /** 600 → "10 horas"; 70 → "1 h 10 min" */
 function duracion(m) {
@@ -59,6 +62,10 @@ export function semanaApp(d) {
         avance: d.avance,
         hora: d.hora,
         rango: d.rango,
+        escritorio: consultaEscritorio.matches,
+        init() {
+            consultaEscritorio.addEventListener('change', (e) => { this.escritorio = e.matches; });
+        },
         tareas: d.tareas,
         animo: d.animo,
         base: d.base,
@@ -88,20 +95,20 @@ export function semanaApp(d) {
                 || (a.position - b.position) || (a.id - b.id));
         },
 
-        // ---------- Celular: mapa de la semana ----------
+        // ---------- Mapa de la semana ----------
 
         /** Rango de horas del mapa: de las 5 a las 23, o más si alguna actividad se sale. */
         get mapa() {
             const conHora = this.entradas.filter((e) => e.start_time);
             const desde = Math.min(5, ...conHora.map((e) => minutos(e.start_time) / 60).map(Math.floor));
             const hasta = Math.max(23, ...conHora.map((e) => minutos(e.end_time ?? e.start_time) / 60).map(Math.ceil));
-            const px = PX_HORA;
+            const px = this.escritorio ? PX_HORA_ESCRITORIO : PX_HORA;
             const y = (m) => Math.round((m / 60 - desde) * px);
             const ahora = minutos(this.hora);
             return {
                 desde, px, y,
                 alto: (hasta - desde) * px,
-                eje: [6, 12, 18].filter((h) => h > desde && h < hasta).map((h) => ({ hora: h, y: (h - desde) * px })),
+                eje: (this.escritorio ? [6, 8, 10, 12, 14, 16, 18, 20, 22] : [6, 12, 18]).filter((h) => h > desde && h < hasta).map((h) => ({ hora: h, y: (h - desde) * px })),
                 ahora: ahora / 60 >= desde && ahora / 60 <= hasta ? y(ahora) : null,
             };
         },
@@ -111,7 +118,7 @@ export function semanaApp(d) {
             return this.entradas.filter((e) => e.date === fecha && e.start_time && e.status !== 'skipped').map((e) => {
                 const ini = minutos(e.start_time);
                 const fin = e.end_time ? minutos(e.end_time) : ini + 30;
-                return { id: e.id, y: y(ini), alto: Math.max(6, Math.round((fin - ini) / 60 * px) - 1), color: this.colorDe(e.tag_id), luz: e.status === 'done' || fecha < this.hoy ? 0.4 : 1 };
+                return { id: e.id, titulo: e.title, y: y(ini), alto: Math.max(6, Math.round((fin - ini) / 60 * px) - 1), color: this.colorDe(e.tag_id), luz: e.status === 'done' || fecha < this.hoy ? 0.4 : 1 };
             });
         },
 

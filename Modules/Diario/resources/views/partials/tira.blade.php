@@ -5,8 +5,8 @@
 <div class="grid grid-cols-7 gap-1.5">
     <template x-for="t in tira" :key="t.fecha">
         <a :href="`{{ url('/diario') }}/${t.fecha}`" :title="`${t.fecha}: ${nombreDe(t.mood)}${t.escrita ? ', con texto' : ''}`"
-            class="relative flex aspect-square items-center justify-center rounded-lg text-[11px] font-bold no-underline transition-transform hover:scale-105"
-            :class="[t.mood ? 'text-[#1E2A44]' : 'bg-soft/60 text-muted', t.fecha === fecha && 'ring-2 ring-ink ring-offset-2 ring-offset-surface']"
+            class="cifra relative flex aspect-square items-center justify-center rounded-lg text-[11px] font-medium no-underline transition-transform hover:scale-105"
+            :class="[t.mood ? 'text-[#1E2A44]' : 'bg-soft text-muted', t.fecha === fecha && 'ring-2 ring-azul ring-offset-2 ring-offset-surface']"
             :style="t.mood ? `background: ${colorDe(t.mood)}` : ''">
             <span x-text="t.numero"></span>
             <span x-show="t.escrita" class="absolute bottom-1 h-1 w-1 rounded-full" :class="t.mood ? 'bg-[#1E2A44]/70' : 'bg-muted'"></span>
