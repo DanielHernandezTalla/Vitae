@@ -167,7 +167,14 @@
                                         <span class="cifra block text-lg font-bold" :class="finanzas.neto < 0 ? 'text-loss' : 'text-ink'" x-text="dinero(finanzas.neto)"></span>
                                     </div>
                                 </div>
-                                <ul class="m-0 list-none space-y-1 p-0" x-show="finanzas.porLiquidar.length || finanzas.porCobrar.length || finanzas.pagos.length">
+                                <ul class="m-0 list-none space-y-1 p-0" x-show="finanzas.porLiquidar.length || finanzas.porCobrar.length || finanzas.pagos.length || finanzas.fijos?.length">
+                                    <template x-for="f in finanzas.fijos ?? []" :key="'f' + f.id">
+                                        <li><a href="{{ Route::has('finanzas.fijos') ? route('finanzas.fijos') : '#' }}" class="flex min-h-[44px] items-center gap-2 rounded-xl px-2 no-underline hover:bg-soft/50">
+                                            <x-lucide-repeat class="h-4 w-4 shrink-0" ::class="f.atrasado ? 'text-loss' : 'text-muted'" />
+                                            <span class="min-w-0 flex-1 truncate text-sm text-ink"><strong x-text="f.nombre"></strong> · <span x-text="f.cuando.toLowerCase()" :class="f.atrasado && 'font-bold text-loss'"></span></span>
+                                            <span class="cifra text-sm font-bold text-ink" x-text="dinero(f.monto)"></span>
+                                        </a></li>
+                                    </template>
                                     <template x-for="i in finanzas.porLiquidar" :key="'l' + i.id">
                                         <li><a :href="`{{ url('/finanzas/plazos') }}/${i.id}`" class="flex min-h-[44px] items-center gap-2 rounded-xl px-2 no-underline hover:bg-soft/50">
                                             <x-lucide-calendar-check class="h-4 w-4 shrink-0 text-gold" />

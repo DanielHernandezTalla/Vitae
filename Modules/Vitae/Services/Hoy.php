@@ -9,6 +9,7 @@ use Modules\Diario\Services\Journal;
 use Modules\Finanzas\Entities\Account;
 use Modules\Finanzas\Entities\TermDeposit;
 use Modules\Finanzas\Services\Cuentas;
+use Modules\Finanzas\Services\GastosFijos;
 use Modules\Finanzas\Services\MoneySummary;
 use Modules\Finanzas\Services\NetWorth;
 use Modules\Finanzas\Services\TermDeposits;
@@ -146,7 +147,7 @@ class Hoy
         ];
     }
 
-    /** Gastado hoy, patrimonio neto, inversiones por liquidar o por cobrar y pagos de tarjeta de los próximos 10 días. */
+    /** Gastado hoy, patrimonio neto, inversiones por liquidar o por cobrar, pagos de tarjeta de los próximos 10 días y gastos fijos que tocan. */
     public function finanzas(): array
     {
         $cuentas = app(Cuentas::class);
@@ -174,6 +175,10 @@ class Hoy
             'porCobrar' => $inversiones->filter(fn ($i) => $i['mensual']['porCobrar'] ?? false)
                 ->map(fn ($i) => ['id' => $i['id'], 'nombre' => $i['nombre'], 'capital' => $i['capital']])->values()->all(),
             'pagos' => $pagos,
+            // Gastos fijos atrasados, de hoy o de mañana (se confirman en Finanzas › Gastos fijos)
+            'fijos' => collect(app(GastosFijos::class)->mes()['items'])->where('estado', 'toca')
+                ->map(fn ($f) => ['id' => $f['id'], 'nombre' => $f['nombre'], 'monto' => $f['monto'], 'cuando' => $f['cuando'], 'atrasado' => $f['atrasado']])
+                ->values()->all(),
         ];
     }
 }

@@ -192,6 +192,19 @@
                         </a>
                     </li>
                 </template>
+                <template x-for="f in finanzas.fijos ?? []" :key="'f' + f.id">
+                    <li>
+                        <a class="v-fila" href="{{ Route::has('finanzas.fijos') ? route('finanzas.fijos') : '#' }}">
+                            <span class="v-teja bg-[#5D6472]"><x-lucide-repeat class="h-[19px] w-[19px]" /></span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block truncate" x-text="f.nombre"></span>
+                                <span class="v-secundario block" :class="f.atrasado && '!text-loss'" x-text="f.cuando"></span>
+                            </span>
+                            <span class="cifra text-muted" x-text="dinero(f.monto)"></span>
+                            <x-lucide-chevron-right class="{{ $flecha }}" />
+                        </a>
+                    </li>
+                </template>
                 <template x-for="i in finanzas.porLiquidar" :key="'l' + i.id">
                     <li>
                         <a class="v-fila" :href="`{{ url('/finanzas/plazos') }}/${i.id}`">

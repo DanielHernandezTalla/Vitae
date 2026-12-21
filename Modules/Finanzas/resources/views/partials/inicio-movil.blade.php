@@ -157,6 +157,19 @@
                 <x-lucide-chevron-right class="h-4 w-4 shrink-0 text-muted" />
             </a>
         </li>
+        <li>
+            <a href="{{ route('finanzas.fijos') }}" class="v-fila min-h-[60px]">
+                <span class="v-teja bg-[#5D6472]"><x-lucide-repeat class="h-[18px] w-[18px]" /></span>
+                <span class="min-w-0 flex-1">
+                    <span class="block">Gastos fijos</span>
+                    <span class="v-secundario block truncate">{{ $fijos['pie'] ?? 'Lo que pagas cada mes' }}</span>
+                    @if ($fijos['aviso'])
+                        <span class="v-secundario block truncate !text-[#8F5A12] dark:!text-[#E9B36C]">{{ $fijos['aviso'] }}</span>
+                    @endif
+                </span>
+                <x-lucide-chevron-right class="h-4 w-4 shrink-0 text-muted" />
+            </a>
+        </li>
     </ul>
 
     {{-- Últimos movimientos --}}

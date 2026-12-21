@@ -14,6 +14,7 @@ use Modules\Finanzas\Entities\TermDeposit;
 use Modules\Finanzas\Entities\Transaction;
 use Modules\Finanzas\Services\Apartados;
 use Modules\Finanzas\Services\Cuentas;
+use Modules\Finanzas\Services\GastosFijos;
 use Modules\Finanzas\Services\MoneySummary;
 use Modules\Finanzas\Services\NetWorth;
 use Modules\Finanzas\Services\Presupuesto;
@@ -56,6 +57,7 @@ class NetWorthController extends Controller
             'vencimientos' => $inversiones->where('estado', 'active')->take(5)->values()->all(),
             'resumen' => $resumen->mes($hoy),
             'presupuesto' => $presupuesto->actual(),
+            'fijos' => collect(app(GastosFijos::class)->mes())->only(['pie', 'aviso', 'faltan'])->all(),
             'ingresos' => [
                 'pendientes' => IncomeSplit::pending()->with(['source', 'transaction'])->get()
                     ->map(fn (IncomeSplit $s) => $s->source->name.' '.Dinero::formato((int) $s->transaction->amount_cents))->all(),

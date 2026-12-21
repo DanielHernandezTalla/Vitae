@@ -219,3 +219,9 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   transferencias con la fecha de hoy (nota "Reparto de …") y luego aparta; sin casillas marcadas solo lo da por
   repartido. "Ahora no" lo deja pendiente. No se puede repartir más de lo que entró. Borrar el ingreso lo saca de Por
   repartir; borrar un apartado quita su regla; quitar una fuente no toca sus movimientos.
+- **Gastos fijos (R4):** cada uno tiene monto, día del mes (si el mes es más corto, el último), cuenta o tarjeta de
+  donde sale y categoría de gasto. El mes en curso se agrupa como en el prototipo ("Toca ahora" = atrasados, hoy o
+  mañana; "Más adelante"; "Pagados") y arriba va un calendario del mes con un punto por día. Nada se paga solo:
+  Confirmar (o "Ya lo pagué") anota el gasto con la fecha de hoy, con el monto de siempre (si cambió, se edita el
+  movimiento) y marca el mes; el aviso trae Deshacer. Si ese gasto se borra, el mes vuelve a quedar pendiente. Al
+  agregarlo, si su día ya pasó, "Ya pagué el de este mes" lo marca sin anotar nada. Hoy muestra los que tocan.

@@ -6,6 +6,7 @@ use Modules\Finanzas\Http\Controllers\AccountPocketController;
 use Modules\Finanzas\Http\Controllers\AccountRateController;
 use Modules\Finanzas\Http\Controllers\CapturaController;
 use Modules\Finanzas\Http\Controllers\CategoryController;
+use Modules\Finanzas\Http\Controllers\FijoController;
 use Modules\Finanzas\Http\Controllers\IngresoController;
 use Modules\Finanzas\Http\Controllers\NetWorthController;
 use Modules\Finanzas\Http\Controllers\PortfolioController;
@@ -65,6 +66,14 @@ Route::prefix('finanzas')->middleware(['auth', 'verified', 'can:finanzas'])->nam
     Route::put('/ingresos/reglas/{rule}', [IngresoController::class, 'updateRule'])->whereNumber('rule')->name('ingresos.reglas.update');
     Route::delete('/ingresos/reglas/{rule}', [IngresoController::class, 'destroyRule'])->whereNumber('rule')->name('ingresos.reglas.destroy');
     Route::post('/ingresos/repartos/{split}/aprobar', [IngresoController::class, 'approve'])->whereNumber('split')->name('ingresos.aprobar');
+
+    // Gastos fijos: el mes en curso, confirmar o deshacer el pago
+    Route::get('/fijos', [FijoController::class, 'index'])->name('fijos');
+    Route::post('/fijos', [FijoController::class, 'store'])->name('fijos.store');
+    Route::put('/fijos/{fixed}', [FijoController::class, 'update'])->whereNumber('fixed')->name('fijos.update');
+    Route::delete('/fijos/{fixed}', [FijoController::class, 'destroy'])->whereNumber('fixed')->name('fijos.destroy');
+    Route::post('/fijos/{fixed}/pagar', [FijoController::class, 'pagar'])->whereNumber('fixed')->name('fijos.pagar');
+    Route::post('/fijos/{fixed}/deshacer', [FijoController::class, 'deshacer'])->whereNumber('fixed')->name('fijos.deshacer');
 
     // Tasas de las cuentas a la vista
     Route::post('/cuentas/{account}/tasas', [AccountRateController::class, 'store'])->whereNumber('account')->name('cuentas.tasas');
