@@ -52,38 +52,37 @@
         color-scheme: dark;
     }
 
-    /* Diseño móvil (docs/diseno-visual.md): solo las pantallas de Vitae en el celular */
-    @media (max-width: 1023.98px) {
-        .vitae {
-            --v-ink: 17 19 24;          /* #111318 */
-            --v-muted: 102 102 110;     /* #66666E */
-            --v-canvas: 242 242 247;    /* #F2F2F7 */
-            --v-soft: 232 232 237;      /* #E8E8ED */
-            --v-linea: 220 220 225;     /* #DCDCE1 separadores */
-            --v-borde: 142 142 151;     /* #8E8E97 casilla sin marcar */
-            --v-azul: 43 98 201;        /* #2B62C9 enlaces e íconos de acción */
-            --v-boton: 43 98 201;       /* #2B62C9 botón principal y casilla marcada */
-            --v-gold: 211 155 53;       /* #D39B35 avance de la rutina */
-            --v-gain: 28 122 69;        /* #1C7A45 */
-            --v-loss: 184 53 45;        /* #B8352D */
-            --fuente-texto: -apple-system, "Inter Variable";
-            --fuente-titulo: -apple-system, "Inter Variable";
-        }
+    /* Diseño móvil (docs/diseno-visual.md), también en computadora desde la v1.2: las pantallas de Vitae (body.vitae).
+       Las pantallas heredadas del Core usan otro layout y se quedan con los colores de arriba. */
+    .vitae {
+        --v-ink: 17 19 24;          /* #111318 */
+        --v-muted: 102 102 110;     /* #66666E */
+        --v-canvas: 242 242 247;    /* #F2F2F7 */
+        --v-soft: 232 232 237;      /* #E8E8ED */
+        --v-linea: 220 220 225;     /* #DCDCE1 separadores */
+        --v-borde: 142 142 151;     /* #8E8E97 casilla sin marcar */
+        --v-azul: 43 98 201;        /* #2B62C9 enlaces e íconos de acción */
+        --v-boton: 43 98 201;       /* #2B62C9 botón principal y casilla marcada */
+        --v-gold: 211 155 53;       /* #D39B35 avance de la rutina */
+        --v-gain: 28 122 69;        /* #1C7A45 */
+        --v-loss: 184 53 45;        /* #B8352D */
+        --fuente-texto: -apple-system, "Inter Variable";
+        --fuente-titulo: -apple-system, "Inter Variable";
+    }
 
-        .dark .vitae {
-            --v-ink: 244 244 246;       /* #F4F4F6 */
-            --v-muted: 174 174 182;     /* #AEAEB6 */
-            --v-canvas: 0 0 0;
-            --v-surface: 28 28 30;      /* #1C1C1E */
-            --v-soft: 58 58 63;         /* #3A3A3F rellenos y pistas de avance */
-            --v-linea: 64 64 69;        /* #404045 */
-            --v-borde: 140 140 149;     /* #8C8C95 */
-            --v-azul: 130 171 255;      /* #82ABFF */
-            --v-boton: 47 107 219;      /* #2F6BDB */
-            --v-gold: 236 186 96;       /* #ECBA60 */
-            --v-gain: 76 201 138;       /* #4CC98A */
-            --v-loss: 255 138 128;      /* #FF8A80 */
-        }
+    .dark .vitae {
+        --v-ink: 244 244 246;       /* #F4F4F6 */
+        --v-muted: 174 174 182;     /* #AEAEB6 */
+        --v-canvas: 0 0 0;
+        --v-surface: 28 28 30;      /* #1C1C1E */
+        --v-soft: 58 58 63;         /* #3A3A3F rellenos y pistas de avance */
+        --v-linea: 64 64 69;        /* #404045 */
+        --v-borde: 140 140 149;     /* #8C8C95 */
+        --v-azul: 130 171 255;      /* #82ABFF */
+        --v-boton: 47 107 219;      /* #2F6BDB */
+        --v-gold: 236 186 96;       /* #ECBA60 */
+        --v-gain: 76 201 138;       /* #4CC98A */
+        --v-loss: 255 138 128;      /* #FF8A80 */
     }
 }
 
@@ -99,38 +98,38 @@
         font-variant-numeric: tabular-nums;
     }
 
-    /* Título de pantalla: 32 / 40 px Barlow Condensed */
+    /* Título de pantalla: 34 px, semibold */
     .v-titulo {
-        @apply font-titulo text-[32px] leading-tight text-ink lg:text-[40px];
+        @apply font-titulo text-[32px] font-semibold leading-tight tracking-[-0.02em] text-ink lg:text-[34px];
     }
 
-    /* Tarjeta: superficie, esquinas 20 px, borde soft, sin sombra */
+    /* Tarjeta: superficie lisa, esquinas de 24 px (20 en computadora), sin borde */
     .v-tarjeta {
-        @apply rounded-[20px] border border-soft bg-surface p-[18px] lg:p-6;
+        @apply rounded-[24px] bg-surface p-4 lg:rounded-[20px] lg:p-5;
     }
 
-    /* Encabezado de tarjeta tipo etiqueta ("MAÑANA") */
+    /* Encabezado de tarjeta: texto de 17 px semibold (antes etiqueta en mayúsculas) */
     .v-etiqueta {
-        @apply inline-flex items-center gap-1.5 rounded-lg bg-soft px-2.5 py-1 font-titulo text-[15px] uppercase leading-none tracking-[0.08em] text-ink;
+        @apply inline-flex items-center gap-1.5 text-[17px] font-semibold leading-snug tracking-[-0.02em] text-ink;
     }
 
-    /* Botones: principal (dorado, uno por pantalla), secundario (ink) y suave */
+    /* Botones en píldora: principal (azul, uno por pantalla), secundario y suave */
     .v-btn {
-        @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-[14px] px-5 font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold disabled:opacity-50;
+        @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-5 font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-azul disabled:opacity-50 lg:min-h-[40px] lg:text-[15px];
     }
     .v-btn-principal {
-        @apply v-btn bg-gold text-[#1E2A44] hover:brightness-105;
+        @apply v-btn bg-boton text-white hover:brightness-110;
     }
     .v-btn-secundario {
-        @apply v-btn bg-ink text-surface hover:opacity-90;
+        @apply v-btn bg-soft text-azul hover:brightness-95;
     }
     .v-btn-suave {
-        @apply v-btn border border-soft bg-transparent text-ink hover:bg-soft/60;
+        @apply v-btn bg-soft text-ink hover:brightness-95;
     }
 
-    /* Campo de texto: fondo canvas, borde soft, 16 px (evita el zoom de iOS), foco dorado */
+    /* Campo de texto: relleno soft, 16 px (evita el zoom de iOS), foco azul */
     .v-campo {
-        @apply block w-full rounded-xl border border-soft bg-canvas px-3.5 py-3 text-base text-ink placeholder:text-muted/70 focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold;
+        @apply block w-full rounded-2xl border border-transparent bg-soft px-3.5 py-3 text-base text-ink placeholder:text-muted/70 focus:border-azul focus:outline-none focus:ring-1 focus:ring-azul;
     }
 
     /* Barra de avance: 8 px, fondo soft, relleno dorado */
@@ -214,6 +213,14 @@
         @apply relative grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-ink no-underline shadow-[0_2px_12px_rgba(0,0,0,0.06)] transition-transform active:scale-95;
     }
 
+    /* Barra lateral de computadora (x-navegacion.lateral-vitae): renglones de 34 px; la pantalla actual en óvalo blanco */
+    .v-lado-item {
+        @apply flex h-[34px] items-center gap-2.5 rounded-[9px] px-2.5 text-sm text-ink no-underline hover:bg-soft;
+    }
+    .v-lado-actual {
+        @apply bg-surface font-medium text-ink shadow-[0_1px_2px_rgba(0,0,0,0.06)] hover:bg-surface dark:bg-[#2E2E32] dark:shadow-none;
+    }
+
     /* Barra de abajo y botón "+": translúcidos */
     .v-vidrio {
         background: rgb(250 250 252 / 0.86);
@@ -225,60 +232,25 @@
         background: rgb(38 38 42 / 0.86);
         box-shadow: 0 6px 28px rgb(0 0 0 / 0.4), inset 0 0 0 0.5px rgb(255 255 255 / 0.14);
     }
-
-    /* Las piezas de siempre, con el diseño móvil en el celular */
-    @media (max-width: 1023.98px) {
-        .v-tarjeta {
-            @apply rounded-[24px] border-0 p-4;
-        }
-        .v-etiqueta {
-            @apply bg-transparent p-0 text-[17px] font-semibold normal-case leading-snug tracking-[-0.02em];
-        }
-        .v-titulo {
-            @apply font-semibold tracking-[-0.02em];
-        }
-        .v-btn {
-            @apply rounded-full font-semibold focus-visible:ring-azul;
-        }
-        .v-btn-principal {
-            @apply bg-boton text-white;
-        }
-        .v-btn-secundario {
-            @apply bg-soft text-azul;
-        }
-        .v-btn-suave {
-            @apply border-0 bg-soft;
-        }
-        .v-campo {
-            @apply rounded-2xl border-transparent bg-soft focus:border-azul focus:ring-azul;
-        }
-    }
 }
 
-/* Celular: fondo liso (sin cuadrícula) y letra más ligera: nada arriba de 600 */
-@media (max-width: 1023.98px) {
-    .vitae main.mtiss-cuadricula-clara {
-        background: rgb(var(--v-canvas));
-    }
-    .vitae :is(.font-bold, .font-extrabold, strong, b) {
-        font-weight: 600;
-    }
-    .vitae :is(h1, h2, h3, .font-titulo) {
-        font-family: var(--fuente-titulo), ui-sans-serif, system-ui, sans-serif;
-        font-weight: 600;
-        letter-spacing: -0.02em;
-    }
+/* Letra ligera (nada arriba de 600) y títulos con la misma letra del texto, sin mayúsculas sostenidas */
+.vitae :is(.font-bold, .font-extrabold, strong, b) {
+    font-weight: 600;
+}
+.vitae :is(h1, h2, h3, .font-titulo) {
+    font-family: var(--fuente-titulo), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+.vitae .font-titulo.uppercase {
+    text-transform: none;
 }
 
-/* Foco visible con teclado: anillo dorado de 2 px */
+/* Foco visible con teclado: anillo azul de 2 px */
 .vitae :focus-visible {
-    outline: 2px solid rgb(var(--v-gold));
+    outline: 2px solid rgb(var(--v-azul));
     outline-offset: 2px;
-}
-@media (max-width: 1023.98px) {
-    .vitae :focus-visible {
-        outline-color: rgb(var(--v-azul));
-    }
 }
 
 /* Muesca y barra de inicio del celular */

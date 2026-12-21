@@ -84,12 +84,13 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 
 ## Interfaz
 
-- **Diseño híbrido** (`docs/diseno-visual.md`, sección "Diseño híbrido"): en computadora, el esqueleto de la base con la
-  identidad de Vitae; en celular, la app de Vitae con piezas de la base. Los componentes de la base (`x-navegacion.*`,
-  `x-page-header`, `x-fondo-mtiss`, `dsh-*`) ya llevan los colores de Vitae: úsalos, no hagas copias.
-- **Layout:** `<x-vitae-layout titulo seccion subtitulo :botones>`. Escritorio (lg+): `x-navegacion.lateral` (riel +
-  panel, desde la base de datos) y buscador Ctrl K. Encabezado por defecto `x-page-header variante="oscuro"` (el slot
-  `encabezado` lo reemplaza, como en Hoy). Contenido en `.mtiss-cuadricula-clara` con `max-w-[1200px]`. Celular:
+- **Diseño de computadora (v1.2, en proceso; fases E0–E4 en `docs/spec.md`):** las pantallas de Vitae usan en computadora
+  el mismo estilo del celular (`docs/diseno-visual.md`, "Diseño de computadora"): barra lateral `x-navegacion.lateral-vitae`,
+  encabezado `x-encabezado-escritorio`, fondo liso. Las pantallas del Core siguen con el diseño híbrido
+  (`x-navegacion.lateral`, `x-page-header`, `dsh-*`) hasta la fase E4.
+- **Layout:** `<x-vitae-layout titulo seccion subtitulo antetitulo :botones>`. Escritorio (lg+): `x-navegacion.lateral-vitae`
+  (secciones y pantallas desde la base de datos) y buscador Ctrl K. Encabezado `x-encabezado-escritorio` (el slot
+  `encabezado` lo reemplaza). Contenido en fondo `canvas` con `max-w-[1080px]`. Celular:
   `<x-encabezado-movil>` (título, buscador, cuenta), selector con las pantallas de la sección y `<x-tab-bar>` con el "+".
 - **Diseño móvil (v1.1, en proceso):** en menos de 1024 px manda `docs/diseno-visual.md`, sección "Diseño móvil"
   (fases R1–R5 en `docs/spec.md`). Colores y letra propios en `.vitae` (media query de `app.css`), encabezado

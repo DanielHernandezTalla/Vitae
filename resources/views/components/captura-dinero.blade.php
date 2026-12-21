@@ -15,7 +15,7 @@
             <form @submit.prevent="guardar()" class="space-y-4 pt-1 lg:pt-6" novalidate
                 @focusin="escribiendo = $event.target.matches('input:not([type=date]), textarea')" @focusout="escribiendo = false">
                 <div class="flex items-center justify-between gap-3">
-                    <h2 class="font-titulo text-2xl leading-tight text-ink" x-text="titulo"></h2>
+                    <h2 class="text-xl font-semibold leading-tight tracking-[-0.02em] text-ink" x-text="titulo"></h2>
                     <button type="button" data-cerrar-hoja class="flex h-11 w-11 items-center justify-center rounded-xl text-muted hover:bg-soft/60 hover:text-ink">
                         <x-lucide-x class="h-5 w-5" /><span class="sr-only">Cerrar</span>
                     </button>
@@ -49,8 +49,8 @@
                     </div>
                     <div class="max-lg:hidden">
                         <label for="captura-monto" class="mb-1.5 block text-sm font-bold text-ink" x-text="tipo === 'transfer' && destinoEsDeuda ? 'Cuánto pagaste' : 'Monto'"></label>
-                        <div class="flex items-center gap-2 rounded-2xl border border-soft bg-canvas px-4 focus-within:ring-2 focus-within:ring-gold">
-                            <span class="font-titulo text-3xl text-muted">$</span>
+                        <div class="flex items-center gap-2 rounded-2xl bg-soft px-4 focus-within:ring-2 focus-within:ring-azul">
+                            <span class="text-3xl font-semibold text-muted">$</span>
                             <input id="captura-monto" x-ref="monto" x-model="form.amount" inputmode="decimal" autocomplete="off" placeholder="0.00"
                                 class="cifra min-h-[64px] w-full border-0 bg-transparent p-0 text-[34px] font-bold text-ink shadow-none outline-none focus:shadow-none focus:outline-none focus:ring-0">
                         </div>

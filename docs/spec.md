@@ -741,6 +741,59 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
 - [x] Metas con pasos y avance, dentro de Plan
 - [x] Notificaciones push y centro de avisos (campana en Hoy)
 
+## Rediseño de escritorio (v1.2)
+
+Aprobado el 21 de diciembre de 2026 sobre la fila "Computadora" del prototipo "Vitae móvil"
+(https://claude.ai/artifact/PZmCSsWVLivwX6fKC4PUqQ). Lo visual está en `docs/diseno-visual.md`, sección "Diseño de computadora".
+
+Lleva a la computadora (1024 px o más) el estilo del celular que ya se aprobó (Apple, claro y ligero). Hoy la
+computadora sigue con el diseño híbrido: franja marina con cuadrícula, Barlow en mayúsculas, dorado en botones y en la
+pantalla actual, y riel + panel que a 1024 px dejan el contenido apretado (Tareas parte cada pendiente en 3 líneas).
+**Reemplaza el "Diseño híbrido" del 2 de diciembre**; las pantallas de administración del Core se quedan funcionando.
+
+**Cómo se ve:** como una app de Mac. Barra lateral clara a la izquierda con las 4 secciones (Hoy, Plan, Finanzas, Diario)
+y las pantallas de la sección debajo, buscador y cuenta abajo; a la derecha, título grande, botones redondos y listas
+blancas redondeadas sobre gris claro (negro en oscuro). Azul para lo que se toca, dorado solo en el avance de la rutina,
+pesos de letra hasta 600. Las hojas se abren como ventana al centro.
+
+**Reglas de trabajo**
+
+- Mismos tokens y piezas que el celular (`.v-lista`, `.v-fila`, `.v-seccion`…): se quita el corte por media query en vez
+  de copiar estilos.
+- Un solo HTML por pantalla siempre que se pueda: donde hoy hay una versión `lg:hidden` y otra `hidden lg:block`, se
+  junta en una que se acomoda en columnas al crecer.
+- Las pantallas de cada sección siguen saliendo de la base de datos (`type_permissions`). Favoritos y recientes se quedan en
+  el buscador Ctrl K.
+
+**Fase E0 — Prototipo**
+
+- [x] Hoy y Finanzas de computadora en el lienzo "Vitae móvil", en claro y oscuro; Daniel elige antes de programar
+
+**Fase E1 — Estilo y armazón**
+
+- [x] Colores, letra y piezas del celular también en computadora
+- [x] Barra lateral nueva (secciones y pantallas de la sección abierta, buscador, Administración y cuenta con Cerrar sesión)
+- [x] Encabezado claro con título grande y botones redondos; sin franja marina, cuadrícula ni Barlow
+- [x] Hojas como ventana centrada; aviso y captura de dinero con el estilo nuevo
+
+**Fase E2 — Hoy, Plan y Diario**
+
+- [ ] Hoy en dos columnas con las piezas del celular (una sola vista)
+- [ ] Rutina y Tareas: lista a la izquierda y detalle a la derecha, sin apretarse a 1024 px
+- [ ] Semana con el mapa grande, Metas y Diario
+
+**Fase E3 — Finanzas**
+
+- [ ] Patrimonio, cuentas apiladas y detalle de cuenta
+- [ ] Movimientos en lista ligera (sin la tabla marina), Presupuesto, Ingresos y Gastos fijos
+- [ ] Inversiones y Acciones
+
+**Fase E4 — Lo demás y limpieza**
+
+- [ ] Ajustes, Avisos y login de computadora
+- [ ] Pantallas del Core (usuarios, roles, permisos) legibles con el estilo nuevo
+- [ ] Quitar vistas y estilos del diseño híbrido que ya no use nadie
+
 ## Anexo: tu rutina y tu semana actuales
 
 Esto es lo que traen tus hojas "Mi rutina diaria" y "Mi semana organizada"; es la fuente del seeder de la Fase 2.

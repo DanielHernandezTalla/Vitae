@@ -248,3 +248,11 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   número sin leer) aunque no se activen las notificaciones; abrir Avisos los marca leídos. En Ajustes › Avisos se
   activa cada celular, se apaga cada tipo, se eligen las horas y se manda una de prueba. Un celular que quitó el
   permiso se borra solo al fallar el envío.
+- **Computadora v1.2 (fase E1):** las variables de color y las piezas del celular (`.vitae` en `app.css`) ya no van dentro
+  de la media query: aplican a todo `body.vitae`, en computadora también. Las pantallas del Core usan otro layout y
+  conservan el diseño híbrido. La barra lateral es un componente nuevo (`x-navegacion.lateral-vitae`), no un cambio a
+  `x-navegacion.lateral`, que sigue sirviendo al Core. Plan lista las pantallas de Rutina, Tareas, Semana y Metas tal como
+  están en `type_permissions` (Rutina de hoy, Rutina semanal, Mi semana, Semana tipo…). Favoritos y recientes ya no van en
+  la barra: siguen en el buscador Ctrl K. Ajustes y Avisos no llevan "Regresar" en computadora porque la barra lateral ya
+  lleva a Hoy. `x-casilla` es azul también en computadora y el aviso (toast) pasa a gris oscuro con la acción en azul (en
+  el celular también). Las pantallas conservan su acomodo y algunos detalles dorados; eso se ajusta en las fases E2 y E3.

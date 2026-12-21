@@ -1,16 +1,16 @@
 {{--
-    Layout de Vitae (diseño híbrido: el esqueleto de la base con la identidad de Vitae). Maqueta: canvas "Vitae híbrido".
+    Layout de Vitae. Prototipo: lienzo "Vitae móvil" (filas del celular y fila Computadora).
 
-    Computadora (lg+): menú lateral de la base (x-navegacion.lateral: riel de secciones + panel con sus pantallas,
-    favoritos y recientes), buscador Ctrl K (x-navegacion.buscador), encabezado oscuro y área con cuadrícula clara.
+    Computadora (lg+, diseño v1.2): barra lateral clara (x-navegacion.lateral-vitae: secciones y pantallas de la sección),
+    buscador Ctrl K (x-navegacion.buscador), encabezado claro con título grande (x-encabezado-escritorio) y fondo liso.
     Celular (docs/diseno-visual.md, "Diseño móvil"): encabezado claro con buscador y cuenta (x-encabezado-movil), selector
     con las pantallas de la sección, barra de pestañas flotante y botón "+" de captura rápida.
 
     <x-vitae-layout titulo="Movimientos" seccion="finanzas"> ... </x-vitae-layout>
     - seccion: clave de App\Support\NavegacionVitae (marca la pestaña activa en el celular).
-    - Encabezado: por defecto <x-page-header variante="oscuro"> con el título; el slot "encabezado" lo reemplaza
-      (Hoy usa el suyo con el saludo), solo en computadora. :botones = los "buttons" de x-page-header (el primero, dorado).
-    - antetitulo: renglón chico arriba del título en el celular (la fecha en Hoy).
+    - Encabezado de computadora: x-encabezado-escritorio; el slot "encabezado" lo reemplaza. :botones = name, icon
+      (bi-*), href, onclick, title, badge: en computadora, píldoras con texto (la primera azul); con badge, redondo.
+    - antetitulo: renglón chico arriba del título (la fecha en Hoy); en computadora, si falta, el nombre de la sección.
 --}}
 @props(['titulo' => null, 'seccion' => 'hoy', 'subtitulo' => null, 'botones' => [], 'antetitulo' => null])
 
@@ -49,6 +49,14 @@
     };
     // En las pantallas principales solo se muestra el subtítulo que dice de qué fecha es
     $subtituloMovil = $regresar || in_array($seccion, ['rutina', 'diario'], true) ? $subtitulo : null;
+
+    // Computadora: la barra lateral ya lleva a Hoy, así que Ajustes y Avisos no necesitan Regresar
+    $regresarEscritorio = in_array($seccion, ['ajustes', 'avisos'], true) ? null : $regresar;
+    $antetituloEscritorio = $antetitulo ?? match (true) {
+        (bool) $plan => 'Plan',
+        $seccion === 'finanzas' => 'Finanzas',
+        default => null,
+    };
 @endphp
 
 <!DOCTYPE html>
@@ -88,12 +96,10 @@
                 var tema = raiz.dataset.tema;
                 var oscuro = tema === 'dark' || (tema === 'auto' && sistema.matches);
                 raiz.classList.toggle('dark', oscuro);
-                // Celular: la barra de estado toma el color del fondo
-                if (window.matchMedia('(max-width: 1023.98px)').matches) {
-                    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m) {
-                        m.content = oscuro ? '#000000' : '#F2F2F7';
-                    });
-                }
+                // La barra de estado (celular) y la de la ventana de la app instalada toman el color del fondo
+                document.querySelectorAll('meta[name="theme-color"]').forEach(function(m) {
+                    m.content = oscuro ? '#000000' : '#F2F2F7';
+                });
             };
             aplicar();
             sistema.addEventListener('change', aplicar);
@@ -110,7 +116,7 @@
     <x-alerts />
 
     <div class="flex min-h-screen lg:h-screen lg:overflow-hidden">
-        <x-navegacion.lateral />
+        <x-navegacion.lateral-vitae :seccion="$seccion" />
         @auth
             <x-navegacion.buscador />
         @endauth
@@ -118,13 +124,11 @@
         <div class="relative flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
             <x-encabezado-movil :titulo="$tituloMovil" :antetitulo="$antetitulo" :subtitulo="$subtituloMovil" :botones="$botones" :regresar="$regresar" />
 
-            <div class="hidden shrink-0 lg:block">
-                @isset($encabezado)
-                    {{ $encabezado }}
-                @else
-                    <x-page-header variante="oscuro" :title="$titulo" :subtitle="$subtitulo" :buttons="$botones" />
-                @endisset
-            </div>
+            @isset($encabezado)
+                <div class="hidden shrink-0 lg:block">{{ $encabezado }}</div>
+            @else
+                <x-encabezado-escritorio :titulo="$titulo" :antetitulo="$antetituloEscritorio" :subtitulo="$subtitulo" :botones="$botones" :regresar="$regresarEscritorio" />
+            @endisset
 
             {{-- Celular: selector de pantallas de la sección (en un detalle no, ahí va Regresar) --}}
             @if (! $regresar && $selector->count() > 1)
@@ -143,8 +147,8 @@
                 </nav>
             @endif
 
-            <main class="mtiss-cuadricula-clara flex-1">
-                <div class="mx-auto w-full max-w-[1200px] px-4 pb-32 pt-4 lg:px-8 lg:pb-12 lg:pt-7">
+            <main class="flex-1 bg-canvas">
+                <div class="mx-auto w-full max-w-[1080px] px-4 pb-32 pt-4 lg:px-10 lg:pb-12 lg:pt-0">
                     {{ $slot }}
                 </div>
             </main>

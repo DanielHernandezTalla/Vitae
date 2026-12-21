@@ -182,6 +182,23 @@ Decidido el 2 de diciembre en el canvas "Logo de Vitae" (https://claude.ai/artif
 
 Cada lugar tiene su propio fondo para que la app no se vea igual en todos lados; todos salen de las mismas piezas (destello, pincelada del anillo y puntos de la semana). Todo es ilustración propia en SVG, sin imágenes de internet.
 
+## Diseño de computadora (v1.2)
+
+Aprobado el 21 de diciembre de 2026 (prototipo "Vitae móvil", fila Computadora). En 1024 px o más **reemplaza al Diseño
+híbrido** en las pantallas de Vitae; las de administración del Core lo conservan hasta la fase E4. Mismos colores, letra y
+piezas que el Diseño móvil (abajo), sin cortes por media query.
+
+- **Barra lateral** (`x-navegacion.lateral-vitae`, 248 px): fondo `#E9E9EE` (oscuro `#161618`) con línea a la derecha. Logo,
+  buscador (Ctrl K), las secciones Hoy, Plan, Finanzas y Diario con ícono Lucide de 18 px, y debajo de la sección abierta
+  sus pantallas (las de `type_permissions`). Renglones de 34 px (`.v-lado-item`); la pantalla actual en óvalo blanco con
+  sombra leve (`.v-lado-actual`; oscuro `#2E2E32`) y el ícono de la sección abierta en azul. Abajo, Administración (solo
+  con el Core) y la cuenta: inicial en círculo azul, nombre, enlace a Ajustes y Cerrar sesión.
+- **Encabezado** (`x-encabezado-escritorio`): renglón chico gris (la sección, la fecha en Hoy, o "‹ Regresar" en un
+  detalle), título de 34 px semibold y subtítulo. Acciones a la derecha: píldoras con texto (la primera azul,
+  `.v-btn-principal`; las demás `.v-btn-secundario`) y la campana como botón redondo.
+- **Contenido:** fondo liso `canvas`, ancho máximo 1080 px, márgenes de 40 px. Tarjetas de 20 px de radio.
+- **Hojas:** ventana centrada de 480 px, radio 22 px, título de 20 px y botón cerrar redondo.
+
 ## Diseño móvil
 
 Aprobado el 17 de diciembre de 2026. Prototipo "Vitae móvil": https://claude.ai/artifact/PZmCSsWVLivwX6fKC4PUqQ.

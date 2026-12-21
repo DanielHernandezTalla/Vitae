@@ -86,6 +86,30 @@ class PermisosModulosTest extends TestCase
     }
 
     #[Test]
+    public function la_barra_lateral_de_computadora_muestra_la_seccion_abierta_con_sus_pantallas(): void
+    {
+        // Rol Personal: las pantallas salen del menú del Core; Personal no tiene Administración
+        $usuario = $this->usuarioCon();
+        $usuario->assignRole('Personal');
+        $this->actingAs($usuario->fresh());
+        $cuenta = Account::create(['name' => 'Banco', 'kind' => 'bank', 'opening_balance_cents' => 0, 'opened_on' => '2026-01-01']);
+
+        // En un detalle, la pantalla actual es la que lo contiene (Cuentas)
+        $this->get("/finanzas/cuentas/{$cuenta->id}")->assertOk()
+            ->assertSee('aria-label="Secciones de Vitae"', false)
+            ->assertSee(['href="'.route('finanzas.cuentas').'"', 'aria-current="page"', 'v-lado-actual'], false)
+            ->assertSee(route('finanzas.movimientos'))
+            ->assertDontSee('Administración')
+            ->assertSee('Cerrar sesión');
+
+        // Fuera de Finanzas sus pantallas no se listan; Plan sí, con las de Tareas y Rutina
+        $this->get('/tareas')->assertOk()
+            ->assertSee(['href="'.route('tareas.index').'"', 'aria-current="page"', 'v-lado-actual'], false)
+            ->assertSee(route('rutina.semana'))
+            ->assertDontSee(route('finanzas.movimientos'));
+    }
+
+    #[Test]
     public function un_detalle_de_finanzas_lleva_regresar_en_el_celular(): void
     {
         // Las pantallas de la sección salen del rol (menú del Core), no de permisos sueltos
@@ -95,7 +119,7 @@ class PermisosModulosTest extends TestCase
         $cuenta = Account::create(['name' => 'Banco', 'kind' => 'bank', 'opening_balance_cents' => 0, 'opened_on' => '2026-01-01']);
 
         $this->get("/finanzas/cuentas/{$cuenta->id}")->assertOk()
-            ->assertSee('href="' . route('finanzas.cuentas') . '" class="v-redondo"', false);
+            ->assertSee('href="'.route('finanzas.cuentas').'" class="v-redondo"', false);
         $this->get('/finanzas/cuentas')->assertOk()->assertSee('Pantallas de Finanzas');
     }
 
