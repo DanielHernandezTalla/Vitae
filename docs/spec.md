@@ -734,7 +734,7 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
 - [x] Historial del presupuesto: presupuestado contra gastado por mes y por categoría
 - [x] Ingresos con su reparto (cantidad o porcentaje) y aprobación en pantalla
 - [x] Gastos fijos: calendario del mes y confirmar el pago
-- [ ] Tareas que se repiten
+- [x] Tareas que se repiten
 
 **Fase R5 — Metas y notificaciones**
 

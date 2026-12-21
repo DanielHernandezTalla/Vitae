@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Modules\Tareas\Entities\Task;
 use Modules\Tareas\Http\Requests\GuardarTareaRequest;
+use Modules\Tareas\Services\Repeticion;
 use Modules\Tareas\Services\TaskBoard;
 
 /**
@@ -18,7 +19,7 @@ use Modules\Tareas\Services\TaskBoard;
  */
 class TaskController extends Controller
 {
-    public function __construct(private readonly TaskBoard $tablero) {}
+    public function __construct(private readonly TaskBoard $tablero, private readonly Repeticion $repeticion) {}
 
     public function index(): View
     {
@@ -32,7 +33,7 @@ class TaskController extends Controller
 
     public function store(GuardarTareaRequest $request): JsonResponse|RedirectResponse
     {
-        $tarea = Task::create($request->validated() + ['position' => $this->tablero->siguientePosicion()]);
+        $tarea = Task::create($this->conFecha($request->validated()) + ['position' => $this->tablero->siguientePosicion()]);
 
         return $this->responder($request, $tarea, 'Pendiente agregado.', 201);
     }
@@ -40,7 +41,11 @@ class TaskController extends Controller
     public function update(GuardarTareaRequest $request, Task $task): JsonResponse|RedirectResponse
     {
         $this->authorize('update', $task);
-        $task->update($request->validated());
+        $task->fill($request->validated());
+        if ($task->repeat && ! $task->due_date) {
+            $task->due_date = $this->tablero->hoy();
+        }
+        $task->save();
 
         return $this->responder($request, $task, 'Pendiente guardado.');
     }
@@ -49,10 +54,20 @@ class TaskController extends Controller
     public function toggle(Request $request, Task $task): JsonResponse|RedirectResponse
     {
         $this->authorize('update', $task);
-        $task->completed_at = $task->completed_at ? null : now();
-        $task->save();
+        ['siguiente' => $siguiente, 'quitada' => $quitada] = $this->repeticion->alternar($task);
+        $mensaje = $task->completed_at ? 'Pendiente completado.' : 'Pendiente reabierto.';
+        if ($siguiente) {
+            $mensaje = '¡Listo! La siguiente queda para '.$this->repeticion->cuando($siguiente->due_date->toImmutable()).'.';
+        }
 
-        return $this->responder($request, $task, $task->completed_at ? 'Pendiente completado.' : 'Pendiente reabierto.');
+        return $request->wantsJson()
+            ? response()->json([
+                'tarea' => $this->tablero->json($task->fresh()),
+                'siguiente' => $siguiente ? $this->tablero->json($siguiente->fresh()) : null,
+                'quitada' => $quitada,
+                'mensaje' => $mensaje,
+            ])
+            : redirect()->route('tareas.index')->with('success', $mensaje);
     }
 
     /** Borrado suave: se puede deshacer con restore. */
@@ -107,6 +122,16 @@ class TaskController extends Controller
         return $request->wantsJson()
             ? response()->json(['borradas' => $borradas])
             : back()->with('success', 'Completadas borradas.');
+    }
+
+    /** Una tarea que se repite necesita fecha: si no trae, es para hoy. */
+    private function conFecha(array $datos): array
+    {
+        if (! empty($datos['repeat']) && empty($datos['due_date'])) {
+            $datos['due_date'] = $this->tablero->hoy();
+        }
+
+        return $datos;
     }
 
     private function responder(Request $request, Task $tarea, string $mensaje, int $estado = 200): JsonResponse|RedirectResponse

@@ -28,6 +28,17 @@
     </div>
 
     <div>
+        <label for="{{ $id }}-repetir" class="mb-1.5 block text-sm font-bold text-ink">Se repite</label>
+        <select id="{{ $id }}-repetir" name="repeat" x-model="{{ $m }}.repeat" class="v-campo">
+            <option value="">No se repite</option>
+            @foreach (\Modules\Tareas\Services\Repeticion::OPCIONES as $valor => $texto)
+                <option value="{{ $valor }}">{{ $texto }}</option>
+            @endforeach
+        </select>
+        <p class="m-0 mt-1.5 text-[13px] text-muted" x-show="{{ $m }}.repeat" x-cloak>Al completarla aparece la siguiente con su nueva fecha.</p>
+    </div>
+
+    <div>
         <button type="button" @click="{{ $m }}.priority = {{ $m }}.priority ? 0 : 1" :aria-pressed="!!{{ $m }}.priority"
             class="flex min-h-[44px] w-full items-center gap-3 rounded-xl border px-3.5 text-left text-[15px] font-semibold"
             :class="{{ $m }}.priority ? 'border-gold bg-gold/15 text-ink' : 'border-soft text-ink hover:bg-soft/40'">

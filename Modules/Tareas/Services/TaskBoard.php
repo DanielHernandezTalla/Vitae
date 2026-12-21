@@ -105,6 +105,7 @@ class TaskBoard
             'completed' => $tarea->completed_at !== null,
             'completed_at' => $tarea->completed_at?->toIso8601String(),
             'grupo' => $this->grupoDe($tarea),
+            'repeat' => $tarea->repeat,
         ];
     }
 

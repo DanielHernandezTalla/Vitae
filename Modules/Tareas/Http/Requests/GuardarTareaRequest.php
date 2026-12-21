@@ -3,6 +3,7 @@
 namespace Modules\Tareas\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Tareas\Services\Repeticion;
 
 /** Crear o editar una tarea. La fecha es un día local (Y-m-d); prioridad 0 normal, 1 alta. */
 class GuardarTareaRequest extends FormRequest
@@ -17,10 +18,11 @@ class GuardarTareaRequest extends FormRequest
         $parcial = $this->isMethod('put') ? 'sometimes|' : '';
 
         return [
-            'title' => $parcial . 'required|string|max:200',
+            'title' => $parcial.'required|string|max:200',
             'notes' => 'nullable|string|max:5000',
             'due_date' => 'nullable|date_format:Y-m-d',
             'priority' => 'nullable|integer|in:0,1',
+            'repeat' => 'nullable|in:'.implode(',', array_keys(Repeticion::OPCIONES)),
         ];
     }
 
@@ -31,6 +33,7 @@ class GuardarTareaRequest extends FormRequest
             'notes' => 'notas',
             'due_date' => 'fecha',
             'priority' => 'prioridad',
+            'repeat' => 'repetir',
         ];
     }
 
@@ -52,6 +55,9 @@ class GuardarTareaRequest extends FormRequest
         }
         if ($this->has('due_date')) {
             $datos['due_date'] = $this->due_date ?: null;
+        }
+        if ($this->has('repeat')) {
+            $datos['repeat'] = $this->repeat ?: null;
         }
         if ($this->has('priority') || $this->isMethod('post')) {
             $datos['priority'] = $this->boolean('priority') ? 1 : 0;

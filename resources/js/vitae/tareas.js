@@ -12,7 +12,7 @@ const GRUPOS = [
     ['completadas', 'Completadas'],
 ];
 
-const vacia = () => ({ id: null, title: '', notes: '', due_date: null, priority: 0 });
+const vacia = () => ({ id: null, title: '', notes: '', due_date: null, priority: 0, repeat: '' });
 const aviso = (texto, opciones) => window.Alpine.store('aviso').mostrar(texto, opciones);
 
 export function tareasApp({ tareas, hoy, manana, base, abrirNueva = false }) {
@@ -120,9 +120,13 @@ export function tareasApp({ tareas, hoy, manana, base, abrirNueva = false }) {
             t.completed_at = t.completed ? new Date().toISOString() : null;
             if (this.sel?.id === t.id) this.sel.completed = t.completed;
             try {
-                const { tarea } = await window.api(`${this.base}/${t.id}/toggle`, 'PATCH');
+                const { tarea, siguiente, quitada, mensaje } = await window.api(`${this.base}/${t.id}/toggle`, 'PATCH');
                 this.reemplazar(tarea);
-                if (tarea.completed) aviso('¡Listo! Pendiente completado');
+                // Las que se repiten: al completar llega la siguiente; al reabrir se quita la que se había creado
+                if (siguiente) this.reemplazar(siguiente);
+                if (quitada) this.tareas = this.tareas.filter((x) => x.id !== quitada);
+                if (siguiente) aviso(mensaje, { accion: 'Deshacer', alHacer: () => this.alternar(this.tareas.find((x) => x.id === tarea.id)) });
+                else if (tarea.completed) aviso('¡Listo! Pendiente completado');
             } catch (e) {
                 this.reemplazar(antes);
                 aviso(e.message);
@@ -168,7 +172,7 @@ export function tareasApp({ tareas, hoy, manana, base, abrirNueva = false }) {
         // ---------- Edición: panel en escritorio, hoja en celular ----------
         seleccionar(t) {
             if (this.desliz.activo) return;
-            this.sel = { ...t, notes: t.notes ?? '' };
+            this.sel = { ...t, notes: t.notes ?? '', repeat: t.repeat ?? '' };
             if (!window.matchMedia('(min-width: 1024px)').matches) window.abrirHoja('editar-tarea');
         },
 
@@ -180,11 +184,11 @@ export function tareasApp({ tareas, hoy, manana, base, abrirNueva = false }) {
         async guardarEdicion() {
             if (!this.sel || !this.sel.title.trim() || this.guardando) return;
             this.guardando = true;
-            const { id, title, notes, due_date, priority } = this.sel;
+            const { id, title, notes, due_date, priority, repeat } = this.sel;
             const antes = { ...this.tareas.find((t) => t.id === id) };
-            this.reemplazar({ ...antes, title, notes, due_date, priority });
+            this.reemplazar({ ...antes, title, notes, due_date, priority, repeat: repeat || null });
             try {
-                const { tarea } = await window.api(`${this.base}/${id}`, 'PUT', { title, notes, due_date, priority });
+                const { tarea } = await window.api(`${this.base}/${id}`, 'PUT', { title, notes, due_date, priority, repeat });
                 this.reemplazar(tarea);
                 this.cerrarEdicion();
                 aviso('Pendiente guardado');

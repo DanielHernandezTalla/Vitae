@@ -102,8 +102,8 @@ export function hoyApp({ datos, rutas }) {
                 }
             }, 450);
             try {
-                await window.api(this.rutas.tarea.replace('__ID__', tarea.id), 'PATCH');
-                aviso('Pendiente completado', { accion: 'Deshacer', alHacer: () => this.reabrir(tarea, i) });
+                const r = await window.api(this.rutas.tarea.replace('__ID__', tarea.id), 'PATCH');
+                aviso(r.siguiente ? r.mensaje : 'Pendiente completado', { accion: 'Deshacer', alHacer: () => this.reabrir(tarea, i) });
             } catch (e) {
                 tarea.completed = false;
                 if (!lista.includes(tarea)) {

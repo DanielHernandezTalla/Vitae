@@ -225,3 +225,9 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   Confirmar (o "Ya lo pagué") anota el gasto con la fecha de hoy, con el monto de siempre (si cambió, se edita el
   movimiento) y marca el mes; el aviso trae Deshacer. Si ese gasto se borra, el mes vuelve a quedar pendiente. Al
   agregarlo, si su día ya pasó, "Ya pagué el de este mes" lo marca sin anotar nada. Hoy muestra los que tocan.
+- **Tareas que se repiten (R4):** opciones Cada día, Entre semana (lunes a viernes), Cada semana, Cada 2 semanas,
+  Cada mes y Cada año. Una que se repite siempre tiene fecha (si no trae, es para hoy). Al completarla se crea la
+  siguiente con título, notas y prioridad, en la próxima fecha después de hoy contada desde su fecha (la luz del 10
+  pagada el 17 → 10 del mes siguiente; una diaria atrasada → mañana). Mensual y anual no se desbordan (31 → 28 de
+  febrero, y de ahí sigue el 28). Al reabrirla (Deshacer) se quita la siguiente si sigue pendiente; `next_task_id`
+  evita duplicarla. En la lista lleva el ícono de repetir, como en el prototipo.

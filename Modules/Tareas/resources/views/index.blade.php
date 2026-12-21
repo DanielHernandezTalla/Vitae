@@ -72,12 +72,13 @@
 
                                     <button type="button" class="min-w-0 flex-1 py-2.5 text-left" @click="seleccionar(t)">
                                         <span class="block break-words text-base leading-snug max-lg:text-[17px]" :class="t.completed ? 'text-muted line-through' : 'text-ink'" x-text="t.title"></span>
-                                        <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]" x-show="t.due_date || t.priority || t.notes">
+                                        <span class="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]" x-show="t.due_date || t.priority || t.notes || t.repeat">
                                             <span x-show="t.due_date" x-text="fecha(t)"
                                                 :class="!t.completed && t.due_date < hoy ? 'font-bold text-loss max-lg:font-normal' : 'text-muted'"></span>
                                             <span x-show="t.priority && !t.completed" class="inline-flex items-center gap-1 rounded-full bg-gold/20 px-2 font-bold text-ink max-lg:bg-transparent max-lg:px-0 max-lg:font-normal max-lg:text-muted">
                                                 <x-lucide-flag class="h-3 w-3" /> Alta
                                             </span>
+                                            <x-lucide-repeat class="h-3.5 w-3.5 text-muted" x-show="t.repeat" role="img" aria-label="Se repite" />
                                             <x-lucide-sticky-note class="h-3.5 w-3.5 text-muted" x-show="t.notes" aria-label="Tiene notas" />
                                         </span>
                                     </button>
