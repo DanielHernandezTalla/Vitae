@@ -51,13 +51,13 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 ## Arquitectura
 
 - **Módulos** (nwidart, activos en `modules_statuses.json`): `Core` (administración de la base), `Vitae` (Hoy en `/` con
-  nombre `home.home`, y Ajustes), `Tareas`, `Rutina`, `Semana`, `Diario`, `Finanzas`. Cada uno: `module.json`,
+  nombre `home.home`, y Ajustes), `Tareas`, `Rutina`, `Semana`, `Diario`, `Finanzas`, `Metas`. Cada uno: `module.json`,
   `Providers/{Nombre}ServiceProvider` + `RouteServiceProvider`, `routes/web.php`, `Entities/` (modelos),
   `Http/Controllers/`, `resources/views/` (namespace = alias en minúsculas: `view('tareas::index')`), `database/sql/`.
   Un módulo nuevo se agrega a mano (no `module:make`, que genera otra estructura) y su namespace en `composer.json`.
 - **Rutas de módulo:** `Route::prefix('<modulo>')->middleware(['auth', 'verified', 'can:<permiso>'])->name('<modulo>.')`.
   Las acciones rápidas (marcar, completar, autoguardar) responden JSON cuando `$request->wantsJson()`.
-- **Permisos:** uno por módulo (`tareas`, `rutina`, `semana`, `diario`, `finanzas`). Cada script de módulo lo registra en
+- **Permisos:** uno por módulo (`tareas`, `rutina`, `semana`, `diario`, `finanzas`, `metas`). Cada script de módulo lo registra en
   `modulos` > categoría > pantalla > permiso (así lo asigna el Core en Roles y permisos) y lo da a los roles
   Administrador y Personal. El menú (`App\Support\NavegacionVitae`) muestra solo los módulos permitidos.
 - **Datos privados:** todo modelo con `user_id` usa `App\Models\Concerns\BelongsToUser` (global scope por usuario en
@@ -92,7 +92,7 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - **Diseño móvil (v1.1, en proceso):** en menos de 1024 px manda `docs/diseno-visual.md`, sección "Diseño móvil"
   (fases R1–R5 en `docs/spec.md`). Colores y letra propios en `.vitae` (media query de `app.css`), encabezado
   `<x-encabezado-movil>`, 4 pestañas (Hoy, Plan, Finanzas, Diario) y piezas `.v-lista`, `.v-fila`, `.v-seccion`, `.v-teja`,
-  `.v-casilla`, `.v-selector`, `.v-redondo`, `.v-liga`. Plan junta Rutina, Tareas y Semana. Pesos de letra: máximo 600.
+  `.v-casilla`, `.v-selector`, `.v-redondo`, `.v-liga`. Plan junta Rutina, Tareas, Semana y Metas. Pesos de letra: máximo 600.
 - **Pantallas nuevas:** regístralas en `type_permissions` desde el script SQL del módulo (categoría y orden): así salen
   en el panel, el carrusel del celular, el buscador y favoritos.
 - **Marca y patrones** (`docs/diseno-visual.md`, "Marca final y patrones"): logo `<x-vitae-logo>` (anillo del día +

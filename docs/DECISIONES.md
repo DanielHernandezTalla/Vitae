@@ -231,3 +231,11 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   pagada el 17 → 10 del mes siguiente; una diaria atrasada → mañana). Mensual y anual no se desbordan (31 → 28 de
   febrero, y de ahí sigue el 28). Al reabrirla (Deshacer) se quita la siguiente si sigue pendiente; `next_task_id`
   evita duplicarla. En la lista lleva el ícono de repetir, como en el prototipo.
+- **Metas (R5):** módulo propio `Metas` con permiso `metas` (tablas `goals` y `goal_steps`), cuarta sección de Plan.
+  Como en el prototipo, cada meta dice cómo se mide: a mano (sumas uno cada vez: "2 de 6 libros"), con pasos
+  (palomeas), con un apartado de Finanzas (lo que lleve el apartado contra lo que quieres juntar) o con un paso de la
+  rutina (días marcados desde que creas la meta). Cualquier meta puede llevar pasos; solo en las "con pasos" son su
+  avance. "Para cuándo" es un mes opcional ("Para julio de 2027"; "Era para…" si pasó sin lograrla). Al llegar al
+  100 % pasa a "Logradas" sola. Ligar un apartado o un paso de la rutina pide el permiso de ese módulo; sin llave
+  foránea (son de otros módulos): si se borra, la meta lo dice y se edita para ligar otro. Cambiar cómo se mide
+  reinicia el avance a mano.

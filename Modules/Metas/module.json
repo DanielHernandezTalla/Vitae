@@ -1,0 +1,11 @@
+{
+    "name": "Metas",
+    "alias": "metas",
+    "description": "Metas personales con pasos y avance (fase R5).",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Metas\\Providers\\MetasServiceProvider"
+    ],
+    "files": []
+}

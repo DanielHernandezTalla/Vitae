@@ -27,7 +27,7 @@ $scripts = @(
     'database\sql\04_VITAE_diseno_hibrido.sql',
     'database\sql\05_VITAE_llaves_acceso.sql'
 )
-foreach ($modulo in 'Tareas', 'Rutina', 'Semana', 'Diario', 'Finanzas') {
+foreach ($modulo in 'Tareas', 'Rutina', 'Semana', 'Diario', 'Finanzas', 'Metas') {
     $carpeta = Join-Path $raiz "Modules\$modulo\database\sql"
     if (Test-Path $carpeta) {
         Get-ChildItem $carpeta -Filter '*.sql' | Sort-Object Name | ForEach-Object {

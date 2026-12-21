@@ -22,6 +22,7 @@ class PermisosModulosTest extends TestCase
             'semana' => ['semana', '/semana'],
             'diario' => ['diario', '/diario'],
             'finanzas' => ['finanzas', '/finanzas'],
+            'metas' => ['metas', '/metas'],
         ];
     }
 

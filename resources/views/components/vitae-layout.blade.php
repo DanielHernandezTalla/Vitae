@@ -25,7 +25,7 @@
         ->map(fn ($p) => ['texto' => $p->name, 'url' => route($p->route_name), 'activa' => request()->routeIs($p->route_name)])
         ->values();
 
-    // Celular: Plan junta Rutina, Tareas y Semana en un selector; las pantallas de cada una van en un segundo renglón
+    // Celular: Plan junta Rutina, Tareas, Semana y Metas en un selector; las pantallas de cada una van en un segundo renglón
     $plan = isset(\App\Support\NavegacionVitae::PLAN[$seccion]) ? \App\Support\NavegacionVitae::plan($usuario) : [];
     $selector = $plan
         ? collect($plan)->map(fn ($p, $clave) => ['texto' => $p['texto'], 'url' => $p['url'], 'activa' => $clave === $seccion])->values()
@@ -39,6 +39,8 @@
     } elseif ($seccion === 'finanzas' && $pantallas->isNotEmpty() && ! $pantallas->contains('activa', true)) {
         $padre = $pantallas->filter(fn ($p) => str_starts_with(url()->current(), $p['url'] . '/'))->sortByDesc(fn ($p) => strlen($p['url']))->first();
         $regresar = ($padre ?? $pantallas->first())['url'];
+    } elseif (request()->routeIs('metas.show')) {
+        $regresar = route('metas.index');
     }
     $tituloMovil = $regresar ? $titulo : match (true) {
         (bool) $plan => 'Plan',

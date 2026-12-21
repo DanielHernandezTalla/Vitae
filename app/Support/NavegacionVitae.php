@@ -19,6 +19,7 @@ class NavegacionVitae
         'tareas' => ['Tareas', 'tareas.index', 'square-check-big', 'tareas', ['tareas']],
         'rutina' => ['Rutina', 'rutina.index', 'sun', 'rutina', ['rutina']],
         'semana' => ['Mi semana', 'semana.index', 'calendar-days', 'semana', ['semana']],
+        'metas' => ['Metas', 'metas.index', 'target', 'metas', ['metas']],
         'diario' => ['Diario', 'diario.index', 'notebook-pen', 'diario', ['diario']],
         'finanzas' => ['Finanzas', 'finanzas.index', 'wallet', 'finanzas', ['finanzas']],
     ];
@@ -27,7 +28,7 @@ class NavegacionVitae
     public const PESTANAS = ['hoy', 'plan', 'finanzas', 'diario'];
 
     /** Secciones dentro de Plan, en el orden del selector (clave => texto corto). */
-    public const PLAN = ['rutina' => 'Rutina', 'tareas' => 'Tareas', 'semana' => 'Semana'];
+    public const PLAN = ['rutina' => 'Rutina', 'tareas' => 'Tareas', 'semana' => 'Semana', 'metas' => 'Metas'];
 
     /** @return array<string, array{texto: string, url: string, icono: string, activa: list<string>}> */
     public static function secciones(?User $usuario): array

@@ -21,9 +21,10 @@ Las tablas no se crean con migraciones de Laravel: se crean con scripts SQL repe
 | 6 | `Modules/Semana/database/sql/01_semana.sql` | `schedule_rows`, `schedule_tags`, `schedule_items`, `schedule_entries`, `week_notes` |
 | 7 | `Modules/Diario/database/sql/01_diario.sql` | `journal_entries` |
 | 8 | `Modules/Finanzas/database/sql/01_finanzas.sql` | `categories`, `accounts`, `account_rates`, `term_deposits`, `securities`, `security_prices`, `stock_trades`, `transactions`, `net_worth_snapshots` |
+| 9 | `Modules/Metas/database/sql/01_metas.sql` | `goals`, `goal_steps` |
 
 Cada script de módulo también registra el módulo en `modulos` (con su categoría, pantalla y permiso: `tareas`, `rutina`,
-`semana`, `diario`, `finanzas`) y agrega ese permiso a los roles **Administrador** y **Personal**.
+`semana`, `diario`, `finanzas`, `metas`) y agrega ese permiso a los roles **Administrador** y **Personal**.
 
 ## Correrlos todos
 

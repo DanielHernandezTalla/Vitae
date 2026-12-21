@@ -49,6 +49,7 @@
             "Modules\\Notas\\": "Modules/Notas/",
             "Modules\\Vitae\\": "Modules/Vitae/",
             "Modules\\Tareas\\": "Modules/Tareas/",
+            "Modules\\Metas\\": "Modules/Metas/",
             "Modules\\Rutina\\": "Modules/Rutina/",
             "Modules\\Semana\\": "Modules/Semana/",
             "Modules\\Diario\\": "Modules/Diario/",

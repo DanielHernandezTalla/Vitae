@@ -738,7 +738,7 @@ Rutina, Tareas, Semana y, cuando exista, Metas, con un selector arriba. Cuenta, 
 
 **Fase R5 — Metas y notificaciones**
 
-- [ ] Metas con pasos y avance, dentro de Plan
+- [x] Metas con pasos y avance, dentro de Plan
 - [ ] Notificaciones push y centro de avisos (campana en Hoy)
 
 ## Anexo: tu rutina y tu semana actuales
