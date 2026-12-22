@@ -7,7 +7,7 @@
 
     @include('finanzas::partials.organizar-cuentas')
 
-    <div x-data x-init="@if (request()->boolean('nueva') || ($errors->any() && old('kind'))) $nextTick(() => window.abrirHoja('nueva-cuenta')) @endif" class="mx-auto max-w-3xl space-y-4">
+    <div x-data x-init="@if (request()->boolean('nueva') || ($errors->any() && old('kind'))) $nextTick(() => window.abrirHoja('nueva-cuenta')) @endif" class="space-y-4 lg:grid lg:grid-cols-2 lg:items-start lg:gap-x-7 lg:gap-y-4 lg:space-y-0">
         @forelse ($grupos as $g)
             <section class="v-tarjeta" aria-label="{{ $g['nombre'] }}">
                 <div class="mb-2 flex items-center justify-between gap-2">
@@ -31,7 +31,7 @@
         @endforelse
 
         @if (count($archivadas))
-            <details class="v-tarjeta group">
+            <details class="v-tarjeta group lg:col-span-2">
                 <summary class="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-2 text-sm font-bold text-ink">
                     <span>Archivadas ({{ count($archivadas) }})</span>
                     <x-lucide-chevron-down class="h-5 w-5 text-muted transition-transform group-open:rotate-180" />

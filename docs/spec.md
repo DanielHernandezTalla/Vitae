@@ -784,9 +784,9 @@ pesos de letra hasta 600. Las hojas se abren como ventana al centro.
 
 **Fase E3 — Finanzas**
 
-- [ ] Patrimonio, cuentas apiladas y detalle de cuenta
-- [ ] Movimientos en lista ligera (sin la tabla marina), Presupuesto, Ingresos y Gastos fijos
-- [ ] Inversiones y Acciones
+- [x] Patrimonio, cuentas apiladas y detalle de cuenta
+- [x] Movimientos en lista ligera (sin la tabla marina), Presupuesto, Ingresos y Gastos fijos
+- [x] Inversiones y Acciones
 
 **Fase E4 — Lo demás y limpieza**
 

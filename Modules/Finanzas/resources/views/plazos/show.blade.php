@@ -13,19 +13,19 @@
 @endphp
 
 <x-vitae-layout :titulo="$d['nombre']" seccion="finanzas" :subtitulo="$d['cuenta'] . ' · ' . $d['tasaTexto'] . ' anual · ' . $d['pagoTexto']">
-    <div class="mx-auto max-w-3xl space-y-4">
+    <div class="max-w-3xl space-y-4">
         <section class="v-tarjeta space-y-4" aria-label="Avance">
             <div class="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                    <span class="v-etiqueta {{ $d['estado'] === 'matured' ? '!bg-gold/25' : '' }}">{{ $d['estadoTexto'] }}</span>
-                    <x-money :cents="$d['capital']" class="mt-2 block text-[34px] font-bold leading-tight text-ink" />
+                    <span class="v-secundario block !text-[15px] {{ $d['estado'] === 'matured' ? '!text-[#8F5A12] dark:!text-[#E9B36C]' : '' }}">{{ $d['estadoTexto'] }}</span>
+                    <x-money :cents="$d['capital']" class="mt-1 block text-[34px] font-semibold leading-tight tracking-tight text-ink" />
                     <span class="text-[13px] text-muted">Capital · {{ $d['dias'] }} días, del {{ $fecha($d['inicio'], 'D MMM') }} al {{ $fecha($d['vence'], 'D MMM YYYY') }}</span>
                 </div>
             </div>
 
             @unless ($liquidada)
                 <div>
-                    <div class="v-avance"><span style="width: {{ $d['avance'] }}%"></span></div>
+                    <div class="v-avance v-avance-azul"><span style="width: {{ $d['avance'] }}%"></span></div>
                     <div class="mt-1.5 flex justify-between text-[13px] text-muted">
                         <span>{{ $d['avance'] }}% del plazo</span>
                         <span>{{ $d['diasRestantes'] === 0 ? 'Vence hoy o ya venció' : 'Faltan ' . $d['diasRestantes'] . ' días' }}</span>
@@ -169,7 +169,7 @@
                         @foreach (['reinvertir_todo' => 'Reinvertir capital + intereses', 'reinvertir_capital' => 'Reinvertir solo el capital', 'disponible' => 'Dejarlo disponible en ' . $d['cuenta'], 'transferir' => 'Transferirlo a otra cuenta'] as $valor => $texto)
                             <label class="cursor-pointer">
                                 <input type="radio" name="destino" value="{{ $valor }}" x-model="destino" class="peer sr-only">
-                                <span class="flex min-h-[48px] items-center rounded-xl border border-soft px-3 text-sm font-bold text-muted peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-gold">{{ $texto }}</span>
+                                <span class="flex min-h-[48px] items-center rounded-xl border border-soft px-3 text-sm font-bold text-muted peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-azul">{{ $texto }}</span>
                             </label>
                         @endforeach
                     </div>

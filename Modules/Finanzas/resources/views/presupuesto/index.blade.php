@@ -25,7 +25,7 @@
             form: null,
             editar(c) { this.form = { ...c, monto: c.monto }; window.abrirHoja('presupuesto') },
             nuevo() { this.form = { id: @js($p['sinPresupuesto'][0]['id'] ?? null), nombre: null, periodo: 'month', monto: '', nueva: true }; window.abrirHoja('presupuesto') },
-        }" @presupuesto:nuevo.window="nuevo()" class="mx-auto max-w-3xl">
+        }" @presupuesto:nuevo.window="nuevo()" class="max-w-3xl">
 
         @if ($p['items'])
             <section class="v-tarjeta flex items-center gap-[18px]" aria-label="Lo que te queda">

@@ -12,7 +12,7 @@
 <x-vitae-layout titulo="Ingresos" seccion="finanzas" subtitulo="De dónde te llega dinero y a dónde va cada parte"
     :botones="[['name' => 'Agregar ingreso', 'icon' => 'plus-lg', 'href' => '#agregar', 'onclick' => 'event.preventDefault(); window.dispatchEvent(new CustomEvent(\'ingresos:fuente\'))']]">
 
-    <div class="mx-auto max-w-3xl" x-data x-init="@if ($abrir) $nextTick(() => window.dispatchEvent(new CustomEvent('ingresos:repartir', { detail: @js(collect($pendientes)->firstWhere('id', $abrir)) }))) @endif">
+    <div class="max-w-3xl" x-data x-init="@if ($abrir) $nextTick(() => window.dispatchEvent(new CustomEvent('ingresos:repartir', { detail: @js(collect($pendientes)->firstWhere('id', $abrir)) }))) @endif">
         <section class="v-tarjeta">
             <span class="v-secundario block !text-[15px]">En {{ $nombreMes }} te han entrado</span>
             <x-money :cents="$mes" class="block text-[34px] font-semibold leading-tight tracking-tight" />

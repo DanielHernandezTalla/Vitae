@@ -53,7 +53,7 @@
                     @foreach (['auto' => ['Automática', 'monitor-smartphone'], 'light' => ['Clara', 'sun'], 'dark' => ['Oscura', 'moon']] as $valor => [$texto, $icono])
                         <label class="cursor-pointer">
                             <input type="radio" name="theme" value="{{ $valor }}" class="peer sr-only" @checked(($usuario->theme ?? 'auto') === $valor)>
-                            <span class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-2xl border border-soft text-sm font-bold text-muted transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-gold">
+                            <span class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-2xl border border-soft text-sm font-bold text-muted transition-colors peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-azul">
                                 <x-dynamic-component :component="'lucide-' . $icono" class="h-5 w-5" />
                                 {{ $texto }}
                             </span>
@@ -251,7 +251,7 @@
                                 @foreach ($colores as $color)
                                     <label class="cursor-pointer">
                                         <input type="radio" name="color" value="{{ $color }}" x-model="cat.color" class="peer sr-only">
-                                        <span class="block h-10 w-10 rounded-full ring-offset-2 ring-offset-surface peer-checked:ring-2 peer-checked:ring-gold peer-focus-visible:ring-2 peer-focus-visible:ring-gold" style="background-color: {{ $color }}"></span>
+                                        <span class="block h-10 w-10 rounded-full ring-offset-2 ring-offset-surface peer-checked:ring-2 peer-checked:ring-gold peer-focus-visible:ring-2 peer-focus-visible:ring-azul" style="background-color: {{ $color }}"></span>
                                         <span class="sr-only">{{ $color }}</span>
                                     </label>
                                 @endforeach

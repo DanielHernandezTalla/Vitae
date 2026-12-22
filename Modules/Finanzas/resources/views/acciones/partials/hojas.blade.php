@@ -29,7 +29,7 @@
                     @foreach (['buy' => 'Compra', 'sell' => 'Venta'] as $valor => $texto)
                         <label class="cursor-pointer">
                             <input type="radio" name="side" value="{{ $valor }}" x-model="op.side" class="peer sr-only">
-                            <span class="flex min-h-[44px] items-center justify-center rounded-xl text-sm font-bold text-muted peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-gold">{{ $texto }}</span>
+                            <span class="flex min-h-[44px] items-center justify-center rounded-xl text-sm font-bold text-muted peer-checked:bg-surface peer-checked:text-ink peer-checked:shadow-sm peer-focus-visible:ring-2 peer-focus-visible:ring-azul">{{ $texto }}</span>
                         </label>
                     @endforeach
                 </div>
@@ -134,7 +134,7 @@
                 @foreach (\Modules\Finanzas\Entities\Security::TIPOS as $valor => $texto)
                     <label class="cursor-pointer">
                         <input type="radio" name="kind" value="{{ $valor }}" class="peer sr-only" @checked(old('kind', 'etf') === $valor)>
-                        <span class="flex min-h-[48px] items-center justify-center rounded-xl border border-soft text-sm font-bold text-muted peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-gold">{{ $texto }}</span>
+                        <span class="flex min-h-[48px] items-center justify-center rounded-xl border border-soft text-sm font-bold text-muted peer-checked:border-ink peer-checked:bg-ink peer-checked:text-canvas peer-focus-visible:ring-2 peer-focus-visible:ring-azul">{{ $texto }}</span>
                     </label>
                 @endforeach
             </div>

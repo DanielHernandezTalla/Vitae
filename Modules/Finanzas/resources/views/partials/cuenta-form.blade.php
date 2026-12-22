@@ -115,7 +115,7 @@
                 @foreach ($colores as $color)
                     <label class="cursor-pointer">
                         <input type="radio" name="color" value="{{ $color }}" class="peer sr-only" @checked(old('color', $cuenta?->color ?? $colores[0]) === $color)>
-                        <span class="block h-10 w-10 rounded-full ring-offset-2 ring-offset-surface peer-checked:ring-2 peer-checked:ring-gold peer-focus-visible:ring-2 peer-focus-visible:ring-gold" style="background-color: {{ $color }}"></span>
+                        <span class="block h-10 w-10 rounded-full ring-offset-2 ring-offset-surface peer-checked:ring-2 peer-checked:ring-azul peer-focus-visible:ring-2 peer-focus-visible:ring-azul" style="background-color: {{ $color }}"></span>
                         <span class="sr-only">{{ $color }}</span>
                     </label>
                 @endforeach

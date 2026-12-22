@@ -14,7 +14,7 @@
 @endphp
 
 <x-vitae-layout titulo="Historial" seccion="finanzas" subtitulo="Tu presupuesto contra lo que gastaste">
-    <div class="mx-auto max-w-3xl">
+    <div class="max-w-3xl">
         @if (! $mes)
             <section class="v-tarjeta">
                 <x-estado-vacio texto="Cuando tengas presupuesto, aquí verás mes por mes si lo cumpliste." boton="Ir a Presupuesto" :href="route('finanzas.presupuesto')" />

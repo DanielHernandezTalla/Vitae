@@ -139,6 +139,10 @@
     .v-avance > span {
         @apply block h-full rounded-full bg-gold transition-[width] duration-300;
     }
+    /* Avance que no es de la rutina (límite de la tarjeta, crédito, presupuesto): azul; el dorado es solo de la rutina */
+    .v-avance-azul > span {
+        @apply bg-azul;
+    }
 
     /* ===== Piezas del diseño móvil ===== */
 

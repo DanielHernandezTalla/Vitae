@@ -18,7 +18,7 @@
     <span class="text-right">
         <x-money :cents="$saldo" class="block text-[15px] font-bold {{ $c['esDeuda'] && $saldo > 0 ? 'text-loss' : 'text-ink' }}" />
         @if ($c['esDeuda'])
-            <span class="block text-[11px] font-semibold uppercase tracking-wide text-muted">{{ $saldo >= 0 ? 'Debes' : 'A favor' }}</span>
+            <span class="block text-xs text-muted">{{ $saldo >= 0 ? 'Debes' : 'A favor' }}</span>
         @endif
     </span>
 </a>

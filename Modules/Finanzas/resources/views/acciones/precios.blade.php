@@ -6,7 +6,7 @@
 @endphp
 
 <x-vitae-layout titulo="Capturar precios" seccion="finanzas" subtitulo="El precio de hoy de cada posición, como lo ves en tu casa de bolsa">
-    <form method="POST" action="{{ route('finanzas.precios.store') }}" class="v-tarjeta mx-auto max-w-xl space-y-4">
+    <form method="POST" action="{{ route('finanzas.precios.store') }}" class="v-tarjeta max-w-xl space-y-4">
         @csrf
         <div class="max-w-[200px]">
             <label for="precios-fecha" class="mb-1.5 block text-sm font-bold text-ink">Fecha</label>

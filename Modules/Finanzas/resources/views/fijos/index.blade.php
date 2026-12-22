@@ -14,7 +14,7 @@
 <x-vitae-layout titulo="Gastos fijos" seccion="finanzas" subtitulo="Lo que pagas cada mes y qué falta"
     :botones="[['name' => 'Agregar gasto fijo', 'icon' => 'plus-lg', 'href' => '#agregar', 'onclick' => 'event.preventDefault(); window.dispatchEvent(new CustomEvent(\'fijos:editar\'))']]">
 
-    <div class="mx-auto max-w-3xl" x-data="{
+    <div class="max-w-3xl" x-data="{
             abierto: null,
             enviando: false,
             async mandar(url) {

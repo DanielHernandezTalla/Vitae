@@ -1,7 +1,7 @@
 {{--
     Detalle de una cuenta: saldo grande (deudas: lo que debes), datos de tarjeta o crédito, botones Gasto / Ingreso /
-    Transferir (o Pagar) / Conciliar y los movimientos del mes por día. En escritorio, las demás cuentas a la izquierda.
-    Celular (Diseño móvil): tarjeta del color de la cuenta con el saldo, botones en fila y listas agrupadas.
+    Transferir (o Pagar) / Conciliar y los movimientos del mes por día. El mismo estilo en celular y computadora: tarjeta
+    del color de la cuenta con el saldo, botones en fila y listas agrupadas. En computadora, las demás cuentas a la izquierda.
 --}}
 @php
     use App\Support\Dinero;
@@ -33,12 +33,12 @@
 
         {{-- ===== Detalle ===== --}}
         <div class="space-y-4">
-            {{-- Celular: la tarjeta de la cuenta --}}
+            {{-- La tarjeta de la cuenta --}}
             @php
                 $colorCuenta = $cuenta->color ?: (\Modules\Finanzas\Http\Controllers\NetWorthController::COLORES[$cuenta->kind] ?? '#3A4A68');
                 $hayApartados = ($apartados['apartado'] ?? 0) > 0;
             @endphp
-            <section class="flex min-h-[140px] flex-col justify-between gap-3 rounded-[24px] p-[18px] text-white lg:hidden" style="background: {{ $colorCuenta }}" aria-label="Saldo">
+            <section class="flex min-h-[140px] flex-col justify-between gap-3 rounded-[24px] p-[18px] text-white lg:min-h-[160px] lg:rounded-[20px] lg:p-6" style="background: {{ $colorCuenta }}" aria-label="Saldo">
                 <span class="text-[15px] opacity-90">{{ $datos['esDeuda'] ? ($saldoVisible >= 0 ? 'Debes' : 'Saldo a favor') : ($hayApartados ? 'Disponible' : 'Saldo') }}</span>
                 <span class="block">
                     <x-money :cents="$hayApartados ? $apartados['disponible'] : abs($saldoVisible)" class="block text-[34px] font-semibold leading-tight tracking-tight" />
@@ -62,18 +62,7 @@
                 </span>
             </section>
 
-            <section class="v-tarjeta space-y-4 max-lg:!bg-transparent max-lg:!p-0" aria-label="Datos de la cuenta">
-                <div class="hidden items-start gap-3 lg:flex">
-                    <span class="mt-1 h-12 w-1.5 shrink-0 rounded-full" style="background-color: {{ $cuenta->color ?? '#8A94A6' }}"></span>
-                    <div class="min-w-0 flex-1">
-                        <span class="v-etiqueta">{{ $datos['esDeuda'] ? ($saldoVisible >= 0 ? 'Debes' : 'Saldo a favor') : 'Saldo' }}</span>
-                        <x-money :cents="abs($saldoVisible)" class="mt-2 block text-[34px] font-bold leading-tight lg:text-[44px] {{ $datos['esDeuda'] && $saldoVisible > 0 ? 'text-loss' : 'text-ink' }}" />
-                        @if ($apartados['apartado'] > 0)
-                            <span class="mt-1 block text-[15px] text-muted">Disponible <x-money :cents="$apartados['disponible']" class="text-ink" /> · el saldo incluye tus apartados</span>
-                        @endif
-                    </div>
-                </div>
-
+            <section class="space-y-4" aria-label="Datos de la cuenta">
                 {{-- Tarjeta: disponible, uso del límite y fecha de pago --}}
                 @if ($t)
                     @if ($t['limite'] !== null)
@@ -82,7 +71,7 @@
                                 <span>Disponible <x-money :cents="$t['disponible']" class="font-bold {{ $t['disponible'] < 0 ? 'text-loss' : 'text-gain' }}" /></span>
                                 <span>Límite <x-money :cents="$t['limite']" class="font-semibold text-ink" /></span>
                             </div>
-                            <div class="v-avance"><span style="width: {{ $t['uso'] }}%"></span></div>
+                            <div class="v-avance v-avance-azul"><span style="width: {{ $t['uso'] }}%"></span></div>
                         </div>
                     @endif
                     <dl class="grid grid-cols-2 gap-2">
@@ -115,7 +104,7 @@
                                 <span>Pagado <x-money :cents="$cr['pagado']" class="font-bold text-gain" /></span>
                                 <span>de <x-money :cents="$cr['original']" class="font-semibold text-ink" /></span>
                             </div>
-                            <div class="v-avance"><span style="width: {{ $cr['avance'] }}%"></span></div>
+                            <div class="v-avance v-avance-azul"><span style="width: {{ $cr['avance'] }}%"></span></div>
                         </div>
                     @endif
                     @if ($cr['configurado'])
@@ -129,7 +118,7 @@
                                 <dd class="m-0 text-[15px] font-bold text-ink">
                                     @if ($px)
                                         <x-money :cents="$px['pago']" />
-                                        <span class="block text-[12px] font-semibold {{ $diasPx < 0 ? 'text-loss' : ($diasPx <= 3 ? 'text-gold' : 'text-muted') }}">
+                                        <span class="block text-[12px] font-semibold {{ $diasPx < 0 ? 'text-loss' : ($diasPx <= 3 ? 'text-[#8F5A12] dark:text-[#E9B36C]' : 'text-muted') }}">
                                             {{ \Carbon\CarbonImmutable::parse($px['fecha'])->locale('es_MX')->isoFormat('D [de] MMMM') }}
                                             · {{ $diasPx < 0 ? 'atrasado' : ($diasPx === 0 ? 'hoy' : ($diasPx === 1 ? 'mañana' : 'en ' . $diasPx . ' días')) }}
                                         </span>
@@ -183,7 +172,7 @@
                 @endif
 
                 {{-- Acciones --}}
-                <div class="grid grid-cols-4 gap-2 max-lg:gap-2.5">
+                <div class="grid grid-cols-4 gap-2.5">
                     @php
                         $acciones = [
                             ['Gasto', 'minus', $evento(['tipo' => 'expense', 'cuenta' => $cuenta->id])],
@@ -197,7 +186,7 @@
                     @endphp
                     @foreach ($acciones as [$texto, $icono, $click])
                         <button type="button" x-data @click="{!! $click !!}"
-                            class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-2xl border border-soft text-[13px] font-bold text-ink transition-colors hover:bg-soft/50 max-lg:rounded-[20px] max-lg:border-0 max-lg:bg-surface max-lg:font-medium max-lg:text-azul max-lg:active:scale-95">
+                            class="flex min-h-[64px] flex-col items-center justify-center gap-1 rounded-[20px] bg-surface text-[13px] font-medium text-azul transition-transform hover:bg-soft active:scale-95">
                             <x-dynamic-component :component="'lucide-' . $icono" class="h-5 w-5" />
                             {{ $texto }}
                         </button>
@@ -430,17 +419,17 @@
             @endif
 
             {{-- Movimientos del mes --}}
-            <nav class="flex items-center gap-2 max-lg:!mt-7" aria-label="Cambiar de mes">
-                <a href="{{ route('finanzas.cuentas.show', [$cuenta, 'mes' => $anterior]) }}" class="flex h-11 w-11 items-center justify-center rounded-xl border border-soft bg-surface text-ink no-underline hover:bg-soft/50 max-lg:rounded-full max-lg:border-0">
+            <nav class="!mt-7 flex items-center gap-2" aria-label="Cambiar de mes">
+                <a href="{{ route('finanzas.cuentas.show', [$cuenta, 'mes' => $anterior]) }}" class="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink no-underline hover:bg-soft">
                     <x-lucide-chevron-left class="h-5 w-5" /><span class="sr-only">Mes anterior</span>
                 </a>
-                <span class="flex-1 text-center font-titulo text-xl text-ink max-lg:text-[17px] max-lg:font-semibold">{{ $nombreMes }}</span>
+                <span class="flex-1 text-center text-[17px] font-semibold text-ink">{{ $nombreMes }}</span>
                 @if ($siguiente)
-                    <a href="{{ route('finanzas.cuentas.show', [$cuenta, 'mes' => $siguiente]) }}" class="flex h-11 w-11 items-center justify-center rounded-xl border border-soft bg-surface text-ink no-underline hover:bg-soft/50 max-lg:rounded-full max-lg:border-0">
+                    <a href="{{ route('finanzas.cuentas.show', [$cuenta, 'mes' => $siguiente]) }}" class="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-ink no-underline hover:bg-soft">
                         <x-lucide-chevron-right class="h-5 w-5" /><span class="sr-only">Mes siguiente</span>
                     </a>
                 @else
-                    <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-soft text-muted opacity-40 max-lg:rounded-full max-lg:border-0" aria-hidden="true"><x-lucide-chevron-right class="h-5 w-5" /></span>
+                    <span class="flex h-11 w-11 items-center justify-center rounded-full bg-surface text-muted opacity-40" aria-hidden="true"><x-lucide-chevron-right class="h-5 w-5" /></span>
                 @endif
             </nav>
 
@@ -453,7 +442,7 @@
             @endif
 
             <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
-                <button type="button" x-data @click="window.abrirHoja('editar-cuenta')" class="v-btn-secundario max-lg:!bg-surface max-lg:!text-azul">
+                <button type="button" x-data @click="window.abrirHoja('editar-cuenta')" class="v-btn-secundario !bg-surface !text-azul">
                     <x-lucide-pencil class="h-4 w-4" /> Editar cuenta
                 </button>
                 <form method="POST" action="{{ route('finanzas.cuentas.archive', $cuenta) }}">

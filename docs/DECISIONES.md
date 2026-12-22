@@ -264,3 +264,11 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   aparece desde 1280 px para no apretar los títulos a 1024; antes se abre la hoja de edición como ventana. Los botones
   elegidos de las hojas (bloque y días de Rutina, Hecha de Mi semana, Prioridad alta de Tareas) pasan del dorado al
   azul; el dorado queda solo en la barra de avance de la rutina. `x-mood-picker` (solo lo usa Diario) pierde el borde.
+- **Computadora v1.2 (fase E3):** Patrimonio, el detalle de cuenta, Inversiones y Acciones dejan sus bloques de
+  escritorio y usan la vista del celular acomodada en columnas (`inicio-movil` pasa a `inicio-bloques`). En
+  computadora Patrimonio suma lo que el celular no muestra: los intereses por cobrar dentro de Pendiente y los próximos
+  vencimientos; se quitan la barra apilada por grupo y el desglose por cuenta (eso vive en Cuentas, ahora en dos
+  columnas). La tabla de posiciones de Acciones se queda en computadora (siete columnas no caben en una lista) con
+  letra más ligera. Las barras de avance de tarjeta, crédito e inversiones pasan de dorado a azul (`.v-avance-azul`) y
+  los anillos de foco dorados a azul; en Finanzas ya no queda dorado. Las columnas únicas de 768 px se alinean a la
+  izquierda en vez de centrarse, para que empiecen donde empieza el título.

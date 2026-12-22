@@ -204,6 +204,13 @@ piezas que el Diseño móvil (abajo), sin cortes por media query.
   1280, abre la misma hoja como ventana. Rutina en cuadrícula de 2 × 2. Mi semana: el mapa de los 7 días en grande a la
   izquierda (22 px por hora, con el nombre de cada actividad) y la agenda del día a la derecha. Diario: editor a la
   izquierda, tira de 28 días y entradas a la derecha.
+- **Finanzas (fase E3), también una sola vista:** Patrimonio en dos columnas (izquierda neto con su gráfica, las cuentas
+  como tarjetas de color en cuadrícula de 3, Todo tu dinero y Últimos movimientos; derecha Pendiente, Este mes,
+  Presupuesto / Ingresos / Gastos fijos y Próximos vencimientos). El detalle de cuenta usa la tarjeta del color de la
+  cuenta y los botones redondeados del celular, con las demás cuentas a la izquierda. Inversiones y Acciones: el total
+  y la lista a la izquierda, Por atender o Resultado a la derecha; las posiciones de Acciones siguen como tabla en
+  computadora. Las pantallas de una sola columna (Presupuesto, Ingresos, Gastos fijos, detalles) miden 768 px y van
+  alineadas a la izquierda, con el título. Las barras de avance que no son de la rutina son azules (`.v-avance-azul`).
 
 ## Diseño móvil
 

@@ -23,7 +23,7 @@
 <x-vitae-layout :titulo="$fuente->name" seccion="finanzas" subtitulo="A dónde va cada parte de este ingreso"
     :botones="[['name' => 'Editar ingreso', 'icon' => 'pencil', 'href' => '#editar', 'onclick' => 'event.preventDefault(); window.dispatchEvent(new CustomEvent(\'ingresos:fuente\', { detail: ' . json_encode($datosFuente) . ' }))']]">
 
-    <div class="mx-auto max-w-3xl" x-data="{
+    <div class="max-w-3xl" x-data="{
             r: null,
             base: @js($base),
             editar(r) { this.r = { ...r }; window.abrirHoja('regla') },
