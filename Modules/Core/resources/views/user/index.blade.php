@@ -33,7 +33,7 @@
                     name="name"
                     label="Nombre"
                     icon="search"
-                    placeholder="Nombre, correo, nómina o extensión..."
+                    placeholder="Nombre, correo o nómina..."
                     autofocus
                 />
                 <x-form.select
@@ -68,7 +68,6 @@
                                     'id' => 'Id',
                                     'name' => 'Nombre y correo',
                                     'no_nomina' => 'Nómina',
-                                    'extension' => 'Extensión',
                                 ];
                             @endphp
                             @foreach ($sortableColumns as $column => $label)
@@ -94,7 +93,6 @@
                             @endforeach
                             <th>Verificado</th>
                             <th>Rol</th>
-                            <th class="hidden 2xl:table-cell">Correo jefes</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -124,7 +122,6 @@
                                     </div>
                                 </td>
                                 <td class="text-sm text-gray-600">{{ $user->no_nomina }}</td>
-                                <td class="text-sm tabular-nums text-gray-600">{{ $user->extension ?: '—' }}</td>
                                 <td>
                                     @if ($user->email_verified_at)
                                         <span
@@ -158,7 +155,6 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="hidden text-sm text-gray-600 2xl:table-cell">{{ $user->email_heads }}</td>
                                 <td>
                                     <div class="dsh-flex dsh-gap-2">
                                         @if (in_array('datos.users.show', $permissions->toArray()))
@@ -180,24 +176,6 @@
                                                 title="Cambiar contraseña"
                                             >
                                                 <i class="bi bi-person-lock"></i>
-                                            </button>
-                                        @endif
-                                        @if (in_array('datos.users.update', $permissions->toArray()))
-                                            {{-- El contador sale del store del modal, así se actualiza al agregar/eliminar --}}
-                                            <button
-                                                type="button"
-                                                x-data
-                                                class="dsh-btn dsh-btn-view solo-icono relative"
-                                                title="Afiliaciones"
-                                                @click="$dispatch('abrir-afiliaciones', { id: {{ $user->id }}, nombre: @js($user->name) })"
-                                            >
-                                                <i class="bi bi-diagram-3"></i>
-                                                <span
-                                                    x-show="$store.afiliaciones.de({{ $user->id }}).length"
-                                                    x-text="$store.afiliaciones.de({{ $user->id }}).length"
-                                                    x-cloak
-                                                    class="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-emerald-600 px-1 text-[10px] font-bold leading-none text-white ring-2 ring-white"
-                                                ></span>
                                             </button>
                                         @endif
                                         @if (in_array('datos.users.destroy', $permissions->toArray()))
@@ -226,7 +204,7 @@
                             </tr>
                         @empty
                             <x-tablas.empty-data
-                                :colspan="8"
+                                :colspan="6"
                                 icon="people"
                                 title="No hay usuarios"
                                 message="No se encontraron usuarios con los filtros aplicados"
@@ -240,9 +218,6 @@
     </x-catalogo.pagina>
 
     @include('core::user.modalcreate')
-    @if (in_array('datos.users.update', $permissions->toArray()))
-        @include('core::user.modalafiliaciones')
-    @endif
     {{-- Modales de las filas: se refrescan junto con la tabla (catalogo-ajax.js) --}}
     <x-catalogo.modales>
         @foreach ($users as $user)

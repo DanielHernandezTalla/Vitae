@@ -43,8 +43,6 @@ Route::prefix('core')->middleware('verified')->name('datos.')->group(function ()
     Route::resource('users', UserController::class);
     Route::put('users/password/{id}', [UserController::class, 'changePassword'])->name('users.password');
     Route::put('users/reactivar/{id}', [UserController::class, 'reactivar'])->name('users.reactivar');
-    Route::post('users/afiliaciones/{id}', [UserController::class, 'afiliaciones'])->name('users.afiliaciones');
-    Route::delete('users/afiliaciones/{id}', [UserController::class, 'destroyAfiliaciones'])->name('users.destroyAfiliaciones');
 
     Route::resource('roles', RolesController::class)->except(['create', 'edit']);
     Route::delete('roles/permisos/{id}', [RolesController::class, 'destroyPermissions'])->name('destroyPermissions');

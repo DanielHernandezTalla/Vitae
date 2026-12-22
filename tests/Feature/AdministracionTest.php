@@ -113,9 +113,64 @@ class AdministracionTest extends TestCase
         $this->assertFalse(str_contains($this->get('/core/users')->getContent(), $boton));
 
         $this->actingAs($this->administrador())->putJson("/core/users/password/{$otro->id}", $datos)
-            ->assertOk()->assertJson(['message' => 'Contraseña actualizada.']);
+            ->assertOk()->assertJson(['message' => 'Contraseña actualizada. Se cerraron sus sesiones abiertas.']);
         $this->assertTrue(Hash::check($clave, $otro->fresh()->password));
         $this->assertTrue(str_contains($this->get('/core/users')->getContent(), $boton));
+    }
+
+    #[Test]
+    public function al_cambiar_la_contrasena_se_cierran_las_sesiones_abiertas(): void
+    {
+        $usuario = $this->usuarioCon()->fresh();
+        $sesion = ['password_hash_web' => $usuario->password];
+        $token = $usuario->remember_token;
+
+        $this->withSession($sesion)->actingAs($usuario)->get('/')->assertOk();
+
+        User::find($usuario->id)->cambiarContrasena(Str::password(16));
+
+        $this->assertNotSame($token, $usuario->fresh()->remember_token);
+        $this->withSession($sesion)->actingAs($usuario->fresh())->get('/')->assertRedirect('/login');
+        $this->assertGuest();
+    }
+
+    #[Test]
+    public function quien_cambia_su_propia_contrasena_sigue_dentro(): void
+    {
+        Http::fake(['api.pwnedpasswords.com/*' => Http::response('')]);
+        $admin = $this->administrador();
+        $clave = Str::password(16);
+
+        $this->actingAs($admin)->putJson("/core/users/password/{$admin->id}", ['password' => $clave, 'password_confirmation' => $clave])->assertOk();
+
+        $this->assertTrue(Hash::check($clave, $admin->fresh()->password));
+        $this->actingAs($admin->fresh())->get('/')->assertOk();
+    }
+
+    #[Test]
+    public function editar_un_usuario_conserva_los_datos_que_ya_no_salen_en_la_pantalla(): void
+    {
+        $otro = $this->usuarioCon();
+        $otro->forceFill(['extension' => '1234', 'email_heads' => 'jefe@vitae.test'])->save();
+
+        $this->actingAs($this->administrador())->putJson("/core/users/{$otro->id}", ['name' => 'Nombre nuevo', 'email' => $otro->email])->assertOk();
+
+        $otro = $otro->fresh();
+        $this->assertSame(['Nombre nuevo', '1234', 'jefe@vitae.test'], [$otro->name, $otro->extension, $otro->email_heads]);
+
+        $html = $this->get('/core/users')->getContent();
+        foreach (['Extensión', 'Correo jefes', 'Correos jefes', 'Afiliaciones'] as $texto) {
+            $this->assertFalse(str_contains($html, $texto), "Usuarios ya no lleva $texto");
+        }
+    }
+
+    #[Test]
+    public function administracion_va_en_la_misma_lista_y_abre_su_inicio(): void
+    {
+        $html = $this->actingAs($this->administrador())->get('/')->assertOk()->getContent();
+
+        $this->assertMatchesRegularExpression('/id="lado-finanzas".*id="lado-admin"/s', $html);
+        $this->assertTrue(str_contains($html, 'href="'.route('home.index').'"'));
     }
 
     #[Test]

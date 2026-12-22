@@ -5,13 +5,10 @@ namespace Modules\Core\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UserRequest;
 use App\Mail\VerificationEmail;
-use App\Models\systems;
-use App\Models\systems_has_users;
 use App\Models\User;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -36,8 +33,6 @@ class UserController extends Controller
         $this->middleware('can:datos.users.edit')->only('edit');
         $this->middleware('can:datos.users.update')->only('update');
         $this->middleware('can:datos.users.destroy')->only(['destroy', 'reactivar']);
-        // Afiliaciones: no tienen permiso propio; son parte de editar al usuario
-        $this->middleware('can:datos.users.update')->only(['afiliaciones', 'destroyAfiliaciones']);
     }
 
     /**
@@ -54,7 +49,7 @@ class UserController extends Controller
         $roles = Role::orderBy('name')->get();
 
         // Columnas permitidas para ordenar + dirección segura
-        $allowedSort = ['id' => 'users.id', 'name' => 'users.name', 'no_nomina' => 'users.no_nomina', 'extension' => 'users.extension'];
+        $allowedSort = ['id' => 'users.id', 'name' => 'users.name', 'no_nomina' => 'users.no_nomina'];
         $sortBy = isset($allowedSort[$request->sort_by]) ? $request->sort_by : 'id';
         $direction = strtolower($request->direction) === 'desc' ? 'desc' : 'asc';
 
@@ -70,23 +65,14 @@ class UserController extends Controller
             ->where(function ($query) use ($name) {
                 $query->where('users.name', 'like', '%' . $name . '%')
                     ->orWhere('users.email', 'like', '%' . $name . '%')
-                    ->orWhere('users.no_nomina', 'like', '%' . $name . '%')
-                    ->orWhere('users.extension', 'like', '%' . $name . '%');
+                    ->orWhere('users.no_nomina', 'like', '%' . $name . '%');
             })
             ->orderBy($allowedSort[$sortBy], $direction)
             ->paginate($paginate)
             ->appends(request()->query());
 
-        // Afiliaciones de los usuarios de esta página (para el modal, sin consultar por usuario)
-        $sistemas = systems::orderBy('name')->get(['id', 'name', 'db_name']);
-        $afiliaciones = systems_has_users::join('systems', 'systems.id', 'systems_has_users.system_id')
-            ->whereIn('systems_has_users.user_id', $users->pluck('id'))
-            ->orderBy('systems.name')
-            ->get(['systems_has_users.user_id', 'systems_has_users.system_id', 'systems_has_users.serie_filial', 'systems.name', 'systems.db_name'])
-            ->groupBy('user_id');
-
         // Retornar la vista con los usuarios y el nombre filtrado
-        return view('core::user.index', compact('roles', 'users', 'sortBy', 'direction', 'sistemas', 'afiliaciones'));
+        return view('core::user.index', compact('roles', 'users', 'sortBy', 'direction'));
     }
 
     /**
@@ -121,9 +107,7 @@ class UserController extends Controller
                 // Nombre con la primera letra de cada palabra en mayúscula, aunque se escriba a mano
                 'name' => DirectorioEmpleados::nombrePropio($request->name),
                 'no_nomina' => $request->no_nomina,
-                'extension' => $request->extension,
                 'email' => $request->email,
-                'email_heads' => $request->email_heads,
                 'password' => bcrypt($password),
                 'remember_token' => Str::random(10),
             ]);
@@ -210,12 +194,9 @@ class UserController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'no_nomina' => 'nullable|numeric|max:999999|unique:users,no_nomina,' . $id,
-            'extension' => ['nullable', 'regex:/^[0-9]{1,10}$/'],
             'email' => 'required|string|email|max:255|unique:users,email,' . $id,
             'roles' => 'nullable|array', // Cambiado de idRols a roles como array
             'roles.*' => 'exists:roles,id', // Validar que cada rol exista
-        ], [
-            'extension.regex' => 'La extensión solo lleva números (hasta 10 dígitos).',
         ]);
 
         try {
@@ -229,9 +210,7 @@ class UserController extends Controller
             $user->update([
                 'name' => $request->name,
                 'no_nomina' => $request->no_nomina,
-                'extension' => $request->extension,
                 'email' => $request->email,
-                'email_heads' => $request->email_heads,
             ]);
 
             // Obtener IDs de roles válidos
@@ -262,101 +241,6 @@ class UserController extends Controller
 
             return back()->with('error', 'Error al actualizar: ' . $e->getMessage());
         }
-    }
-
-    /**
-     * Agrega una afiliación (usuario ↔ sistema externo, con su serie/id en ese sistema).
-     * Responde JSON al modal del catálogo; a la vista de detalle le sigue redirigiendo.
-     * La tabla no tiene id: una afiliación es system_id + user_id, así que no se permite
-     * repetir el sistema (al eliminar se borrarían las dos).
-     */
-    public function afiliaciones(Request $request, string $id)
-    {
-        $user = User::findOrFail($id);
-
-        $datos = $request->validate([
-            'sitema_id' => 'required|exists:systems,id',
-            'serie_filial' => 'required|string|max:100',
-        ], [
-            'sitema_id.required' => 'Selecciona un sistema.',
-            'sitema_id.exists' => 'El sistema seleccionado no existe.',
-            'serie_filial.required' => 'La serie filial es obligatoria.',
-            'serie_filial.max' => 'La serie filial no debe pasar de 100 caracteres.',
-        ]);
-
-        $serie = trim($datos['serie_filial']);
-
-        if (systems_has_users::where('system_id', $datos['sitema_id'])->where('user_id', $user->id)->exists()) {
-            $mensaje = 'El usuario ya tiene una afiliación con ese sistema. Elimínala primero si quieres cambiar la serie.';
-
-            return $request->expectsJson()
-                ? response()->json(['message' => $mensaje, 'errors' => ['sitema_id' => [$mensaje]]], 422)
-                : back()->with('error', $mensaje);
-        }
-
-        try {
-            systems_has_users::create([
-                'system_id' => $datos['sitema_id'],
-                'user_id' => $user->id,
-                'serie_filial' => $serie,
-            ]);
-        } catch (Throwable $e) {
-            report($e);
-
-            return $request->expectsJson()
-                ? response()->json(['message' => 'No se pudo guardar la afiliación.'], 500)
-                : back()->with('error', 'Error al actualizar.');
-        }
-
-        if ($request->expectsJson()) {
-            $sistema = systems::find($datos['sitema_id']);
-
-            return response()->json([
-                'message' => 'Afiliación agregada.',
-                'afiliacion' => [
-                    'system_id' => (string) $sistema->id,
-                    'name' => $sistema->name,
-                    'db_name' => $sistema->db_name,
-                    'serie_filial' => $serie,
-                ],
-            ]);
-        }
-
-        return redirect()->back()->with('success', 'Operación realizada con éxito!');
-    }
-
-    /**
-     * Elimina la afiliación del usuario con un sistema (IdAfiliacion = system_id).
-     */
-    public function destroyAfiliaciones(Request $request, string $id)
-    {
-        if (empty($request->IdAfiliacion)) {
-            return $request->expectsJson()
-                ? response()->json(['message' => 'Falta indicar la afiliación a eliminar.'], 422)
-                : back()->with('error', 'El campo serie_filial no puede ser nulo.');
-        }
-
-        try {
-            // Buscamos y eliminamos el registro
-            $borradas = systems_has_users::where([
-                ['system_id', '=', $request->IdAfiliacion],
-                ['user_id', '=', $id],
-            ])->delete();
-        } catch (Throwable $e) {
-            report($e);
-
-            return $request->expectsJson()
-                ? response()->json(['message' => 'No se pudo eliminar la afiliación.'], 500)
-                : back()->with('error', 'Error al actualizar.');
-        }
-
-        if ($request->expectsJson()) {
-            return $borradas
-                ? response()->json(['message' => 'Afiliación eliminada.'])
-                : response()->json(['message' => 'La afiliación ya no existe.'], 404);
-        }
-
-        return redirect()->back()->with('success', 'Operación realizada con éxito!');
     }
 
     /**
@@ -416,13 +300,15 @@ class UserController extends Controller
 
         try {
             // Actualizar la contraseña del usuario
-            User::where('id', $id)->update([
-                'password' => Hash::make($request['password']),
-            ]);
+            $propia = (string) $request->user()->id === $id;
+            ($propia ? $request->user() : User::findOrFail($id))->cambiarContrasena($request['password']);
+            $mensaje = $propia
+                ? 'Contraseña actualizada. Se cerró tu sesión en los demás equipos.'
+                : 'Contraseña actualizada. Se cerraron sus sesiones abiertas.';
 
             return $request->wantsJson()
-                ? response()->json(['message' => 'Contraseña actualizada.'])
-                : back()->with('success', 'Contraseña actualizada.');
+                ? response()->json(['message' => $mensaje])
+                : back()->with('success', $mensaje);
         } catch (Throwable $e) {
             report($e);
 

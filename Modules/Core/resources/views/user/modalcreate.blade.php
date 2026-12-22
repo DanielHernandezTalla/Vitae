@@ -65,7 +65,7 @@
                 <span x-text="elegido"></span>
             </p>
             <p x-show="!elegido" class="m-0 mt-2 text-[11px] text-gray-500">
-                Llena nombre, nómina y correos con los datos de Vacaciones. Revísalos antes de guardar.
+                Llena nombre, nómina y correo con los datos de Vacaciones. Revísalos antes de guardar.
             </p>
         </div>
 
@@ -94,8 +94,8 @@
             @enderror
         </div>
 
-        <div class="mb-3 grid grid-cols-12 gap-3">
-            <div class="col-span-6">
+        <div class="mb-3">
+            <div>
                 <!-- Número de Nómina -->
                 <label class="mb-1 block text-xs font-medium text-gray-600">
                     Nómina
@@ -117,28 +117,6 @@
                 </div>
             </div>
 
-            <div class="col-span-6">
-                {{-- Extensión telefónica --}}
-                <label class="mb-1 block text-xs font-medium text-gray-600">
-                    Extensión
-                </label>
-                <div class="flex">
-                    <span
-                        class="inline-flex items-center rounded-l-md border border-gray-300 bg-gray-50 px-3 text-gray-500"
-                    >
-                        <i class="bi bi-telephone"></i>
-                    </span>
-                    <input
-                        type="text"
-                        name="extension"
-                        inputmode="numeric"
-                        maxlength="10"
-                        class="w-full rounded-e-md border border-l-0 border-gray-300 px-3 py-2 text-xs text-gray-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
-                        placeholder="1234"
-                        value="{{ old('extension') }}"
-                    >
-                </div>
-            </div>
         </div>
 
         <!-- Correo -->
@@ -162,30 +140,6 @@
                 >
             </div>
             @error('email')
-                <span class="mt-1 text-xs text-red-600">{{ $message }}</span>
-            @enderror
-        </div>
-
-        <!-- Correos jefes -->
-        <div class="mb-3">
-            <label class="mb-1 block text-xs font-medium text-gray-600">
-                Correos jefes
-            </label>
-            <div class="flex">
-                <span
-                    class="inline-flex items-center rounded-l-md border border-gray-300 bg-gray-50 px-3 text-gray-500">
-                    <i class="bi bi-envelope-plus"></i>
-                </span>
-                <input
-                    type="text"
-                    id="emailHeads"
-                    name="email_heads"
-                    class="w-full rounded-e-md border border-l-0 border-gray-300 px-3 py-2 text-xs text-gray-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
-                    placeholder="Correos de tus jefes"
-                    tabindex="5"
-                >
-            </div>
-            @error('email_heads')
                 <span class="mt-1 text-xs text-red-600">{{ $message }}</span>
             @enderror
         </div>
@@ -317,7 +271,6 @@
                 poner('nomUsuario', e.nombre);
                 poner('noNomina', e.nomina);
                 poner('correo', e.correo);
-                poner('emailHeads', e.correo_jefe);
                 this.elegido = 'Datos de ' + e.nombre + (e.puesto ? ' · ' + e.puesto : '') + (e.correo ? '' : ' (sin correo en Vacaciones: captúralo)');
                 this.texto = '';
                 this.resultados = [];

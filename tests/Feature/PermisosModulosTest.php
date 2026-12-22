@@ -102,11 +102,12 @@ class PermisosModulosTest extends TestCase
             ->assertDontSee('Administración')
             ->assertSee('Cerrar sesión');
 
-        // Fuera de Finanzas sus pantallas no se listan; Plan sí, con las de Tareas y Rutina
+        // Fuera de Finanzas sus pantallas van plegadas; las de Plan (Tareas y Rutina), desplegadas
         $this->get('/tareas')->assertOk()
             ->assertSee(['href="'.route('tareas.index').'"', 'aria-current="page"', 'v-lado-actual'], false)
             ->assertSee(route('rutina.semana'))
-            ->assertDontSee(route('finanzas.movimientos'));
+            ->assertSee('id="lado-plan" x-show="abierta"  class', false)
+            ->assertSee('id="lado-finanzas" x-show="abierta"  x-cloak', false);
     }
 
     #[Test]

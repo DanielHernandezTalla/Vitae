@@ -7,7 +7,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Validation\Rules\Password;
 use Modules\Core\Services\FotoPerfilService;
@@ -154,9 +153,9 @@ class PerfilController extends Controller
             'password.different' => 'La contraseña nueva debe ser distinta de la actual.',
         ]);
 
-        Auth::user()->update(['password' => Hash::make($request->password)]);
+        Auth::user()->cambiarContrasena($request->password);
 
-        return back()->with('success', 'Contraseña actualizada.')->with('perfil_tab', 'seguridad');
+        return back()->with('success', 'Contraseña actualizada. Se cerró tu sesión en los demás equipos.')->with('perfil_tab', 'seguridad');
     }
 
     /** El usuario corrige su propia extensión telefónica (el admin también la edita en el catálogo de usuarios) */

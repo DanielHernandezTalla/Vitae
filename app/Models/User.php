@@ -8,11 +8,14 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Str;
 use Laravel\Sanctum\HasApiTokens;
 use Spatie\Permission\Contracts\Role;
 use App\Services\UserClock;
@@ -90,6 +93,19 @@ class User extends Authenticatable implements MustVerifyEmail
             now()->addMinutes(60),
             ['id' => $this->id, 'hash' => sha1($this->email)]
         );
+    }
+
+    /**
+     * Cambia la contraseña y cierra las sesiones abiertas en otros equipos: el middleware AuthenticateSession las saca
+     * en su siguiente petición, y el token nuevo anula "Mantener sesión". Si es la cuenta en sesión, este equipo sigue dentro.
+     */
+    public function cambiarContrasena(string $nueva): void
+    {
+        $this->forceFill(['password' => Hash::make($nueva), 'remember_token' => Str::random(60)])->save();
+
+        if ((string) Auth::id() === (string) $this->id && request()->cookies->has(Auth::guard()->getRecallerName())) {
+            Auth::login($this, true);
+        }
     }
 
     /** Hora y día del usuario en su zona horaria (Vitae nunca usa now() directo). */

@@ -29,7 +29,6 @@ class UserRequest extends FormRequest
         return [
             'name' => ['required'],
             'no_nomina' => ['nullable', 'numeric', 'max:999999', Rule::unique('users')->ignore($this->input('id'), 'id')],
-            'extension' => ['nullable', 'regex:/^[0-9]{1,10}$/'],
             'email' => ['required', 'email', Rule::unique('users')->ignore($this->input('id'), 'id')],
             // 'password' => ['required', 'max:50', Password::min(8)
             //     ->mixedCase()
@@ -49,7 +48,6 @@ class UserRequest extends FormRequest
             'idRol.min' => 'Seleccione un rol',
             'email.required' => 'El correo es requerido',
             'email.email' => 'Ingrese un correo correcto',
-            'extension.regex' => 'La extensión solo lleva números (hasta 10 dígitos).',
         ];
     }
 }

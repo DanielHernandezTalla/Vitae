@@ -38,6 +38,8 @@ class Kernel extends HttpKernel
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
             \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            // Al cambiar la contraseña se cierran las sesiones abiertas en otros equipos (la sesión guarda su hash)
+            \Illuminate\Session\Middleware\AuthenticateSession::class,
             \App\Http\Middleware\CerrarSesionInactivos::class,
             // Catálogos con AJAX: redirect con mensaje -> JSON cuando el formulario se envió por fetch
             \App\Http\Middleware\RespuestaAjax::class,

@@ -189,10 +189,10 @@ híbrido** en todas las pantallas, también las de administración del Core (fas
 piezas que el Diseño móvil (abajo), sin cortes por media query.
 
 - **Barra lateral** (`x-navegacion.lateral-vitae`, 248 px): fondo `#E9E9EE` (oscuro `#161618`) con línea a la derecha. Logo,
-  buscador (Ctrl K), las secciones Hoy, Plan, Finanzas y Diario con ícono Lucide de 18 px, y debajo de la sección abierta
+  buscador (Ctrl K), las secciones Hoy, Plan, Finanzas, Diario y Administración (solo con el Core) con ícono Lucide de 18 px, y debajo de la sección abierta
   sus pantallas (las de `type_permissions`). Renglones de 34 px (`.v-lado-item`); la pantalla actual en óvalo blanco con
-  sombra leve (`.v-lado-actual`; oscuro `#2E2E32`) y el ícono de la sección abierta en azul. Abajo, Administración (solo
-  con el Core) y la cuenta: inicial en círculo azul, nombre, enlace a Ajustes y Cerrar sesión.
+  sombra leve (`.v-lado-actual`; oscuro `#2E2E32`) y el ícono de la sección abierta en azul. Abajo, la
+  cuenta: inicial en círculo azul, nombre, enlace a Ajustes y Cerrar sesión.
 - **Encabezado** (`x-encabezado-escritorio`): renglón chico gris (la sección, la fecha en Hoy, o "‹ Regresar" en un
   detalle), título de 34 px semibold y subtítulo. Acciones a la derecha: píldoras con texto (la primera azul,
   `.v-btn-principal`; las demás `.v-btn-secundario`) y la campana como botón redondo.
@@ -214,7 +214,8 @@ piezas que el Diseño móvil (abajo), sin cortes por media query.
 - **Ajustes, Avisos y login (fase E4):** Ajustes en dos columnas (izquierda Perfil y Categorías; derecha, 380 px, cuenta,
   huella, avisos y cerrar sesión). Avisos en una columna de 768 px alineada a la izquierda. Login: la escena del amanecer
   a la izquierda (54 %) y el formulario a la derecha sobre el fondo liso, sin tarjeta.
-- **Administración (fase E4):** misma barra lateral, con las pantallas del Core debajo de Administración. Los catálogos
+- **Administración (fase E4):** misma barra lateral: es la última sección de la lista y abre su inicio (`/core`) con todas
+  sus opciones. Cada sección con pantallas lleva una flecha que las enseña sin salir de donde estás. Los catálogos
   miden hasta 1280 px: filtros y tabla en tarjetas de 20 px de radio, encabezados de tabla en gris sin fondo, botones en
   píldora y modales con encabezado claro e ícono azul. En el celular, las tablas se desplazan a los lados.
 - **Buscador (Ctrl K):** íconos azules sobre `soft`; la estrella de cada renglón lo pone o quita de favoritos.

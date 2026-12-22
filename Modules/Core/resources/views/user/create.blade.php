@@ -90,7 +90,7 @@
                 @endforeach
             </div>
 
-            {{-- Correo y Correos jefes --}}
+            {{-- Correo --}}
             <x-form.group>
                 <x-form.text
                     name="email"
@@ -98,13 +98,6 @@
                     icon="envelope"
                     placeholder="Escribe tu correo"
                     :value="old('email')"
-                />
-                <x-form.text
-                    name="email_heads"
-                    label="Correos jefes"
-                    icon="envelope-plus"
-                    placeholder="Escribe el o los correos de tus jefes"
-                    :value="old('email_heads')"
                 />
             </x-form.group>
 

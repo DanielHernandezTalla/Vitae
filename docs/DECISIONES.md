@@ -290,3 +290,10 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
 - **Contraseña de otro usuario:** el permiso `datos.users.password` faltaba en la base; lo agrega
   `database/sql/07_VITAE_permiso_contrasena.sql`, solo al rol Administrador (no a Autenticación), porque quien lo tiene
   puede entrar como cualquier otro usuario. La propia se cambia en Mi perfil sin ese permiso.
+- **Menú de computadora, una sola lista (2026-12-22):** Administración deja de ir aparte, abajo, y es la última sección
+  después de Diario. Abre su inicio (`/core`, opciones con descripción, como la Configuración de un sistema operativo) y cada
+  sección con pantallas se despliega con su flecha sin cambiar de página. La sección actual siempre sale desplegada.
+- **Usuarios sin datos heredados (2026-12-22):** se quitan extensión, correo de jefes y afiliaciones de la pantalla (tabla,
+  altas, edición y rutas). Las columnas y la tabla `systems_has_users` siguen en la base y editar no borra lo guardado.
+- **Contraseña nueva cierra sesiones (2026-12-22):** middleware `AuthenticateSession` en `web` + `User::cambiarContrasena()`
+  (renueva también `remember_token`). Quien cambia la suya sigue dentro en ese equipo. La huella registrada no se borra.
