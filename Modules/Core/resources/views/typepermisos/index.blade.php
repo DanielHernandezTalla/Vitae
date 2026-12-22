@@ -43,7 +43,7 @@
         :boton="[
             'name' => 'Agregar pantalla',
             'modal' => 'modalCrearPantalla',
-            'permission' => 'datos.typepermissions.create',
+            'permission' => 'datos.typepermissions.store',
             'color' => 'primary',
             'icon' => 'window-stack',
         ]"

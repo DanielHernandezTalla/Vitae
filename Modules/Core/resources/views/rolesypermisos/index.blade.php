@@ -267,7 +267,7 @@
                                 <i class="bi bi-box-arrow-up-right text-sm"></i>
                             </a>
                         @endif
-                        @if (in_array('datos.modulos.create', $userPermissions->toArray()))
+                        @if (in_array('datos.modulos.store', $userPermissions->toArray()))
                             <button
                                 type="button"
                                 data-modal-toggle="modalCrearModulo"
@@ -288,7 +288,7 @@
                                 <i class="bi bi-box-arrow-up-right text-sm"></i>
                             </a>
                         @endif
-                        @if (in_array('datos.categorytypepermissions.create', $userPermissions->toArray()))
+                        @if (in_array('datos.categorytypepermissions.store', $userPermissions->toArray()))
                             <button
                                 type="button"
                                 data-modal-toggle="modalCrearCategoria"
@@ -309,7 +309,7 @@
                                 <i class="bi bi-box-arrow-up-right text-sm"></i>
                             </a>
                         @endif
-                        @if (in_array('datos.typepermissions.create', $userPermissions->toArray()))
+                        @if (in_array('datos.typepermissions.store', $userPermissions->toArray()))
                             <button
                                 type="button"
                                 data-modal-toggle="modalCrearPantalla"
@@ -330,7 +330,7 @@
                                 <i class="bi bi-box-arrow-up-right text-sm"></i>
                             </a>
                         @endif
-                        @if (in_array('datos.permissions.create', $userPermissions->toArray()))
+                        @if (in_array('datos.permissions.store', $userPermissions->toArray()))
                             <button
                                 type="button"
                                 data-modal-toggle="modalCrearEvento"

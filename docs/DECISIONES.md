@@ -285,3 +285,5 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   `x-module-carousel`, `x-module-home`, `core::core`, la edición de usuario en página aparte, `App\Support\IconoSvg` y
   `config('app.menu_lateral')`. Quedan vistas heredadas de la base que tampoco se usan (`welcome`, `auth/loginv1`,
   `layouts/auth`…), porque no son del diseño híbrido.
+- **Botones de alta del Core:** "Agregar" y los "Nuevo…" de Roles y permisos pedían permisos `datos.*.create` que no
+  existen; ahora piden `datos.*.store`, el mismo que protege la ruta. Solo Usuarios tiene un `create` propio.

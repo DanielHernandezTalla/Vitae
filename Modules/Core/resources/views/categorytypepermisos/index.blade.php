@@ -15,7 +15,7 @@
         :boton="[
             'name' => 'Agregar categoría',
             'modal' => 'modalCrearCategoria',
-            'permission' => 'datos.categorytypepermissions.create',
+            'permission' => 'datos.categorytypepermissions.store',
             'color' => 'primary',
             'icon' => 'collection',
         ]"

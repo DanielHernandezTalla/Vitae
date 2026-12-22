@@ -12,7 +12,7 @@
         :boton="[
             'name' => 'Agregar módulo',
             'modal' => 'modalCrearModulo',
-            'permission' => 'datos.modulos.create',
+            'permission' => 'datos.modulos.store',
             'color' => 'primary',
             'icon' => 'box',
         ]"

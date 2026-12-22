@@ -17,7 +17,7 @@
         :boton="[
             'name' => 'Agregar permiso',
             'modal' => 'modalCrearEvento',
-            'permission' => 'datos.permissions.create',
+            'permission' => 'datos.permissions.store',
             'color' => 'primary',
             'icon' => 'calendar-event',
         ]"

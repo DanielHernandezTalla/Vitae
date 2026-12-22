@@ -12,7 +12,7 @@
         :boton="[
             'name' => 'Agregar sistema',
             'modal' => 'modalCrearSistema',
-            'permission' => 'datos.sistemas.create',
+            'permission' => 'datos.sistemas.store',
             'color' => 'primary',
             'icon' => 'hdd-network',
         ]"

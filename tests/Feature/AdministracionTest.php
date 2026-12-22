@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
 /** Las pantallas del Core (usuarios, roles, permisos…) abren con el layout de Vitae. */
@@ -26,6 +27,14 @@ class AdministracionTest extends TestCase
         return tap($this->usuarioCon(), fn ($u) => $u->assignRole('Administrador'))->fresh();
     }
 
+    /** Usuario con un rol que trae esos permisos: los botones del Core solo cuentan los permisos que vienen de un rol. */
+    private function conRol(string ...$permisos): User
+    {
+        $rol = Role::create(['name' => 'Prueba '.uniqid(), 'guard_name' => 'web'])->givePermissionTo($permisos);
+
+        return tap($this->usuarioCon(), fn ($u) => $u->assignRole($rol))->fresh();
+    }
+
     #[Test]
     #[DataProvider('pantallas')]
     public function la_pantalla_abre_con_el_estilo_de_vitae(string $url): void
@@ -41,6 +50,32 @@ class AdministracionTest extends TestCase
         $this->actingAs($this->administrador())->get('/core/users')->assertOk()
             ->assertSee('Administración')
             ->assertSee('data-modal-toggle="modalCrearUsuario"', false);
+    }
+
+    public static function altas(): array
+    {
+        return [
+            'roles' => ['roles', 'modalCrearRol'],
+            'sistemas' => ['sistemas', 'modalCrearSistema'],
+            'módulos' => ['modulos', 'modalCrearModulo'],
+            'categorías' => ['categorytypepermissions', 'modalCrearCategoria'],
+            'pantallas' => ['typepermissions', 'modalCrearPantalla'],
+            'permisos' => ['permissions', 'modalCrearEvento'],
+        ];
+    }
+
+    #[Test]
+    #[DataProvider('altas')]
+    public function agregar_sale_con_el_permiso_de_alta_y_abre_su_ventana(string $ruta, string $modal): void
+    {
+        $boton = 'data-modal-toggle="'.$modal.'"';
+        $sin = $this->actingAs($this->conRol("datos.$ruta.index"))->get("/core/$ruta")->assertOk()->getContent();
+        $con = $this->actingAs($this->conRol("datos.$ruta.index", "datos.$ruta.store"))->get("/core/$ruta")->assertOk()->getContent();
+
+        // str_contains y no assertSee: si falla, no imprime la página completa
+        $this->assertFalse(str_contains($sin, $boton), 'Sin permiso de alta no debe salir Agregar');
+        $this->assertTrue(str_contains($con, $boton), 'Falta el botón Agregar');
+        $this->assertTrue(str_contains($con, 'id="'.$modal.'"'), "Falta la ventana $modal");
     }
 
     #[Test]

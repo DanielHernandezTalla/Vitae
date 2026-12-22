@@ -46,7 +46,7 @@ class SistemasController extends Controller
                 'name' => $request->name,
                 'db_name' => $request->db_name
             ]);
-            return redirect()->route('datos.sistemas.index')->with('success', 'Rol creado correctamente.');
+            return redirect()->route('datos.sistemas.index')->with('success', 'Sistema creado correctamente.');
         } catch (\Throwable $th) {
             return back()->with('error', $th->getMessage());
         }

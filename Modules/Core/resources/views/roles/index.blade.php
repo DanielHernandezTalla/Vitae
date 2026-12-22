@@ -12,7 +12,7 @@
         :boton="[
             'name' => 'Agregar rol',
             'modal' => 'modalCrearRol',
-            'permission' => 'datos.roles.create',
+            'permission' => 'datos.roles.store',
             'color' => 'primary',
             'icon' => 'person-plus',
         ]"
