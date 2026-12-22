@@ -297,3 +297,8 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   altas, edición y rutas). Las columnas y la tabla `systems_has_users` siguen en la base y editar no borra lo guardado.
 - **Contraseña nueva cierra sesiones (2026-12-22):** middleware `AuthenticateSession` en `web` + `User::cambiarContrasena()`
   (renueva también `remember_token`). Quien cambia la suya sigue dentro en ese equipo. La huella registrada no se borra.
+- **Alta de usuario sin "Buscar empleado" (2026-12-22):** leía la base de Vacaciones de Kowi, que Vitae no tiene. Se quitan la
+  ruta y `DirectorioEmpleados`; el acomodo del nombre queda en `App\Support\NombrePropio`.
+- **Ventanas de administración (2026-12-22):** velo negro neutro (antes `gray-900`, azulado) y, en oscuro, la ventana en
+  `#2C2C2E`, un nivel más clara que las tarjetas, con campos `#3A3A3D` y borde fino. Todo en `dashboard.css`, "MODALES": aplica
+  a cualquier ventana con `id="modal…"` y `tabindex="-1"`.

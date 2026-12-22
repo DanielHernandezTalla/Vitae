@@ -38,8 +38,6 @@ Route::prefix('core')->middleware('verified')->name('datos.')->group(function ()
 
     Route::get('user-permissions-tree/{id}', [HomeController::class, 'userPermissionsTree'])->name('userPermissionsTree');
 
-    // Buscar empleados (Vacaciones) para el alta: antes del resource, si no lo toma como users/{user}
-    Route::get('users/buscar-empleado', [UserController::class, 'buscarEmpleado'])->name('users.buscarEmpleado');
     Route::resource('users', UserController::class);
     Route::put('users/password/{id}', [UserController::class, 'changePassword'])->name('users.password');
     Route::put('users/reactivar/{id}', [UserController::class, 'reactivar'])->name('users.reactivar');

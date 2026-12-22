@@ -7,68 +7,6 @@
 >
     <!-- Body -->
     <div class="bg-white">
-        {{-- Buscar al empleado en Vacaciones (por nombre o nómina) y llenar el formulario --}}
-        <div
-            class="mb-4 rounded-xl border border-indigo-100 bg-indigo-50/60 p-3"
-            x-data="buscadorEmpleado(@js(route('datos.users.buscarEmpleado')))"
-            @click.outside="abierto = false"
-        >
-            <label for="buscarEmpleado" class="mb-1 block text-xs font-semibold text-indigo-700">
-                Buscar empleado
-            </label>
-            <div class="relative">
-                <div class="flex">
-                    <span class="inline-flex items-center rounded-l-md border border-gray-300 bg-white px-3 text-gray-500">
-                        <i class="bi" :class="cargando ? 'bi-arrow-repeat animate-spin' : 'bi-search'"></i>
-                    </span>
-                    <input
-                        type="text"
-                        id="buscarEmpleado"
-                        x-model="texto"
-                        @input.debounce.300ms="buscar()"
-                        @focus="abierto = resultados.length > 0"
-                        @keydown.escape.stop="abierto = false"
-                        autocomplete="off"
-                        class="w-full rounded-e-md border border-l-0 border-gray-300 bg-white px-3 py-2 text-xs text-gray-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
-                        placeholder="Nombre o número de nómina"
-                    >
-                </div>
-
-                {{-- Resultados --}}
-                <div
-                    x-show="abierto"
-                    x-cloak
-                    class="absolute inset-x-0 top-full z-20 mt-1 max-h-64 overflow-y-auto rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
-                >
-                    <template x-for="e in resultados" :key="e.nomina">
-                        <button
-                            type="button"
-                            @click="elegir(e)"
-                            :disabled="!!e.usuario"
-                            class="flex w-full items-start gap-2.5 px-3 py-2 text-left hover:bg-indigo-50 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:bg-transparent"
-                        >
-                            <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-indigo-100 text-indigo-600">
-                                <i class="bi bi-person"></i>
-                            </span>
-                            <span class="min-w-0 flex-1">
-                                <span class="block truncate text-xs font-semibold text-gray-800" x-text="e.nombre"></span>
-                                <span class="block truncate text-[11px] text-gray-500" x-text="'Nómina ' + e.nomina + (e.puesto ? ' · ' + e.puesto : '')"></span>
-                            </span>
-                            <span x-show="e.usuario" class="dsh-badge dsh-badge-yellow shrink-0" :title="e.usuario ? 'Usuario: ' + e.usuario.nombre : ''">Ya tiene usuario</span>
-                        </button>
-                    </template>
-                    <p x-show="!resultados.length" class="m-0 px-3 py-2 text-xs text-gray-500" x-text="mensaje"></p>
-                </div>
-            </div>
-            <p x-show="elegido" x-cloak class="m-0 mt-2 flex items-center gap-1.5 text-[11px] text-indigo-700">
-                <i class="bi bi-check-circle-fill"></i>
-                <span x-text="elegido"></span>
-            </p>
-            <p x-show="!elegido" class="m-0 mt-2 text-[11px] text-gray-500">
-                Llena nombre, nómina y correo con los datos de Vacaciones. Revísalos antes de guardar.
-            </p>
-        </div>
-
         <!-- Nombre de usuario -->
         <div class="mb-3">
             <label class="mb-1 block text-xs font-medium text-gray-600">
@@ -235,47 +173,4 @@
             rolesList.classList.add('hidden');
         }
     });
-</script>
-
-<script>
-    // Buscador de empleados del alta de usuario: consulta Vacaciones y llena el formulario
-    function buscadorEmpleado(url) {
-        return {
-            texto: '', resultados: [], abierto: false, cargando: false, mensaje: '', elegido: '', control: null,
-            async buscar() {
-                const q = this.texto.trim();
-                this.control?.abort();
-                if (q.length < 2) { this.resultados = []; this.abierto = false; return; }
-                this.control = new AbortController();
-                this.cargando = true;
-                try {
-                    const r = await fetch(url + '?q=' + encodeURIComponent(q), { headers: { Accept: 'application/json' }, signal: this.control.signal });
-                    const datos = await r.json();
-                    this.resultados = r.ok ? datos.empleados : [];
-                    this.mensaje = r.ok ? 'No se encontró ningún empleado con «' + q + '».' : (datos.message || 'No se pudo buscar.');
-                    this.abierto = true;
-                } catch (e) {
-                    if (e.name !== 'AbortError') { this.resultados = []; this.mensaje = 'No se pudo buscar. Intenta de nuevo.'; this.abierto = true; }
-                } finally {
-                    this.cargando = false;
-                }
-            },
-            elegir(e) {
-                if (e.usuario) return;
-                const poner = (id, valor) => {
-                    const campo = document.getElementById(id);
-                    if (!campo || valor == null) return;
-                    campo.value = valor;
-                    campo.dispatchEvent(new Event('input', { bubbles: true }));
-                };
-                poner('nomUsuario', e.nombre);
-                poner('noNomina', e.nomina);
-                poner('correo', e.correo);
-                this.elegido = 'Datos de ' + e.nombre + (e.puesto ? ' · ' + e.puesto : '') + (e.correo ? '' : ' (sin correo en Vacaciones: captúralo)');
-                this.texto = '';
-                this.resultados = [];
-                this.abierto = false;
-            },
-        };
-    }
 </script>

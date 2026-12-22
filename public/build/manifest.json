@@ -202,7 +202,7 @@
     "src": "public/images/cochitox.jpg"
   },
   "resources/css/app.css": {
-    "file": "assets/app-2ebb1056.css",
+    "file": "assets/app-822c3fa0.css",
     "isEntry": true,
     "src": "resources/css/app.css"
   },
@@ -212,7 +212,7 @@
     "src": "resources/css/calendar.css"
   },
   "resources/css/dashboard.css": {
-    "file": "assets/dashboard-ddbc36b2.css",
+    "file": "assets/dashboard-b718a1ce.css",
     "isEntry": true,
     "src": "resources/css/dashboard.css"
   },

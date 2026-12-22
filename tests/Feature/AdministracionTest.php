@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
@@ -171,6 +172,18 @@ class AdministracionTest extends TestCase
 
         $this->assertMatchesRegularExpression('/id="lado-finanzas".*id="lado-admin"/s', $html);
         $this->assertTrue(str_contains($html, 'href="'.route('home.index').'"'));
+    }
+
+    #[Test]
+    public function el_alta_de_usuario_no_busca_empleados_y_acomoda_el_nombre(): void
+    {
+        Mail::fake();
+        $this->actingAs($this->administrador());
+        $this->assertFalse(str_contains($this->get('/core/users')->assertOk()->getContent(), 'Buscar empleado'));
+
+        $correo = uniqid('alta').'@vitae.test';
+        $this->postJson('/core/users', ['name' => 'JUAN DE LA CRUZ', 'email' => $correo])->assertOk();
+        $this->assertSame('Juan de la Cruz', User::where('email', $correo)->value('name'));
     }
 
     #[Test]

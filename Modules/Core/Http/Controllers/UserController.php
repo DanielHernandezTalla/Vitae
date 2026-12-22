@@ -6,15 +6,14 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\UserRequest;
 use App\Mail\VerificationEmail;
 use App\Models\User;
+use App\Support\NombrePropio;
 use Illuminate\Foundation\Auth\RegistersUsers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
 use Modules\Core\Events\UsuarioActualizado;
-use Modules\Core\Services\DirectorioEmpleados;
 use Spatie\Permission\Models\Role;
 use Throwable;
 
@@ -27,7 +26,7 @@ class UserController extends Controller
     {
         // Middleware para controlar acceso a las funciones del controlador
         $this->middleware('can:datos.users.index')->only('index');
-        $this->middleware('can:datos.users.create')->only(['create', 'buscarEmpleado']);
+        $this->middleware('can:datos.users.create')->only('create');
         $this->middleware('can:datos.users.store')->only('store');
         $this->middleware('can:datos.users.show')->only('show');
         $this->middleware('can:datos.users.edit')->only('edit');
@@ -105,7 +104,7 @@ class UserController extends Controller
             // Crear el usuario
             $user = User::create([
                 // Nombre con la primera letra de cada palabra en mayúscula, aunque se escriba a mano
-                'name' => DirectorioEmpleados::nombrePropio($request->name),
+                'name' => NombrePropio::de($request->name),
                 'no_nomina' => $request->no_nomina,
                 'email' => $request->email,
                 'password' => bcrypt($password),
@@ -160,21 +159,6 @@ class UserController extends Controller
     public function show(string $id)
     {
         return redirect()->route('datos.users.index');
-    }
-
-    /**
-     * Buscador del alta: empleados de Vacaciones por nombre o número de nómina (JSON).
-     * Indica si el empleado ya tiene usuario en GSK.
-     */
-    public function buscarEmpleado(Request $request, DirectorioEmpleados $directorio)
-    {
-        try {
-            return response()->json(['empleados' => $directorio->buscar((string) $request->query('q', ''))]);
-        } catch (Throwable $e) {
-            Log::warning('Alta de usuario: no se pudo buscar en Vacaciones', ['error' => $e->getMessage()]);
-
-            return response()->json(['message' => 'No se pudo consultar la base de Vacaciones. Captura los datos a mano o intenta más tarde.'], 503);
-        }
     }
 
     /**
