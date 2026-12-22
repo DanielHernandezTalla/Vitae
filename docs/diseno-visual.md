@@ -213,7 +213,7 @@ piezas que el Diseño móvil (abajo), sin cortes por media query.
   alineadas a la izquierda, con el título. Las barras de avance que no son de la rutina son azules (`.v-avance-azul`).
 - **Ajustes, Avisos y login (fase E4):** Ajustes en dos columnas (izquierda Perfil y Categorías; derecha, 380 px, cuenta,
   huella, avisos y cerrar sesión). Avisos en una columna de 768 px alineada a la izquierda. Login: el cielo según la
-  hora a la izquierda, difuminado hacia el formulario, que va a la derecha sobre el fondo liso, sin tarjeta.
+  hora llena la pantalla y el formulario va a la derecha en una tarjeta de vidrio (`.v-cristal`, solo en estas pantallas).
 - **Administración (fase E4):** misma barra lateral: es la última sección de la lista y abre su inicio (`/core`) con todas
   sus opciones. Cada sección con pantallas lleva una flecha que las enseña sin salir de donde estás. Los catálogos
   miden hasta 1280 px: filtros y tabla en tarjetas de 20 px de radio, encabezados de tabla en gris sin fondo, botones en

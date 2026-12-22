@@ -308,3 +308,6 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   azul (`boton`); con huella activada, el azul es "Entrar con huella". Se quitan el texto descriptivo y la frase en Caveat.
 - **`sw.js` sin copias viejas (2026-12-22):** el CDN de Hostinger guarda los `.js` 7 días y entregaba el service worker del 3 de
   diciembre, sin notificaciones. Se registra como `/sw.js?v=<huella del contenido>` y `public/.htaccess` lo marca `no-store`.
+- **Login con vidrio (2026-12-22):** el cielo pasa a pantalla completa y el formulario a una tarjeta translúcida (`.v-cristal` en
+  `cielo.css`), blanca en claro y ahumada en oscuro, más densa cuando cielo y tema no coinciden. El vidrio es solo del login:
+  en listas y cifras estorba para leer. Se quita el © del pie y el recuadro azul del autollenado del navegador.

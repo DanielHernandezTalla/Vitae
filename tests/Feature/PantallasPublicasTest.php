@@ -14,6 +14,7 @@ class PantallasPublicasTest extends TestCase
         $this->get('/login')
             ->assertOk()
             ->assertSee('class="v-cielo"', false)
+            ->assertSee('v-cristal', false)
             ->assertSee('vitaeCielo', false)
             ->assertSee('vitae-isotipo-claro.svg', false)
             ->assertSee('Recordarme')

@@ -1,8 +1,8 @@
 {{--
     Pantallas de autenticación de Vitae (login, recuperar contraseña, verificar correo).
-    El cielo (<x-auth.cielo>) cambia con la hora y se difumina hacia el formulario, que va sobre el fondo liso.
-    Computadora: cielo a la izquierda con el logo, el título de resources/brand/apps.json → login y la frase.
-    Celular: cielo arriba solo con el logo; el único título es el del formulario.
+    El cielo (<x-auth.cielo>) cambia con la hora y llena la pantalla; el formulario va encima, en una tarjeta de vidrio.
+    Computadora: a la izquierda el logo, el título de resources/brand/apps.json → login y la frase; a la derecha la tarjeta.
+    Celular: arriba solo el logo y debajo la tarjeta; el único título es el del formulario.
 
     pwa = clave de apps.json (por defecto la app principal). Slot "vitrina": contenido extra bajo el mensaje (escritorio).
     Slot "encabezado": reemplaza el título y el subtítulo (el login pone ahí el saludo y la cuenta recordada).
@@ -18,11 +18,11 @@
     $login = $datosApp['login'] ?? null;
 @endphp
 
-<div class="relative flex min-h-screen flex-col bg-canvas lg:flex-row">
-    {{-- Cielo según la hora --}}
-    <section class="relative h-[330px] shrink-0 overflow-hidden lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[62.5%]">
-        <x-auth.cielo />
-        <div class="relative flex flex-col items-center px-6 pt-10 text-[color:var(--cielo-texto)] lg:items-start lg:px-16 lg:pt-14">
+<div class="relative flex min-h-screen flex-col overflow-hidden lg:flex-row">
+    <x-auth.cielo />
+
+    <section class="relative shrink-0 text-[color:var(--cielo-texto)] lg:flex-1">
+        <div class="flex flex-col items-center px-6 pt-10 lg:items-start lg:px-16 lg:pt-14">
             <span class="v-cielo-logo">
                 <x-vitae-logo :tam="38" tono="oscuro" />
                 <x-vitae-logo :tam="38" />
@@ -35,10 +35,10 @@
         </div>
     </section>
 
-    {{-- Formulario --}}
-    <section class="relative flex flex-1 items-start justify-center px-5 pb-10 pt-3 lg:ml-auto lg:w-[42%] lg:flex-none lg:items-center lg:px-10 lg:pt-10"
+    {{-- Formulario: tarjeta de vidrio. En celular empieza sobre los cerros (306 px, donde acaba el anillo) --}}
+    <section class="relative flex flex-1 items-start justify-center px-3 pb-10 pt-[226px] lg:flex-none lg:items-center lg:py-10 lg:pl-0 lg:pr-[5.6vw]"
         style="padding-bottom: max(2.5rem, env(safe-area-inset-bottom))">
-        <div class="w-full max-w-[420px]">
+        <div class="v-cristal w-full max-w-[460px] px-[18px] py-[22px] lg:w-[460px] lg:px-[30px] lg:py-8">
             @isset($encabezado)
                 {{ $encabezado }}
             @else
@@ -57,8 +57,6 @@
 
                 {{ $slot }}
             </div>
-
-            <p class="m-0 mt-8 text-center text-xs text-muted">&copy; {{ date('Y') }} Vitae</p>
         </div>
     </section>
 </div>

@@ -1,5 +1,5 @@
 /*
-    Cielo del login (<x-auth.cielo>, docs/diseno-visual.md "Marca final y patrones").
+    Cielo del login y su tarjeta de vidrio (<x-auth.cielo> y .v-cristal en x-auth.shell, docs/diseno-visual.md "Marca final y patrones").
     html[data-cielo] = amanecer | dia | atardecer | noche, y --grados = lugar del sol o la luna en el anillo (0 a 180).
     Los pone el script de layouts/guest con la hora del aparato. Sin él: amanecer.
 */
@@ -35,16 +35,31 @@
 }
 
 .v-cielo,
-.v-cielo svg,
-.v-cielo-velo {
+.v-cielo svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
 }
+.v-cielo svg {
+    overflow: visible;
+}
 .v-cielo {
+    overflow: hidden;
     background: linear-gradient(180deg, var(--cielo));
+}
+/* Celular: el cielo son los primeros 330 px; los cerros miden siempre lo mismo y su color sigue hasta el final de la página */
+@media (max-width: 1023.98px) {
+    .v-cielo {
+        background: linear-gradient(180deg, var(--cielo)) top / 100% 350px no-repeat var(--cielo-cerro2);
+    }
+    .v-cielo svg {
+        height: 330px;
+    }
+    .v-cielo svg.v-cielo-cerros {
+        height: 844px;
+    }
 }
 /* En tema oscuro, los cielos claros bajan un poco para no deslumbrar */
 .dark:not([data-cielo="atardecer"], [data-cielo="noche"]) .v-cielo {
@@ -82,22 +97,6 @@
     display: none;
 }
 
-.v-cielo-velo {
-    --f: var(--v-canvas);
-    top: auto;
-    height: 110px;
-    background: linear-gradient(180deg, rgb(var(--f) / 0), rgb(var(--f) / 0.35) 38%, rgb(var(--f) / 0.85) 74%, rgb(var(--f)));
-}
-@media (min-width: 1024px) {
-    .v-cielo-velo {
-        top: 0;
-        left: auto;
-        width: 39%;
-        height: 100%;
-        background: linear-gradient(90deg, rgb(var(--f) / 0), rgb(var(--f) / 0.08) 18%, rgb(var(--f) / 0.3) 40%, rgb(var(--f) / 0.65) 62%, rgb(var(--f) / 0.9) 82%, rgb(var(--f)));
-    }
-}
-
 /* Logo sobre el cielo: marino en los cielos claros, claro en los oscuros */
 .v-cielo-logo > :last-child,
 :root:is([data-cielo="atardecer"], [data-cielo="noche"]) .v-cielo-logo > :first-child {
@@ -105,4 +104,72 @@
 }
 :root:is([data-cielo="atardecer"], [data-cielo="noche"]) .v-cielo-logo > :last-child {
     display: inline-flex;
+}
+
+/*
+    Tarjeta de vidrio del formulario: blanca en tema claro, ahumada en oscuro. Cuando el cielo va al revés que el tema
+    (noche con tema claro, día con tema oscuro) el vidrio es más denso, para que el texto se lea igual de bien.
+*/
+.v-cristal {
+    --v-muted: 59 66 82;
+    --v-azul: 27 74 158;
+    --vidrio-1: rgb(255 255 255 / 0.62);
+    --vidrio-2: rgb(255 255 255 / 0.4);
+    --vidrio-borde: rgb(255 255 255 / 0.65);
+    --vidrio-luz: rgb(255 255 255 / 0.9);
+    --vidrio-campo: rgb(255 255 255 / 0.62);
+    --vidrio-campo-activo: rgb(255 255 255 / 0.85);
+    border: 1px solid var(--vidrio-borde);
+    border-radius: 32px;
+    background: linear-gradient(160deg, var(--vidrio-1), var(--vidrio-2));
+    box-shadow: inset 0 1px 0 var(--vidrio-luz), 0 24px 60px rgb(20 26 46 / 0.24);
+    -webkit-backdrop-filter: blur(22px) saturate(1.6);
+    backdrop-filter: blur(22px) saturate(1.6);
+}
+:root:is([data-cielo="atardecer"], [data-cielo="noche"]):not(.dark) .v-cristal {
+    --vidrio-1: rgb(255 255 255 / 0.84);
+    --vidrio-2: rgb(255 255 255 / 0.74);
+}
+.dark .v-cristal {
+    --v-muted: 206 210 221;
+    --v-azul: 169 197 255;
+    --v-linea: 92 94 112;
+    --vidrio-1: rgb(28 30 50 / 0.72);
+    --vidrio-2: rgb(18 20 38 / 0.8);
+    --vidrio-borde: rgb(255 255 255 / 0.2);
+    --vidrio-luz: rgb(255 255 255 / 0.22);
+    --vidrio-campo: rgb(255 255 255 / 0.1);
+    --vidrio-campo-activo: rgb(255 255 255 / 0.16);
+    -webkit-backdrop-filter: blur(22px) saturate(1.35);
+    backdrop-filter: blur(22px) saturate(1.35);
+}
+.dark:is([data-cielo="atardecer"], [data-cielo="noche"]) .v-cristal {
+    --vidrio-1: rgb(34 34 58 / 0.46);
+    --vidrio-2: rgb(18 20 38 / 0.58);
+}
+.v-cristal .bg-surface,
+.con-huella .v-cristal [type="submit"] {
+    background-color: var(--vidrio-campo);
+}
+.v-cristal a.bg-surface:hover,
+.v-cristal button.bg-surface:hover,
+.con-huella .v-cristal [type="submit"]:hover {
+    background-color: var(--vidrio-campo-activo);
+}
+/* Contraseña guardada: sin el recuadro azul que pinta el navegador (con espera, no duración: así vale con menos movimiento) */
+.v-cristal input:is(:-webkit-autofill, :-webkit-autofill:hover, :-webkit-autofill:focus) {
+    -webkit-text-fill-color: rgb(var(--v-ink));
+    caret-color: rgb(var(--v-ink));
+    transition: background-color 0s 99999s;
+}
+/* Sin transparencias: preferencia del sistema o navegador que no sabe difuminar */
+@media (prefers-reduced-transparency: reduce) {
+    .v-cristal {
+        background: rgb(var(--v-canvas));
+    }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .v-cristal {
+        background: rgb(var(--v-canvas));
+    }
 }
