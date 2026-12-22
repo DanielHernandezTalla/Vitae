@@ -306,3 +306,5 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   del aparato, no con `UserClock`, porque aún no hay sesión, y usa las mismas horas del saludo (noche de 19:00 a 5:00). El
   sol avanza de verdad con la hora. El cielo no depende del tema: en oscuro solo se atenúan los dos claros. Botón principal
   azul (`boton`); con huella activada, el azul es "Entrar con huella". Se quitan el texto descriptivo y la frase en Caveat.
+- **`sw.js` sin copias viejas (2026-12-22):** el CDN de Hostinger guarda los `.js` 7 días y entregaba el service worker del 3 de
+  diciembre, sin notificaciones. Se registra como `/sw.js?v=<huella del contenido>` y `public/.htaccess` lo marca `no-store`.

@@ -22,6 +22,12 @@ class PantallasPublicasTest extends TestCase
     }
 
     #[Test]
+    public function el_service_worker_se_pide_con_la_version_de_su_contenido(): void
+    {
+        $this->get('/login')->assertSee('sw.js?v=' . substr(md5_file(public_path('sw.js')), 0, 10), false);
+    }
+
+    #[Test]
     public function una_pagina_que_no_existe_muestra_la_escena_de_noche(): void
     {
         $this->get('/esta-pagina-no-existe')

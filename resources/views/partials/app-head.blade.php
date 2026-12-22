@@ -21,8 +21,9 @@
     {{-- Service worker de la app (requiere HTTPS o localhost), limitado a su alcance. Ruta relativa al sitio, no
          asset(): si APP_URL apunta a otro host o puerto, el navegador rechaza un service worker de otro origen. --}}
     <script>
+        // ?v= cambia con el contenido: el CDN de Hostinger guarda los .js hasta 7 días y entregaba un sw.js viejo
         if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => navigator.serviceWorker.register(@js('/' . ltrim($datosApp['sw'], '/')), { scope: @js($datosApp['alcance']) }).catch(() => {}));
+            window.addEventListener('load', () => navigator.serviceWorker.register(@js('/' . ltrim($datosApp['sw'], '/') . '?v=' . substr((string) @md5_file(public_path($datosApp['sw'])), 0, 10)), { scope: @js($datosApp['alcance']) }).catch(() => {}));
         }
     </script>
 @endif
