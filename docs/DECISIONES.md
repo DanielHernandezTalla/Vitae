@@ -272,3 +272,16 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   letra más ligera. Las barras de avance de tarjeta, crédito e inversiones pasan de dorado a azul (`.v-avance-azul`) y
   los anillos de foco dorados a azul; en Finanzas ya no queda dorado. Las columnas únicas de 768 px se alinean a la
   izquierda en vez de centrarse, para que empiecen donde empieza el título.
+- **Computadora v1.2 (fase E4):** las pantallas del Core no se reescriben: usan el layout de Vitae
+  (`x-app-module-layout` envuelve a `x-vitae-layout` con `libre`) y `body.v-admin` cambia los tonos de Tailwind
+  (`gray`, `indigo`…) por variables que se invierten en oscuro (`tailwind.config.js`). Fuera de `.v-admin` esos colores
+  valen lo mismo que antes. Con eso la administración tiene modo oscuro por primera vez. `/core` pasa de tarjetas a
+  una lista de pantallas por categoría, y `/core/users/{id}` manda al catálogo, donde se edita en una ventana.
+  `showAlert()` ahora sale en el aviso de Vitae (`x-aviso`). Los títulos pierden "Catálogo de".
+- **Buscador (fase E4):** guardar los recientes y marcar favoritos vivía en el menú viejo (`x-navegacion.lateral`), que ya
+  no estaba en las pantallas de Vitae desde la fase E1. Los dos pasan al buscador: guarda cada pantalla abierta (hasta
+  8, en el navegador) y lleva la estrella en cada renglón.
+- **Limpieza (fase E4):** se borran `x-navegacion.lateral`, `x-topbar`, `x-page-header`, `x-fondo-mtiss`,
+  `x-module-carousel`, `x-module-home`, `core::core`, la edición de usuario en página aparte, `App\Support\IconoSvg` y
+  `config('app.menu_lateral')`. Quedan vistas heredadas de la base que tampoco se usan (`welcome`, `auth/loginv1`,
+  `layouts/auth`…), porque no son del diseño híbrido.

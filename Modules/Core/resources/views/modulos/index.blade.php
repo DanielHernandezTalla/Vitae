@@ -6,9 +6,9 @@
     $chips = [request('name') ? 'Búsqueda: ' . request('name') : null];
 @endphp
 
-<x-app-module-layout title="Catálogo de Módulos">
+<x-app-module-layout title="Módulos">
     <x-catalogo.pagina
-        titulo="Catálogo de Módulos"
+        titulo="Módulos"
         :boton="[
             'name' => 'Agregar módulo',
             'modal' => 'modalCrearModulo',

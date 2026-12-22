@@ -20,12 +20,9 @@
             {{-- ===================== COLUMNA IZQUIERDA ===================== --}}
             <div class="flex min-w-0 flex-col gap-4">
                 {{-- Información del rol --}}
-                <div class="rounded-2xl border border-slate-300/70 bg-white shadow-sm">
-                    <div class="flex items-center justify-between gap-3 rounded-t-2xl border-b border-indigo-100 bg-[#f6f8fa] px-4 py-3">
-                        <h2 class="m-0 flex items-center gap-2.5 text-sm font-bold text-gray-800">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-600 text-white shadow-sm">
-                                <i class="bi bi-person-badge"></i>
-                            </span>
+                <div class="rounded-[20px] bg-surface">
+                    <div class="flex items-center justify-between gap-3 rounded-t-[20px] border-b border-gray-100 px-4 py-3">
+                        <h2 class="m-0 flex items-center gap-2.5 text-[17px] font-semibold text-ink">
                             Información del rol
                         </h2>
                         <x-atoms.button-edition-hability route="datos.roles.update" />
@@ -89,19 +86,16 @@
                 </div>
 
                 {{-- Afiliaciones --}}
-                <div class="rounded-2xl border border-slate-300/70 bg-white shadow-sm">
-                    <div class="flex items-center justify-between gap-3 rounded-t-2xl border-b border-teal-100 bg-gradient-to-r from-teal-50 to-emerald-50 px-4 py-3">
-                        <h2 class="m-0 flex items-center gap-2.5 text-sm font-bold text-gray-800">
-                            <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-teal-600 text-white shadow-sm">
-                                <i class="bi bi-hdd-network"></i>
-                            </span>
+                <div class="rounded-[20px] bg-surface">
+                    <div class="flex items-center justify-between gap-3 rounded-t-2xl border-b border-gray-100 px-4 py-3">
+                        <h2 class="m-0 flex items-center gap-2.5 text-[17px] font-semibold text-ink">
                             Afiliaciones
-                            <span class="rounded-full bg-teal-100 px-2 py-0.5 text-[11px] font-bold text-teal-700">{{ $afiliaciones->count() }}</span>
+                            <span class="rounded-full bg-soft px-2 py-0.5 text-[13px] text-muted">{{ $afiliaciones->count() }}</span>
                         </h2>
                         @if ($puedeEditar)
                             <button
                                 type="button"
-                                class="inline-flex items-center gap-1.5 rounded-lg bg-teal-600 px-3 py-1.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-teal-700 hover:shadow-md"
+                                class="inline-flex items-center gap-1.5 rounded-full bg-soft px-3.5 py-1.5 text-sm font-medium text-azul transition-colors hover:brightness-95"
                                 data-modal-toggle="modalAgregarAfiliacion"
                             >
                                 <i class="bi bi-plus-lg"></i> Agregar
@@ -149,7 +143,7 @@
                     @if ($puedeEditar)
                         <button
                             type="button"
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-3 py-1.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-blue-700 hover:shadow-md"
+                            class="inline-flex items-center gap-1.5 rounded-full bg-soft px-3.5 py-1.5 text-sm font-medium text-azul transition-colors hover:brightness-95"
                             data-modal-toggle="modalAgregarEventos"
                         >
                             <i class="bi bi-plus-lg"></i> Agregar evento
@@ -161,7 +155,7 @@
                 <form
                     action="{{ route('datos.roles.show', $role->id) }}"
                     method="GET"
-                    class="m-0 mb-4 rounded-xl border border-gray-200 bg-gray-50/60 p-3"
+                    class="filtros-catalogo m-0 px-5 pb-4 pt-2"
                 >
                     <x-form.group>
                         <x-form.select
@@ -185,7 +179,7 @@
                     </x-form.group>
                 </form>
 
-                <div class="dsh-table-wrap rounded-xl">
+                <div class="dsh-table-wrap">
                     <table class="dsh-table">
                         <thead>
                             <tr>

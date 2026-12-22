@@ -11,8 +11,9 @@
     - Encabezado de computadora: x-encabezado-escritorio; el slot "encabezado" lo reemplaza. :botones = name, icon
       (bi-*), href, onclick, title, badge: en computadora, píldoras con texto (la primera azul); con badge, redondo.
     - antetitulo: renglón chico arriba del título (la fecha en Hoy); en computadora, si falta, el nombre de la sección.
+    - libre: sin encabezado ni columna; el contenido los pone (administración: x-app-module-layout + x-catalogo.pagina).
 --}}
-@props(['titulo' => null, 'seccion' => 'hoy', 'subtitulo' => null, 'botones' => [], 'antetitulo' => null])
+@props(['titulo' => null, 'seccion' => 'hoy', 'subtitulo' => null, 'botones' => [], 'antetitulo' => null, 'libre' => false])
 
 @php
     $usuario = auth()->user();
@@ -112,7 +113,7 @@
     @stack('head')
 </head>
 
-<body class="vitae min-h-screen">
+<body class="vitae {{ $libre ? 'v-admin' : '' }} min-h-screen">
     <x-alerts />
 
     <div class="flex min-h-screen lg:h-screen lg:overflow-hidden">
@@ -121,7 +122,10 @@
             <x-navegacion.buscador />
         @endauth
 
-        <div class="relative flex min-w-0 flex-1 flex-col lg:overflow-y-auto">
+        <div class="relative flex min-w-0 flex-1 flex-col lg:overflow-y-auto" data-columna>
+            @if ($libre)
+                {{ $slot }}
+            @else
             <x-encabezado-movil :titulo="$tituloMovil" :antetitulo="$antetitulo" :subtitulo="$subtituloMovil" :botones="$botones" :regresar="$regresar" />
 
             @isset($encabezado)
@@ -152,6 +156,7 @@
                     {{ $slot }}
                 </div>
             </main>
+            @endif
         </div>
     </div>
 

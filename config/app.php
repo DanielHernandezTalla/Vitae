@@ -18,10 +18,6 @@ return [
 
     'name' => env('APP_NAME', 'ERP MTISS'),
 
-    // Menú lateral (x-navegacion.lateral). Respaldo: GSK_MENU_LATERAL=false regresa al header de arriba
-    // en todas las pantallas, sin tocar código (después: php artisan config:clear).
-    'menu_lateral' => (bool) env('GSK_MENU_LATERAL', true),
-
     /*
     |--------------------------------------------------------------------------
     | Application Environment

@@ -4,7 +4,6 @@
     icon="bi bi-hdd-network"
     action="{{ route('datos.sistemas.update', $sistema->id) }}"
     method="PUT"
-    headerGradient="from-mtiss-600 to-mtiss-700"
     submitText="Guardar cambios"
     submitIcon="bi bi-check-lg"
 >

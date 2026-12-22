@@ -67,7 +67,7 @@
                             <th scope="row" class="px-4 py-2 text-left align-top"><span class="v-etiqueta !text-[13px]" x-text="f.name"></span></th>
                             <template x-for="d in dias" :key="d.iso">
                                 <td class="group border-l border-soft p-1.5 align-top transition-colors" @dragover.prevent @drop.prevent="soltarEn(f.id, d.iso)"
-                                    :class="arrastrando && 'hover:bg-gold/10'">
+                                    :class="arrastrando && 'hover:bg-azul/10'">
                                     <div class="space-y-1">
                                         <template x-for="i in itemsDe(f.id, d.iso)" :key="i.id">
                                             <button type="button" draggable="true" @dragstart="empezarArrastre($event, i)" @click="editarItem(i)"

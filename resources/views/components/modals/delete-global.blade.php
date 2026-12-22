@@ -12,11 +12,7 @@
     aria-labelledby="tituloEliminarGlobal"
     class="fixed inset-0 z-50 hidden items-start justify-center overflow-y-auto bg-gray-900/75 p-4 sm:items-center"
 >
-    <div class="relative w-full max-w-lg overflow-hidden rounded-2xl bg-gradient-to-b from-red-50 via-white to-white shadow-2xl ring-1 ring-red-100">
-        {{-- Barra superior (rojo → Kowi) y círculos decorativos, como las tarjetas del login y las KPI --}}
-        <span class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-rose-500 to-kowi-500" aria-hidden="true"></span>
-        <span class="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-red-100/50" aria-hidden="true"></span>
-        <span class="pointer-events-none absolute -left-10 top-16 h-24 w-24 rounded-full bg-rose-100/40" aria-hidden="true"></span>
+    <div class="relative w-full max-w-lg overflow-hidden rounded-[20px] bg-white shadow-2xl">
 
         <!-- Contenido centrado -->
         <div class="relative p-6 text-center">
@@ -26,7 +22,7 @@
                 <div id="hiddenValuesContainer"></div>
 
                 <!-- Icono -->
-                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-red-100 to-rose-50 shadow-sm ring-4 ring-red-50">
+                <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-50">
                     <i class="bi bi-exclamation-triangle text-2xl text-red-600"></i>
                 </div>
 
@@ -41,13 +37,13 @@
 
                 {{-- Qué se eliminará (opcional: atributo label de x-tablas.delete-row) --}}
                 <p id="etiquetaEliminarGlobal"
-                    class="-mt-3 mb-6 hidden break-words rounded-lg border border-red-100 bg-white/80 px-3 py-2 text-sm font-semibold text-red-700 shadow-sm"></p>
+                    class="-mt-3 mb-6 hidden break-words rounded-lg bg-red-50 px-3 py-2 text-sm font-semibold text-red-700"></p>
 
                 <!-- Botones -->
                 <div class="flex justify-center gap-2">
                     <button
                         type="button"
-                        class="flex-1 rounded-lg border border-gray-200 bg-white px-6 py-2.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300"
+                        class="flex-1 rounded-full bg-gray-100 px-6 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-300"
                         data-cerrar-eliminar
                     >
                         <i class="bi bi-x-circle me-1"></i> Cancelar
@@ -55,7 +51,7 @@
                     <button
                         type="submit"
                         id="btnEliminarGlobal"
-                        class="flex-1 rounded-lg bg-gradient-to-r from-red-600 to-rose-600 px-6 py-2.5 text-sm font-medium text-white shadow-md shadow-red-200 transition-all hover:from-red-700 hover:to-rose-700 hover:shadow-lg disabled:cursor-wait disabled:opacity-70"
+                        class="flex-1 rounded-full bg-[#B8352D] px-6 py-2.5 text-sm font-medium text-white transition-colors hover:brightness-110 disabled:cursor-wait disabled:opacity-70"
                     >
                         <i class="bi bi-trash me-1"></i> <span>Eliminar</span>
                     </button>

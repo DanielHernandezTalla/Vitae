@@ -4,7 +4,7 @@
 
 Prototipo navegable de referencia: https://claude.ai/artifact/BnFHjwBCVYvUgTXgHpEgik
 
-**Diseño híbrido (vigente desde el 2 de diciembre):** https://claude.ai/artifact/9yogFNdrhFK3GXZ5fZNYhP — ver la sección "Diseño híbrido" al final. Donde choque con lo de arriba, manda el híbrido.
+**Vigente:** "Diseño de computadora (v1.2)" y "Diseño móvil", al final. Donde choquen con lo demás, mandan ellos. El Diseño híbrido del 2 de diciembre (https://claude.ai/artifact/9yogFNdrhFK3GXZ5fZNYhP) quedó retirado en la fase E4 y se conserva solo como historia.
 
 ## Dirección y principios
 
@@ -144,7 +144,7 @@ En celular todo va en una columna con la barra de pestañas abajo; en escritorio
 - `theme-color` `#1E2A44` en claro y `#0E1422` en oscuro, para que la barra de estado combine.
 - Campos de monto con `inputmode="decimal"` para abrir el teclado numérico.
 
-## Diseño híbrido
+## Diseño híbrido (retirado el 22 de diciembre de 2026)
 
 Decidido el 2 de diciembre: Vitae no pierde el diseño del proyecto base, lo extiende. **En computadora se queda el esqueleto de la base con la identidad de Vitae; en celular se queda la app de Vitae con piezas de la base.** Maqueta: canvas "Vitae híbrido" (enlace arriba), con la hoja "Sistema híbrido" que marca el origen de cada pieza.
 
@@ -185,7 +185,7 @@ Cada lugar tiene su propio fondo para que la app no se vea igual en todos lados;
 ## Diseño de computadora (v1.2)
 
 Aprobado el 21 de diciembre de 2026 (prototipo "Vitae móvil", fila Computadora). En 1024 px o más **reemplaza al Diseño
-híbrido** en las pantallas de Vitae; las de administración del Core lo conservan hasta la fase E4. Mismos colores, letra y
+híbrido** en todas las pantallas, también las de administración del Core (fase E4). Mismos colores, letra y
 piezas que el Diseño móvil (abajo), sin cortes por media query.
 
 - **Barra lateral** (`x-navegacion.lateral-vitae`, 248 px): fondo `#E9E9EE` (oscuro `#161618`) con línea a la derecha. Logo,
@@ -211,11 +211,18 @@ piezas que el Diseño móvil (abajo), sin cortes por media query.
   y la lista a la izquierda, Por atender o Resultado a la derecha; las posiciones de Acciones siguen como tabla en
   computadora. Las pantallas de una sola columna (Presupuesto, Ingresos, Gastos fijos, detalles) miden 768 px y van
   alineadas a la izquierda, con el título. Las barras de avance que no son de la rutina son azules (`.v-avance-azul`).
+- **Ajustes, Avisos y login (fase E4):** Ajustes en dos columnas (izquierda Perfil y Categorías; derecha, 380 px, cuenta,
+  huella, avisos y cerrar sesión). Avisos en una columna de 768 px alineada a la izquierda. Login: la escena del amanecer
+  a la izquierda (54 %) y el formulario a la derecha sobre el fondo liso, sin tarjeta.
+- **Administración (fase E4):** misma barra lateral, con las pantallas del Core debajo de Administración. Los catálogos
+  miden hasta 1280 px: filtros y tabla en tarjetas de 20 px de radio, encabezados de tabla en gris sin fondo, botones en
+  píldora y modales con encabezado claro e ícono azul. En el celular, las tablas se desplazan a los lados.
+- **Buscador (Ctrl K):** íconos azules sobre `soft`; la estrella de cada renglón lo pone o quita de favoritos.
 
 ## Diseño móvil
 
 Aprobado el 17 de diciembre de 2026. Prototipo "Vitae móvil": https://claude.ai/artifact/PZmCSsWVLivwX6fKC4PUqQ.
-Aplica en el celular (menos de 1024 px) y ahí manda sobre todo lo anterior. En computadora sigue el diseño híbrido.
+Aplica en el celular (menos de 1024 px) y ahí manda sobre todo lo anterior. En computadora, ver "Diseño de computadora".
 
 **Dirección:** limpio y ligero, al estilo de las apps de Apple. Fondo gris claro, listas blancas redondeadas, una letra
 neutra y pocos pesos. El azul marca lo que se toca; el dorado queda solo para el avance de la rutina.

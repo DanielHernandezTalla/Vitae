@@ -6,7 +6,6 @@
     action="{{ route('datos.roles.update', $role->id) }}"
     method="PUT"
     maxWidth="max-w-md"
-    headerGradient="from-teal-700 to-emerald-600"
     submitText="Agregar"
     submitIcon="bi bi-plus-lg"
 >

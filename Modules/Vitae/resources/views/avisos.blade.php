@@ -6,7 +6,7 @@
     $iconos = ['tareas' => ['square-check-big', '#2B62C9'], 'pagos' => ['credit-card', '#C2453D'], 'fijos' => ['repeat', '#5D6472'], 'rutina' => ['sun', '#B9731F'], 'prueba' => ['bell', '#5D6472']];
 @endphp
 <x-vitae-layout titulo="Avisos" seccion="avisos" subtitulo="Lo que Vitae te ha recordado">
-    <div class="mx-auto max-w-3xl">
+    <div class="max-w-3xl lg:-mt-[26px]">
         @forelse ($grupos as $titulo => $avisos)
             <div class="v-seccion"><h2>{{ $titulo }}</h2></div>
             <ul class="v-lista v-lista-teja">
@@ -32,7 +32,7 @@
                 @endforeach
             </ul>
         @empty
-            <section class="v-tarjeta">
+            <section class="v-tarjeta lg:mt-[26px]">
                 <x-estado-vacio titulo="Sin avisos" texto="Aquí verás lo que Vitae te recuerde: pendientes de hoy, pagos de tarjeta, gastos fijos y tu rutina." />
             </section>
         @endforelse

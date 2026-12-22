@@ -20,7 +20,7 @@
     $claseInput = 'block w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-10 text-sm text-gray-800 focus:border-indigo-500 focus:ring-indigo-500';
 @endphp
 
-<x-app-module-layout title="Mi perfil">
+<x-app-module-layout title="Mi perfil" seccion="ajustes">
     <script>
         // Estado de la pantalla Mi perfil (pestañas, foto con vista previa y arrastrar/soltar, buscador de permisos)
         function perfilPagina(tabInicial, permisos) {
@@ -128,49 +128,25 @@
         }
     </script>
 
-    <div
-        class="mtiss-cuadricula-clara relative min-h-full"
-        x-data="perfilPagina(@js($tabInicial), @js($permisosPorModulo))"
-    >
-        <div class="mx-auto flex max-w-5xl flex-col gap-4 px-4 py-5 sm:px-6">
-            {{-- ===== Encabezado: portada + foto + datos + cifras ===== --}}
-            <section class="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-gray-200">
-                {{-- Portada --}}
-                <div class="relative h-32 overflow-hidden bg-gradient-to-r from-slate-800 via-indigo-900 to-indigo-600 sm:h-44">
-                    <div
-                        class="absolute inset-0 opacity-30"
-                        style="background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px); background-size: 18px 18px;"
-                    ></div>
-                    <div class="absolute -bottom-24 -right-16 h-72 w-72 rounded-full bg-blue-400/30 blur-3xl"></div>
-                    <div class="absolute -left-10 -top-20 h-56 w-56 rounded-full bg-indigo-400/20 blur-3xl"></div>
-                    <img
-                        src="{{ asset('images/brand/mtiss-mark.svg') }}"
-                        alt=""
-                        class="absolute -bottom-6 right-6 h-36 w-36 opacity-10 max-sm:hidden"
-                    >
-                    <a
-                        href="{{ route('home.home') }}"
-                        class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/10 px-3 py-1.5 text-sm text-white no-underline backdrop-blur transition-colors hover:bg-white/20"
-                    >
-                        <i class="bi bi-arrow-left"></i>
-                        Regresar
-                    </a>
-                </div>
+    <x-catalogo.pagina titulo="Mi perfil" subtitulo="Tus datos, tu foto y tu contraseña" antetitulo="Ajustes" :regresar="route('ajustes.index')" ancho="max-w-[1080px]">
+        <div class="flex flex-col gap-4" x-data="perfilPagina(@js($tabInicial), @js($permisosPorModulo))">
+            {{-- ===== Encabezado: foto + datos + cifras ===== --}}
+            <section class="overflow-hidden rounded-[20px] bg-surface">
 
-                <div class="px-5 pb-5 sm:px-8">
+                <div class="px-5 py-5 sm:px-8">
                     {{-- Foto (montada sobre la portada) + acciones a la derecha --}}
                     <div class="flex items-end justify-between gap-3">
                         {{-- Foto: clic o arrastrar y soltar --}}
                         <div
-                            class="relative -mt-14 shrink-0 sm:-mt-16"
+                            class="relative shrink-0"
                             @dragover.prevent="arrastrando = true"
                             @dragleave.prevent="arrastrando = false"
                             @drop.prevent="soltar($event)"
                         >
                             <label
                                 for="foto"
-                                class="group relative block h-28 w-28 cursor-pointer overflow-hidden rounded-full bg-white shadow-lg ring-4 transition-all sm:h-32 sm:w-32"
-                                :class="arrastrando ? 'scale-105 ring-indigo-400' : 'ring-white'"
+                                class="group relative block h-28 w-28 cursor-pointer overflow-hidden rounded-full bg-white transition-all sm:h-32 sm:w-32"
+                                :class="arrastrando ? 'scale-105 ring-4 ring-indigo-400' : ''"
                                 title="Cambiar foto (también puedes arrastrar una imagen aquí)"
                             >
                                 <img x-show="vista" x-cloak :src="vista" alt="Vista previa" class="h-full w-full object-cover">
@@ -178,7 +154,7 @@
                                     @if ($fotoUrl)
                                         <img src="{{ $fotoUrl }}" alt="{{ $user->name }}" class="h-full w-full object-cover">
                                     @else
-                                        <span class="flex h-full w-full items-center justify-center bg-gradient-to-br from-mtiss-500 to-mtiss-600 text-4xl font-bold text-white">
+                                        <span class="flex h-full w-full items-center justify-center bg-boton text-4xl font-bold text-white">
                                             {{ $iniciales ?: 'U' }}
                                         </span>
                                     @endif
@@ -221,7 +197,7 @@
                             <div x-show="!vista" class="flex gap-2">
                                 <label
                                     for="foto"
-                                    class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-700 transition-colors hover:bg-gray-50"
+                                    class="inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-soft px-4 py-2 text-sm text-ink transition-colors hover:bg-soft/70"
                                 >
                                     <i class="bi bi-image"></i>
                                     Cambiar foto
@@ -250,7 +226,7 @@
 
                     {{-- Nombre, puesto, correo, nómina y roles (los primeros 6; el resto en la pestaña Roles) --}}
                     <div class="mt-3 min-w-0">
-                        <h1 class="m-0 truncate text-2xl font-bold text-gray-900">{{ $user->name }}</h1>
+                        <h2 class="m-0 truncate text-2xl font-semibold text-ink">{{ $user->name }}</h2>
                         @if ($puesto)
                             <p class="m-0 mt-0.5 flex items-center gap-1.5 text-sm font-medium text-indigo-600"><i class="bi bi-briefcase"></i><span class="truncate">{{ $puesto }}</span></p>
                         @endif
@@ -337,7 +313,7 @@
             </section>
 
             {{-- ===== Datos ===== --}}
-            <section x-show="tab === 'datos'" x-cloak class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 sm:p-6">
+            <section x-show="tab === 'datos'" x-cloak class="rounded-[20px] bg-surface p-5 sm:p-6">
                 <h2 class="m-0 text-base font-semibold text-gray-900">Datos generales</h2>
                 <p class="m-0 mb-5 text-sm text-gray-500">Tu extensión la puedes cambiar tú; si otro dato es incorrecto, pide al administrador que lo corrija.</p>
                 <dl class="m-0 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -386,7 +362,7 @@
             </section>
 
             {{-- ===== Mis módulos ===== --}}
-            <section x-show="tab === 'modulos'" x-cloak class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 sm:p-6">
+            <section x-show="tab === 'modulos'" x-cloak class="rounded-[20px] bg-surface p-5 sm:p-6">
                 <h2 class="m-0 text-base font-semibold text-gray-900">Mis módulos</h2>
                 <p class="m-0 mb-5 text-sm text-gray-500">Entra directo a cualquiera de los módulos a los que tienes acceso.</p>
                 @if ($misModulos->isEmpty())
@@ -399,7 +375,7 @@
                                 href="{{ route($m->route_name) }}"
                                 class="group flex items-center gap-3 rounded-xl border border-gray-200 p-4 no-underline transition-all hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-md"
                             >
-                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-mtiss-500 to-mtiss-600 text-lg text-white shadow-sm">
+                                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-boton text-lg text-white shadow-sm">
                                     <i class="bi {{ $m->icono ?: 'bi-grid' }}"></i>
                                 </span>
                                 <span class="min-w-0 flex-1">
@@ -414,7 +390,7 @@
             </section>
 
             {{-- ===== Roles ===== --}}
-            <section x-show="tab === 'roles'" x-cloak class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 sm:p-6">
+            <section x-show="tab === 'roles'" x-cloak class="rounded-[20px] bg-surface p-5 sm:p-6">
                 <h2 class="m-0 text-base font-semibold text-gray-900">Roles</h2>
                 <p class="m-0 mb-5 text-sm text-gray-500">Tus permisos son la suma de los permisos de estos roles.</p>
                 @if ($user->roles->isEmpty())
@@ -437,7 +413,7 @@
             </section>
 
             {{-- ===== Permisos (con buscador) ===== --}}
-            <section x-show="tab === 'permisos'" x-cloak class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 sm:p-6">
+            <section x-show="tab === 'permisos'" x-cloak class="rounded-[20px] bg-surface p-5 sm:p-6">
                 <div class="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                     <div>
                         <h2 class="m-0 text-base font-semibold text-gray-900">Permisos</h2>
@@ -506,7 +482,7 @@
             </section>
 
             {{-- ===== Seguridad: cambiar mi contraseña ===== --}}
-            <section x-show="tab === 'seguridad'" x-cloak class="rounded-2xl bg-white p-5 shadow-sm ring-1 ring-gray-200 sm:p-6">
+            <section x-show="tab === 'seguridad'" x-cloak class="rounded-[20px] bg-surface p-5 sm:p-6">
                 <h2 class="m-0 text-base font-semibold text-gray-900">Cambiar mi contraseña</h2>
                 <p class="m-0 mb-5 text-sm text-gray-500">Escribe tu contraseña actual y la nueva dos veces.</p>
 
@@ -554,7 +530,7 @@
 
                         <button
                             type="submit"
-                            class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-indigo-700"
+                            class="inline-flex items-center gap-1.5 rounded-full bg-indigo-600 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
                         >
                             <i class="bi bi-shield-lock"></i>
                             Actualizar contraseña
@@ -575,5 +551,5 @@
                 </div>
             </section>
         </div>
-    </div>
+    </x-catalogo.pagina>
 </x-app-module-layout>

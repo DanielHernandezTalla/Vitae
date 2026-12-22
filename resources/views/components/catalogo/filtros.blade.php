@@ -1,5 +1,5 @@
 {{--
-    Tarjeta de filtros de un catálogo: encabezado (ícono, título, subtítulo) + formulario GET.
+    Tarjeta de filtros de un catálogo: formulario GET, sin encabezado (subtitulo se lee en la etiqueta del formulario).
     El contenido va en el slot (normalmente <x-form.group> con x-form.select / text / submit / clear).
 
     Filtros opcionales (solo si se pasa `opcionales`, la clave con la que se recuerda la selección, p. ej. "inventarioti.equipos"):
@@ -13,22 +13,12 @@
     'opcionales' => null,
 ])
 
-<div id="catalogo-filtros" data-catalogo-region class="rounded-xl border border-[#d9e0e7] bg-white shadow-sm" @if ($opcionales) x-data="filtrosOpcionales(@js($opcionales))" @endif>
-    <div class="flex items-center gap-3 rounded-t-xl border-b border-[#d9e0e7] bg-[#f6f8fa] px-4 py-2">
-        <span class="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-600 text-sm text-white shadow-sm">
-            <i class="bi bi-funnel"></i>
-        </span>
-        <div class="min-w-0 flex-1">
-            <h5 class="m-0 text-sm font-bold text-grafito-900">Filtros</h5>
-            <small class="block text-xs leading-4 text-gray-500">{{ $subtitulo }}</small>
-        </div>
-
-        @if ($opcionales)
-            <x-catalogo.menu-filtros />
-        @endif
-    </div>
+<div id="catalogo-filtros" data-catalogo-region class="rounded-[20px] bg-surface" @if ($opcionales) x-data="filtrosOpcionales(@js($opcionales))" @endif>
+    @if ($opcionales)
+        <div class="flex justify-end px-5 pt-4"><x-catalogo.menu-filtros /></div>
+    @endif
     {{-- .filtros-catalogo: estilo de los campos en resources/css/dashboard.css (igual que los filtros de reportes) --}}
-    <form action="{{ $action }}" method="GET" data-catalogo-filtros {{ $attributes->merge(['class' => 'filtros-catalogo m-0 rounded-b-2xl bg-gray-50/60 px-4 py-3']) }}>
+    <form action="{{ $action }}" method="GET" aria-label="{{ $subtitulo }}" data-catalogo-filtros {{ $attributes->merge(['class' => 'filtros-catalogo m-0 px-5 py-4']) }}>
         {{ $slot }}
     </form>
 </div>

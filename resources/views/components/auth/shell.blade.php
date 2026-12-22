@@ -1,8 +1,8 @@
 {{--
     Pantallas de autenticación de Vitae (login, recuperar contraseña, verificar correo).
     Escritorio: a la izquierda la escena del amanecer (el sol sale dentro del anillo del día) con el logo, el mensaje de
-    resources/brand/apps.json → login y la frase; a la derecha, la tarjeta con el formulario.
-    Celular: la escena arriba y la tarjeta encima, como hoja que sube.
+    resources/brand/apps.json → login y la frase; a la derecha, el formulario sobre el fondo liso.
+    Celular: la escena arriba y el formulario encima, como hoja que sube.
 
     pwa = clave de apps.json (por defecto la app principal). Slot "vitrina": contenido extra bajo el mensaje (escritorio).
     Slot "encabezado": reemplaza el título y el subtítulo (el login pone ahí el saludo y la cuenta recordada).
@@ -38,10 +38,10 @@
         </div>
     </section>
 
-    {{-- Tarjeta --}}
-    <section class="relative -mt-7 flex flex-1 items-start justify-center rounded-t-[28px] bg-canvas px-5 pb-10 pt-7 lg:mt-0 lg:items-center lg:rounded-none lg:px-10"
+    {{-- Formulario --}}
+    <section class="relative -mt-7 flex flex-1 items-start justify-center rounded-t-[28px] bg-canvas px-5 pb-10 pt-7 lg:mt-0 lg:min-w-0 lg:items-center lg:rounded-none lg:px-10 lg:[&>*]:min-w-0"
         style="padding-bottom: max(2.5rem, env(safe-area-inset-bottom))">
-        <div class="w-full max-w-[420px] lg:rounded-[24px] lg:border lg:border-soft lg:bg-surface lg:px-9 lg:py-10">
+        <div class="w-full max-w-[420px]">
             @isset($encabezado)
                 {{ $encabezado }}
             @else
@@ -61,7 +61,7 @@
                 {{ $slot }}
             </div>
 
-            <p class="m-0 mt-8 text-center text-xs text-muted lg:mt-6 lg:border-t lg:border-soft lg:pt-4">&copy; {{ date('Y') }} Vitae</p>
+            <p class="m-0 mt-8 text-center text-xs text-muted">&copy; {{ date('Y') }} Vitae</p>
         </div>
     </section>
 </div>

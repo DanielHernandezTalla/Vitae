@@ -14,17 +14,17 @@
 <x-app-module-layout title="Roles y Permisos">
     <x-catalogo.pagina titulo="Roles y permisos">
 
-        {{-- Explorador: llena el alto disponible bajo el encabezado oscuro (topbar + encabezado ≈ 16rem) --}}
+        {{-- Explorador: llena el alto disponible bajo el encabezado --}}
         {{-- id="explorador-rp": al navegar se reemplaza su contenido sin recargar la página (ver navegación abajo) --}}
         <div
             id="explorador-rp"
             x-data="exploradorVista()"
             x-init="aplicarOrdenAlfabetico(ordenAlfabetico)"
             @keydown.escape.window="if (pantallaChica()) cerrarArbol()"
-            class="flex h-[calc(100vh-16rem)] min-h-[30rem] flex-col overflow-hidden rounded-2xl border border-slate-300/70 bg-white shadow-sm"
+            class="flex h-[calc(100vh-16rem)] min-h-[30rem] flex-col overflow-hidden rounded-[20px] bg-surface"
         >
             {{-- Ruta (breadcrumb) + Acciones --}}
-            <div class="flex shrink-0 flex-col gap-3 border-b lg:flex-row lg:items-center lg:justify-between border-indigo-100 bg-[#f6f8fa] px-4 py-3">
+            <div class="flex shrink-0 flex-col gap-3 border-b border-gray-100 lg:flex-row lg:items-center lg:justify-between bg-surface px-4 py-3">
                 <nav
                     class="-mx-1 flex min-w-0 items-center gap-1.5 overflow-x-auto whitespace-nowrap px-1 pb-0.5 text-sm text-gray-500 lg:flex-wrap lg:overflow-visible lg:whitespace-normal"
                     aria-label="Ruta"
@@ -708,10 +708,9 @@
         .explorer-grid .explorer-item {
             position: relative;
             overflow: hidden;
-            border: 1px solid rgb(203 213 225 / 0.8);
-            background: #fff;
-            background: linear-gradient(135deg, color-mix(in srgb, var(--c, #c93c1e) 9%, #fff) 0%, #fff 60%);
-            box-shadow: 0 1px 3px rgb(15 23 42 / 0.12);
+            border: 1px solid rgb(var(--v-linea));
+            background: rgb(var(--v-surface));
+            
             padding-left: 1rem;
         }
 
@@ -720,14 +719,14 @@
             position: absolute;
             inset: 0 auto 0 0;
             width: 4px;
-            background: var(--c, #c93c1e);
+            background: var(--c, #2b62c9);
             opacity: 0.55;
             transition: opacity 0.15s;
         }
 
         .explorer-grid .explorer-item:hover {
             transform: translateY(-2px);
-            border-color: color-mix(in srgb, var(--c, #c93c1e) 35%, #fff);
+            border-color: color-mix(in srgb, var(--c, #2b62c9) 35%, rgb(var(--v-surface)));
             box-shadow: 0 4px 10px rgb(15 23 42 / 0.12);
         }
 
@@ -736,13 +735,13 @@
         }
 
         .explorer-grid .explorer-icon {
-            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, #c93c1e) 30%, transparent);
+            box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c, #2b62c9) 30%, transparent);
         }
 
         /* Ítem abierto (el que trae bg-indigo-50): borde y anillo de su color */
         .explorer-grid .explorer-item.bg-indigo-50 {
-            border-color: var(--c, #c93c1e);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, #c93c1e) 25%, transparent);
+            border-color: var(--c, #2b62c9);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, #2b62c9) 25%, transparent);
         }
 
         .explorer-grid .explorer-item.bg-indigo-50::before {
@@ -753,9 +752,8 @@
         .explorer-list .explorer-item {
             position: relative;
             overflow: hidden;
-            border: 1px solid rgb(226 232 240);
-            background: #fff;
-            background: linear-gradient(90deg, color-mix(in srgb, var(--c, #c93c1e) 8%, #fff) 0%, #fff 45%);
+            border: 1px solid rgb(var(--v-linea));
+            background: rgb(var(--v-surface));
             padding-left: 1rem;
         }
 
@@ -764,14 +762,14 @@
             position: absolute;
             inset: 0 auto 0 0;
             width: 3px;
-            background: var(--c, #c93c1e);
+            background: var(--c, #2b62c9);
             opacity: 0.5;
             transition: opacity 0.15s;
         }
 
         .explorer-list .explorer-item:hover {
-            border-color: color-mix(in srgb, var(--c, #c93c1e) 35%, #fff);
-            background: linear-gradient(90deg, color-mix(in srgb, var(--c, #c93c1e) 14%, #fff) 0%, #fff 60%);
+            border-color: color-mix(in srgb, var(--c, #2b62c9) 35%, rgb(var(--v-surface)));
+            background: rgb(var(--v-soft) / .5);
             box-shadow: 0 2px 6px rgb(15 23 42 / 0.08);
         }
 
@@ -781,13 +779,13 @@
         }
 
         .explorer-list .explorer-item:hover .explorer-chevron {
-            color: var(--c, #c93c1e);
+            color: var(--c, #2b62c9);
         }
 
         .explorer-list .explorer-item.bg-indigo-50 {
-            border-color: var(--c, #c93c1e);
-            background: linear-gradient(90deg, color-mix(in srgb, var(--c, #c93c1e) 16%, #fff) 0%, #fff 70%);
-            box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, #c93c1e) 20%, transparent);
+            border-color: var(--c, #2b62c9);
+            background: rgb(var(--v-soft) / .5);
+            box-shadow: 0 0 0 2px color-mix(in srgb, var(--c, #2b62c9) 20%, transparent);
         }
 
         .vista-cuadricula .explorer-item {

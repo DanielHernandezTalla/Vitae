@@ -14,7 +14,7 @@
 @if ($manual)
     @if ($maxPages > 1)
         <nav class="flex flex-col gap-3 px-4 py-3 sm:flex-row sm:items-center sm:justify-between" data-paginacion>
-            <p class="m-0 text-xs text-gray-700">
+            <p class="m-0 text-[13px] text-muted">
                 Página <span class="font-medium">{{ $currentPage }}</span>
                 de <span class="font-medium">{{ $maxPages }}</span>
             </p>
@@ -23,7 +23,7 @@
                 @if ($currentPage > 1)
                     <a
                         href="{{ request()->fullUrlWithQuery(['page' => $currentPage - 1]) }}"
-                        class="inline-flex items-center rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-700 transition-colors hover:bg-gray-50"
+                        class="inline-flex items-center min-w-8 justify-center rounded-full px-2.5 py-1.5 text-[13px] no-underline text-gray-700 transition-colors hover:bg-gray-100"
                     >
                         <i class="bi bi-chevron-left"></i>
                     </a>
@@ -32,13 +32,13 @@
                 @for ($page = 1; $page <= $maxPages; $page++)
                     @if ($page === 1 || $page === $maxPages || abs($page - $currentPage) <= 1)
                         @if ($page === $currentPage)
-                            <span class="inline-flex items-center rounded-md bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-2 py-1.5 text-xs font-medium text-white shadow-sm">
+                            <span class="inline-flex items-center min-w-8 justify-center rounded-full bg-boton px-2.5 py-1.5 text-[13px] font-medium text-white">
                                 {{ $page }}
                             </span>
                         @else
                             <a
                                 href="{{ request()->fullUrlWithQuery(['page' => $page]) }}"
-                                class="inline-flex items-center rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-700 transition-colors hover:bg-gray-50"
+                                class="inline-flex items-center min-w-8 justify-center rounded-full px-2.5 py-1.5 text-[13px] no-underline text-gray-700 transition-colors hover:bg-gray-100"
                             >
                                 {{ $page }}
                             </a>
@@ -51,7 +51,7 @@
                 @if ($currentPage < $maxPages)
                     <a
                         href="{{ request()->fullUrlWithQuery(['page' => $currentPage + 1]) }}"
-                        class="inline-flex items-center rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-700 transition-colors hover:bg-gray-50"
+                        class="inline-flex items-center min-w-8 justify-center rounded-full px-2.5 py-1.5 text-[13px] no-underline text-gray-700 transition-colors hover:bg-gray-100"
                     >
                         <i class="bi bi-chevron-right"></i>
                     </a>
@@ -63,7 +63,7 @@
     <nav class="flex items-center justify-between px-4 py-3 sm:px-6" data-paginacion>
         {{-- Información de resultados --}}
         <div class="hidden sm:block">
-            <p class="text-xs text-gray-700">
+            <p class="text-[13px] text-muted">
                 Mostrando
                 <span class="font-medium">{{ $data->firstItem() }}</span>
                 a
@@ -79,14 +79,14 @@
             {{-- Botón Anterior --}}
             @if ($data->onFirstPage())
                 <span
-                    class="inline-flex cursor-not-allowed items-center rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-300"
+                    class="inline-flex cursor-not-allowed items-center min-w-8 justify-center rounded-full px-2.5 py-1.5 text-[13px] no-underline text-gray-300"
                 >
                     <i class="bi bi-chevron-left"></i>
                 </span>
             @else
                 <a
                     href="{{ $data->previousPageUrl() }}"
-                    class="inline-flex items-center rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-700 transition-colors hover:bg-gray-50"
+                    class="inline-flex items-center min-w-8 justify-center rounded-full px-2.5 py-1.5 text-[13px] no-underline text-gray-700 transition-colors hover:bg-gray-100"
                 >
                     <i class="bi bi-chevron-left"></i>
                 </a>
@@ -113,7 +113,7 @@
                     <span class="inline-flex items-center px-1.5 py-1.5 text-xs text-gray-400">…</span>
                 @elseif ($page == $actual)
                     <span
-                        class="inline-flex items-center rounded-md bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-2 py-1.5 text-xs font-medium text-white shadow-sm"
+                        class="inline-flex items-center min-w-8 justify-center rounded-full bg-boton px-2.5 py-1.5 text-[13px] font-medium text-white"
                         aria-current="page"
                     >
                         {{ $page }}
@@ -121,7 +121,7 @@
                 @else
                     <a
                         href="{{ $data->url($page) }}"
-                        class="inline-flex items-center rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-700 transition-colors hover:bg-gray-50"
+                        class="inline-flex items-center min-w-8 justify-center rounded-full px-2.5 py-1.5 text-[13px] no-underline text-gray-700 transition-colors hover:bg-gray-100"
                     >
                         {{ $page }}
                     </a>
@@ -132,13 +132,13 @@
             @if ($data->hasMorePages())
                 <a
                     href="{{ $data->nextPageUrl() }}"
-                    class="inline-flex items-center rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-700 transition-colors hover:bg-gray-50"
+                    class="inline-flex items-center min-w-8 justify-center rounded-full px-2.5 py-1.5 text-[13px] no-underline text-gray-700 transition-colors hover:bg-gray-100"
                 >
                     <i class="bi bi-chevron-right"></i>
                 </a>
             @else
                 <span
-                    class="inline-flex cursor-not-allowed items-center rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-300"
+                    class="inline-flex cursor-not-allowed items-center min-w-8 justify-center rounded-full px-2.5 py-1.5 text-[13px] no-underline text-gray-300"
                 >
                     <i class="bi bi-chevron-right"></i>
                 </span>

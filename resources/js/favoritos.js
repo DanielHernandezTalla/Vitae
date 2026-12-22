@@ -1,10 +1,10 @@
-// Favoritos del usuario (pantallas con estrella): Alpine.store('favoritos'), compartido por el menú lateral,
-// el buscador y los accesos directos del home. Se guardan en la base (tabla pantallas_favoritas, rutas home.favoritos*).
+// Favoritos del usuario (pantallas con estrella): Alpine.store('favoritos'), se marcan y se ven en el
+// buscador (x-navegacion.buscador). Se guardan en la base (tabla pantallas_favoritas, rutas home.favoritos*).
 // Las URL, el usuario y los ids ya marcados vienen en <meta name="gsk-favoritos|gsk-usuario|gsk-favoritos-ids"> del
 // layout; sin ellos (login, layouts viejos) el store queda vacío y no hace peticiones.
 //
 // Las estrellas usan los ids del servidor (sin petición). La lista completa (nombre, url, módulo…) solo se pide
-// cuando algo la muestra: home, panel de Inicio o buscador, llamando a $store.favoritos.cargar().
+// cuando algo la muestra: el buscador, llamando a $store.favoritos.cargar().
 document.addEventListener('alpine:init', () => {
     const meta = n => document.querySelector(`meta[name="${n}"]`)?.content || '';
     const base = meta('gsk-favoritos');

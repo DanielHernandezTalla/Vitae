@@ -1,19 +1,25 @@
 {{--
-    Buscador global de pantallas (Ctrl K / Cmd K o "/" desde cualquier pantalla; botón de lupa del riel).
+    Buscador global de pantallas (Ctrl K / Cmd K o "/" desde cualquier pantalla; botón Buscar de la barra lateral y lupa del celular).
     - Busca con home.searchScreens: solo pantallas a las que el usuario tiene acceso.
     - Sin texto muestra tus favoritos (Alpine.store('favoritos')) y tus recientes (navegador).
-    - En el inicio no se abre: el atajo enfoca el buscador grande del home ([data-buscador-inicio]).
+    - La estrella de cada renglón la pone o la quita de favoritos. Cada pantalla abierta se guarda en recientes.
     - Se abre también con el evento de ventana 'buscador:abrir'.
 --}}
 @php
-    // Color de cada módulo por nombre, para el ícono de cada resultado
-    $coloresModulos = collect($modulos ?? [])->mapWithKeys(fn ($m) => [$m->name => $m->color_hex]);
+    // Pantalla actual, para "Recientes": la de la ruta o, en un detalle, la de URL más larga que lo contiene
+    $actual = url()->current();
+    $reciente = collect($modulos ?? [])->flatMap(fn ($m) => collect($m->categorias ?? [])->flatMap(fn ($c) => collect($c->typePermissions ?? [])
+        ->filter(fn ($p) => $p->route_name && Route::has($p->route_name))
+        ->map(fn ($p) => ['id' => (int) $p->id, 'nombre' => $p->name, 'icono' => $p->icon, 'url' => route($p->route_name), 'modulo' => $m->name])))
+        ->filter(fn ($p) => $p['url'] === $actual || str_starts_with($actual, $p['url'] . '/'))
+        ->sortByDesc(fn ($p) => strlen($p['url']))->first();
 @endphp
 
 <div
+    class="v-admin"
     x-data="buscadorGsk({
         url: @js(route('home.searchScreens')),
-        colores: @js($coloresModulos),
+        reciente: @js($reciente),
         usuario: @js(Auth::id()),
     })"
     @keydown.window="atajo($event)"
@@ -32,7 +38,7 @@
         <div
             x-show="abierto"
             x-transition.scale.95.origin.top.duration.150ms
-            class="w-full max-w-xl overflow-hidden rounded-2xl border border-slate-300/70 bg-white shadow-2xl"
+            class="w-full max-w-xl overflow-hidden rounded-[20px] bg-white shadow-2xl"
             @keydown.arrow-down.prevent="mover(1)"
             @keydown.arrow-up.prevent="mover(-1)"
             @keydown.enter.prevent="entrar()"
@@ -58,28 +64,25 @@
             <div class="max-h-[55vh] overflow-y-auto p-2" x-ref="lista">
                 <template x-for="(g, gi) in grupos" :key="g.titulo">
                     <div>
-                        <p class="m-0 flex items-center gap-2 px-2.5 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-gray-400">
+                        <p class="m-0 flex items-center gap-2 px-2.5 pb-1 pt-2 text-[13px] font-medium text-gray-500">
                             <i :class="g.icono"></i><span x-text="g.titulo"></span>
                         </p>
                         <template x-for="p in g.items" :key="g.titulo + p.id">
-                            <a
-                                :href="p.url"
-                                :target="p.target || '_self'"
-                                class="flex items-center gap-3 rounded-xl px-2.5 py-2 text-gray-700 no-underline transition-colors"
-                                :class="p._i === activo ? 'bg-indigo-50 text-indigo-900' : 'hover:bg-gray-50'"
-                                :data-i="p._i"
-                                @mouseenter="activo = p._i"
-                            >
-                                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white" :style="`background: ${colorDe(p.modulo)}`">
-                                    <i :class="ico(p.icon)"></i>
-                                </span>
-                                <span class="min-w-0 flex-1">
-                                    <span class="block truncate text-sm font-semibold" x-text="p.name"></span>
-                                    <span class="block truncate text-xs text-gray-500" x-text="[p.modulo, p.categoria].filter(Boolean).join(' · ')"></span>
-                                </span>
-                                <i class="bi bi-star-fill text-xs text-amber-400" x-show="$store.favoritos?.tiene(p.id)"></i>
-                                <i class="bi bi-arrow-return-left text-xs text-indigo-400" x-show="p._i === activo"></i>
-                            </a>
+                            <div class="flex items-center rounded-xl pr-1 transition-colors" :class="p._i === activo && 'bg-soft/70'"
+                                :data-i="p._i" @mouseenter="activo = p._i">
+                                <a :href="p.url" :target="p.target || '_self'" class="flex min-w-0 flex-1 items-center gap-3 px-2.5 py-2 text-ink no-underline">
+                                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] bg-soft text-azul"><i :class="ico(p.icon)"></i></span>
+                                    <span class="min-w-0 flex-1">
+                                        <span class="block truncate text-[15px]" x-text="p.name"></span>
+                                        <span class="block truncate text-[13px] text-muted" x-text="[p.modulo, p.categoria].filter(Boolean).join(' · ')"></span>
+                                    </span>
+                                </a>
+                                <button type="button" @click="$store.favoritos.alternar(p)" class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-sm text-muted hover:text-ink"
+                                    :title="$store.favoritos.tiene(p.id) ? 'Quitar de favoritos' : 'Agregar a favoritos'" :aria-pressed="$store.favoritos.tiene(p.id)">
+                                    <i class="bi" :class="$store.favoritos.tiene(p.id) ? 'bi-star-fill text-azul' : 'bi-star'"></i>
+                                    <span class="sr-only">Favorito</span>
+                                </button>
+                            </div>
                         </template>
                     </div>
                 </template>
@@ -103,7 +106,7 @@
 
 @once
     <script>
-        function buscadorGsk({ url, colores, usuario }) {
+        function buscadorGsk({ url, reciente, usuario }) {
             return {
                 abierto: false,
                 query: '',
@@ -125,26 +128,31 @@
                     const ids = new Set(favoritos.map(f => f.id));
                     const recientes = this.recientes.filter(r => !ids.has(r.id)).slice(0, 6);
                     const grupos = [];
-                    if (favoritos.length) grupos.push({ titulo: 'Favoritos', icono: 'bi bi-star-fill text-amber-400', items: marcar(favoritos) });
+                    if (favoritos.length) grupos.push({ titulo: 'Favoritos', icono: 'bi bi-star-fill', items: marcar(favoritos) });
                     if (recientes.length) grupos.push({ titulo: 'Recientes', icono: 'bi bi-clock-history', items: marcar(recientes) });
                     return grupos;
                 },
+                // Guarda la pantalla abierta (hasta 8, en este navegador)
+                init() {
+                    if (!reciente) return;
+                    try {
+                        const antes = JSON.parse(localStorage.getItem('gsk:recientes:' + usuario) || '[]') || [];
+                        localStorage.setItem('gsk:recientes:' + usuario, JSON.stringify([{ ...reciente, t: Date.now() }, ...antes.filter(r => r.id !== reciente.id)].slice(0, 8)));
+                    } catch (e) {}
+                },
+
                 get planos() { return this.grupos.flatMap(g => g.items); },
 
                 atajo(e) {
                     const escribiendo = ['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.target.isContentEditable;
                     const ctrlK = e.key?.toLowerCase() === 'k' && (e.ctrlKey || e.metaKey);
                     if (!ctrlK && !(e.key === '/' && !escribiendo)) return;
-                    // En el inicio manda su buscador grande (tiene su propio atajo)
-                    if (document.querySelector('[data-buscador-inicio]')) return;
                     e.preventDefault();
                     this.abierto ? this.cerrar() : this.abrir();
                 },
 
                 abrir() {
-                    const inicio = document.querySelector('[data-buscador-inicio]');
-                    if (inicio) { inicio.focus(); return; }
-                    // Recientes del menú lateral (mismo formato que los favoritos)
+                    // Mismo formato que los favoritos
                     try {
                         this.recientes = (JSON.parse(localStorage.getItem('gsk:recientes:' + usuario) || '[]') || [])
                             .map(r => ({ id: r.id, name: r.nombre, icon: r.icono, url: r.url, modulo: r.modulo }));
@@ -195,7 +203,6 @@
                     this.cerrar();
                 },
 
-                colorDe(modulo) { return colores[modulo] || '#c93c1e'; },
                 ico(i) { i = (i || '').trim(); return !i ? 'bi bi-file-earmark' : (i.startsWith('bi ') ? i : 'bi ' + i); },
             };
         }

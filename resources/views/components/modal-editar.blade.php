@@ -13,16 +13,12 @@
     class="modal-editar-generico fixed left-0 right-0 top-0 z-50 hidden h-screen w-full overflow-y-auto overflow-x-hidden p-4 md:inset-0"
 >
     <div class="relative mx-auto mt-[1vh] w-full max-w-lg">
-        <div class="bg-gradient relative overflow-hidden rounded-2xl shadow-2xl">
+        <div class="relative overflow-hidden rounded-[20px] bg-white shadow-2xl">
             {{-- Header --}}
-            <div class="bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-4 pb-3 pt-3">
-                <h5 class="mb-0 text-lg font-semibold text-white">
-                    <div class="flex items-center gap-3 pb-1">
-                        <div class="flex h-8 w-8 items-center justify-center rounded-full bg-white/20">
-                            <i class="{{ $icon }}"></i>
-                        </div>
-                        <span>{{ $title }}</span>
-                    </div>
+            <div class="border-b border-gray-100 px-5 pb-3 pt-4">
+                <h5 class="m-0 flex items-center gap-3 text-lg font-semibold text-gray-900">
+                    <i class="{{ $icon }} text-indigo-600"></i>
+                    <span>{{ $title }}</span>
                 </h5>
             </div>
 

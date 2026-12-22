@@ -84,24 +84,26 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 
 ## Interfaz
 
-- **Diseño de computadora (v1.2, en proceso; fases E0–E4 en `docs/spec.md`):** las pantallas de Vitae usan en computadora
-  el mismo estilo del celular (`docs/diseno-visual.md`, "Diseño de computadora"): barra lateral `x-navegacion.lateral-vitae`,
-  encabezado `x-encabezado-escritorio`, fondo liso. Las pantallas del Core siguen con el diseño híbrido
-  (`x-navegacion.lateral`, `x-page-header`, `dsh-*`) hasta la fase E4.
+- **Diseño de computadora (v1.2, fases E0–E4 en `docs/spec.md`):** todas las pantallas usan en computadora el mismo estilo
+  del celular (`docs/diseno-visual.md`, "Diseño de computadora"): barra lateral `x-navegacion.lateral-vitae`, encabezado
+  `x-encabezado-escritorio`, fondo liso. Una sola vista por pantalla para los dos tamaños. El diseño híbrido ya no existe.
+- **Pantallas del Core:** `<x-app-module-layout title>` (envuelve al layout de Vitae con `libre`) + `<x-catalogo.pagina
+  titulo subtitulo :boton :regresar>`, y dentro `x-catalogo.filtros`, `x-catalogo.listado` y `dsh-*`
+  (`resources/css/dashboard.css`). `body.v-admin` conecta `gray`, `indigo` y demás tonos de Tailwind a variables con modo
+  oscuro (`tailwind.config.js`): ahí se usan esas clases normales; en las pantallas de Vitae, los tokens.
 - **Layout:** `<x-vitae-layout titulo seccion subtitulo antetitulo :botones>`. Escritorio (lg+): `x-navegacion.lateral-vitae`
   (secciones y pantallas desde la base de datos) y buscador Ctrl K. Encabezado `x-encabezado-escritorio` (el slot
   `encabezado` lo reemplaza). Contenido en fondo `canvas` con `max-w-[1080px]`. Celular:
   `<x-encabezado-movil>` (título, buscador, cuenta), selector con las pantallas de la sección y `<x-tab-bar>` con el "+".
-- **Diseño móvil (v1.1, en proceso):** en menos de 1024 px manda `docs/diseno-visual.md`, sección "Diseño móvil"
-  (fases R1–R5 en `docs/spec.md`). Colores y letra propios en `.vitae` (media query de `app.css`), encabezado
+- **Diseño móvil (v1.1):** en menos de 1024 px manda `docs/diseno-visual.md`, sección "Diseño móvil"
+  (fases R1–R5 en `docs/spec.md`). Colores y letra en `.vitae` (`app.css`), encabezado
   `<x-encabezado-movil>`, 4 pestañas (Hoy, Plan, Finanzas, Diario) y piezas `.v-lista`, `.v-fila`, `.v-seccion`, `.v-teja`,
   `.v-casilla`, `.v-selector`, `.v-redondo`, `.v-liga`. Plan junta Rutina, Tareas, Semana y Metas. Pesos de letra: máximo 600.
 - **Pantallas nuevas:** regístralas en `type_permissions` desde el script SQL del módulo (categoría y orden): así salen
-  en el panel, el carrusel del celular, el buscador y favoritos.
+  en la barra lateral, el selector del celular y el buscador (con sus favoritos y recientes).
 - **Marca y patrones** (`docs/diseno-visual.md`, "Marca final y patrones"): logo `<x-vitae-logo>` (anillo del día +
   "Vitae" a mano). SVG generados con `npm run marca` y luego `npm run iconos -- gsk`; nunca se editan a mano. Fondos
-  distintos por lugar: Constelación (encabezados), Órbitas (Hoy), Puntos de la semana (vacíos), amanecer (login) y
-  noche (errores).
+  solo en el login (amanecer), los errores (noche) y los vacíos (Puntos de la semana).
 - **Componentes Vitae:** `x-bottom-sheet` (hoja inferior en celular, modal en escritorio; abrir con
   `$dispatch('hoja:abrir', 'nombre')`), `x-destello`, `x-estado-vacio` (`ilustracion` para pantallas completas),
   `x-mood-picker`, `x-money :cents signo color` (cifras de dinero), `x-captura-dinero` (hoja Gasto / Ingreso /
@@ -131,8 +133,6 @@ permisos). De la base se usan el login, los usuarios, Spatie y la administració
 - **PWA:** manifest e íconos de `npm run iconos` (`resources/brand/apps.json`, clave `gsk`); `public/sw.js` a mano (páginas
   del servidor con `offline.html` sin red; `/build/`, `/images/`, `/fonts/` de caché). Al cambiarlo, sube `VERSION`.
 - **Sin CDN:** todo desde npm vía Vite; nada de `<script src="https://…">` ni Google Fonts.
-- Las pantallas heredadas del Core (administración) conservan sus componentes; la paleta `indigo`/`grafito` de
-  `tailwind.config.js` ahora es el marino de Vitae.
 - `CoreServiceProvider` comparte `$modulo` / `$modulos` con todas las vistas: no uses esos nombres como props.
 
 ## Producción (Hostinger)

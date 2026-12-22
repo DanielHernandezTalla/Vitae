@@ -15,14 +15,6 @@ use Spatie\Permission\Models\Permission;
 
 class HomeController extends Controller
 {
-    /**
-     * Módulos cuya página de inicio (/core, /rutas, …) abre este home con el módulo seleccionado,
-     * en lugar de su vista propia con x-module-home. Clave = nombre del módulo en minúsculas.
-     */
-    public const MODULOS_EN_INICIO = [
-        'core', 'herramientas',
-    ];
-
     public function __construct()
     {
         $this->middleware('auth');
@@ -43,7 +35,6 @@ class HomeController extends Controller
         // Módulos, categorías y pantallas del usuario los comparte CoreServiceProvider ($modulos)
         return view('core::home', [
             'moduloInicial' => $modulo,
-            'modulosEnInicio' => self::MODULOS_EN_INICIO,
         ]);
     }
 
@@ -385,7 +376,7 @@ class HomeController extends Controller
         ]);
     }
 
-    /** /core: en lugar de la vista core::core, abre el inicio con el módulo Core seleccionado. */
+    /** /core: lista de pantallas de administración. */
     public function core()
     {
         return $this->inicioModulo('core');

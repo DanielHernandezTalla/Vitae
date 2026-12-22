@@ -5,8 +5,8 @@
     - Secciones: App\Support\NavegacionVitae (permisos). Pantallas: las de $modulos (type_permissions de cada módulo,
       ya filtradas por rol), así una pantalla nueva registrada en el script SQL sale sola.
     - Pantalla actual: la de la ruta; en un detalle (/finanzas/cuentas/5), la de URL más larga que lo contiene.
-    - Favoritos y recientes viven en el buscador (x-navegacion.buscador). Las pantallas del Core siguen con
-      x-navegacion.lateral.
+    - Administración (seccion 'admin'): abre sus pantallas ahí mismo, abajo.
+    - Favoritos y recientes viven en el buscador (x-navegacion.buscador).
 --}}
 @props(['seccion' => 'hoy'])
 
@@ -39,16 +39,16 @@
         }
     }
 
+    // Administración: el primer módulo que no es de Vitae (el Core), si el rol lo tiene
+    $vitae = ['tareas', 'rutina', 'semana', 'metas', 'diario', 'finanzas'];
+    $admin = $porModulo->reject(fn ($p, $k) => in_array($k, $vitae, true) || $p->isEmpty())->first() ?? collect();
+
     // Pantalla actual: ruta exacta, o la de URL más larga que contiene la actual (un detalle)
     $actual = url()->current();
-    $todas = collect($grupos)->flatMap(fn ($g) => $g['pantallas']);
+    $todas = collect($grupos)->flatMap(fn ($g) => $g['pantallas'])->concat($admin);
     $urlActiva = $todas->first(fn ($p) => $p['ruta'] && request()->routeIs($p['ruta']))['url']
         ?? $todas->filter(fn ($p) => str_starts_with($actual, $p['url'] . '/'))->sortByDesc(fn ($p) => strlen($p['url']))->first()['url']
         ?? null;
-
-    // Administración: el primer módulo que no es de Vitae (el Core), si el rol lo tiene
-    $vitae = ['tareas', 'rutina', 'semana', 'metas', 'diario', 'finanzas'];
-    $admin = $porModulo->reject(fn ($p, $k) => in_array($k, $vitae, true) || $p->isEmpty())->first()?->first();
 
     $inicial = mb_strtoupper(mb_substr($usuario?->name ?? '?', 0, 1));
     $ajustes = \Illuminate\Support\Facades\Route::has('ajustes.index') ? route('ajustes.index') : null;
@@ -95,11 +95,22 @@
     </ul>
 
     <div class="mt-auto flex flex-col gap-1">
-        @if ($admin)
-            <a href="{{ $admin['url'] }}" class="v-lado-item text-muted">
-                <x-lucide-shield class="h-[18px] w-[18px]" />
+        @if ($admin->isNotEmpty())
+            <a href="{{ $admin->first()['url'] }}" class="v-lado-item {{ $seccion === 'admin' ? 'font-medium' : 'text-muted' }}">
+                <x-lucide-shield class="h-[18px] w-[18px] {{ $seccion === 'admin' ? 'text-azul' : '' }}" />
                 Administración
             </a>
+            @if ($seccion === 'admin')
+                <ul class="m-0 mb-1.5 flex list-none flex-col gap-px p-0">
+                    @foreach ($admin as $p)
+                        @php $esta = $p['url'] === $urlActiva; @endphp
+                        <li>
+                            <a href="{{ $p['url'] }}" @if ($esta) aria-current="page" @endif
+                                class="v-lado-item h-[30px] pl-[38px] {{ $esta ? 'v-lado-actual' : 'text-muted' }}">{{ $p['texto'] }}</a>
+                        </li>
+                    @endforeach
+                </ul>
+            @endif
         @endif
         <div class="flex items-center gap-2.5 border-t border-linea px-2 pt-3">
             <a href="{{ $ajustes ?? '#' }}" class="flex min-w-0 flex-1 items-center gap-2.5 text-ink no-underline">

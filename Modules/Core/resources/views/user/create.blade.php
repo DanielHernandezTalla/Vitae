@@ -4,15 +4,13 @@
 @endphp
 
 <x-app-module-layout title="Nuevo Usuario">
-    <div class="dsh-card m-4">
-        <x-page-header
-            title="Nuevo Usuario"
-            :button="['name' => 'Volver', 'url' => 'datos.users.index', 'color' => 'secondary', 'icon' => 'arrow-left']"
-        />
+    <x-catalogo.pagina titulo="Nuevo usuario" subtitulo="Crea la cuenta y asigna sus roles" :regresar="route('datos.users.index')" ancho="max-w-[1080px]">
+        <div class="v-tarjeta max-w-3xl">
 
         <form
             action="{{ route('datos.users.store') }}"
             method="POST"
+            class="m-0 flex flex-col gap-4"
         >
             @csrf
 
@@ -40,8 +38,8 @@
             </x-form.group>
 
             {{-- Roles con buscador --}}
-            <div class="mb-3">
-                <label class="mb-0.5 block text-xs font-semibold uppercase tracking-wide text-gray-500">
+            <div>
+                <label class="mb-1 block text-[13px] text-muted">
                     <i class="bi bi-shield-lock mr-1"></i>
                     Roles
                 </label>
@@ -129,6 +127,7 @@
             </div>
         </form>
     </div>
+    </x-catalogo.pagina>
 </x-app-module-layout>
 
 <script>

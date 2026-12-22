@@ -9,9 +9,9 @@
     ];
 @endphp
 
-<x-app-module-layout title="Categoría de Pantallas">
+<x-app-module-layout title="Categorías">
     <x-catalogo.pagina
-        titulo="Categoría de Pantallas"
+        titulo="Categorías"
         :boton="[
             'name' => 'Agregar categoría',
             'modal' => 'modalCrearCategoria',
@@ -105,7 +105,7 @@
                                 <td>
                                     @if (!empty($type->color))
                                         <div class="flex items-center gap-2">
-                                            <span class="inline-block h-5 w-5 rounded-full border border-white shadow-sm ring-1 ring-gray-200 bg-{{ $type->color }}-500"></span>
+                                            <span class="inline-block h-5 w-5 rounded-full border border-white shadow-sm ring-1 ring-gray-200 {{ str_starts_with($type->color, '#') ? '' : 'bg-' . $type->color . '-500' }}" @if (str_starts_with($type->color, '#')) style="background: {{ $type->color }}" @endif></span>
                                             <span class="dsh-badge dsh-badge-gray">{{ $type->color }}</span>
                                         </div>
                                     @else

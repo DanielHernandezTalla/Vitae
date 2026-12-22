@@ -1,5 +1,6 @@
 /* ============================================
-   ESTILOS GENERALES DEL DASHBOARD
+   PIEZAS DE LA ADMINISTRACIÓN (Core) Y DEL BUSCADOR
+   Tablas, botones y etiquetas dsh-*, filtros y listados de catálogo, con los colores de Vitae (app.css).
    ============================================ */
 
 /* ---------- ALPINE ---------- */
@@ -15,7 +16,7 @@ body > .bg-gray-900\/50.fixed.inset-0.z-40 {
 }
 
 /* ---------- SCROLLBARS ----------
-   Chrome/Edge/Safari: ::-webkit-scrollbar (permite el degradado índigo→Kowi al pasar el mouse).
+   Chrome/Edge/Safari: ::-webkit-scrollbar.
    Firefox: scrollbar-width/color. Se aplican solo donde no existe ::-webkit-scrollbar, porque en
    Chrome 121+ esas propiedades estándar desactivan los estilos ::-webkit-scrollbar. */
 ::-webkit-scrollbar {
@@ -35,8 +36,7 @@ body > .bg-gray-900\/50.fixed.inset-0.z-40 {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-image: linear-gradient(180deg, #1e2a44, #3b4d70);
-    background-color: #1e2a44;
+    background-color: #6b7280;
 }
 
 ::-webkit-scrollbar-corner {
@@ -50,46 +50,14 @@ body > .bg-gray-900\/50.fixed.inset-0.z-40 {
     }
 }
 
-/* ---------- HEADER ---------- */
-.page-header {
-    margin-bottom: 0.75rem;
-    padding-bottom: 0.5rem;
-}
-
-.page-header h1 {
-    font-size: 1.25rem;
-    font-weight: 600;
-}
-
-.page-header p {
-    font-size: 0.8rem;
-}
-
-/* ---------- TABLAS ---------- */
-/* La tabla es layout normal (display: table, 100%). El scroll horizontal
-   lo hace el wrapper .dsh-table-wrap, así la paginación y demás contenido
-   del card quedan fijos, fuera del scroll. */
+/* ---------- TABLAS ----------
+   Colores de Vitae (variables de app.css), así sirven igual en claro y en oscuro.
+   La tabla es layout normal (display: table, 100%). El scroll horizontal lo hace .dsh-table-wrap, así la paginación y
+   lo demás de la tarjeta quedan fijos. */
 .dsh-table-wrap {
-    background: white;
     overflow-x: auto;
     overflow-y: hidden;
     -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
-    /* border-radius: 12px; */
-}
-
-.dsh-table-wrap::-webkit-scrollbar {
-    height: 8px;
-}
-
-.dsh-table-wrap::-webkit-scrollbar-thumb {
-    background-color: #cbd5e1;
-    border-radius: 4px;
-}
-
-.dsh-table-wrap::-webkit-scrollbar-track {
-    background-color: #f1f5f9;
 }
 
 .dsh-table {
@@ -98,174 +66,55 @@ body > .bg-gray-900\/50.fixed.inset-0.z-40 {
     border-spacing: 0;
 }
 
-.dsh-table thead tr {
-    background: transparent;
-    border-bottom: 2px solid #e5a93b;
-    text-wrap: nowrap;
-}
-
 .dsh-table thead th {
-    background: #1e2a44;
     padding: 0.6rem 0.75rem;
     text-align: left;
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: white;
-    border-top: 2px solid #1e2a44;
-    border-bottom: 2px solid #1e2a44;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+    color: rgb(var(--v-muted));
+    border-bottom: 1px solid rgb(var(--v-linea));
 }
 
-.dsh-table thead th:first-child {
-    border-top-left-radius: 8px;
-    border-left: 2px solid #1e2a44;
-}
-
-.dsh-table thead th:last-child {
-    border-top-right-radius: 8px;
-    border-right: 2px solid #1e2a44;
-}
-
-/* Rayas en el renglón (las filas de grupo con bg-* propio las conservan); sin transición en el renglón: el
-   color del hover vive en la celda, así entra y sale en una sola capa, sin parpadeos */
-.dsh-table tbody tr:nth-child(odd) {
-    background-color: #fff;
-}
-
-.dsh-table tbody tr:nth-child(even) {
-    background-color: #f8fafc;
-}
-
-/* ---------- HOVER DE RENGLÓN (todas las tablas) ----------
-   El fondo se aclara con calma y una barra índigo crece desde el centro en el borde izquierdo; al salir se
-   regresa rápido. Con el teclado (Tab dentro del renglón) pasa lo mismo. */
 .dsh-table tbody td {
-    transition: background-color 0.35s ease;
+    padding: 0.55rem 0.75rem;
+    font-size: 0.875rem;
+    color: rgb(var(--v-ink));
+    white-space: nowrap;
+    border-bottom: 1px solid rgb(var(--v-linea));
+    transition: background-color 0.15s ease;
 }
 
 .dsh-table tbody tr:hover td,
 .dsh-table tbody tr:focus-within td {
-    background-color: #f4f6ff !important;
-}
-
-@media (hover: hover) {
-    .dsh-table tbody td:first-child {
-        position: relative;
-    }
-
-    .dsh-table tbody td:first-child::before {
-        content: '';
-        position: absolute;
-        left: 0;
-        top: 7px;
-        bottom: 7px;
-        width: 3px;
-        border-radius: 0 3px 3px 0;
-        background: #e5a93b;
-        transform: scaleY(0);
-        transition: transform 0.18s ease;
-        pointer-events: none;
-    }
-
-    .dsh-table tbody tr:hover td:first-child::before,
-    .dsh-table tbody tr:focus-within td:first-child::before {
-        transform: scaleY(1);
-        transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    }
-}
-
-/* Quien pidió menos movimiento en su sistema: la barra solo aparece */
-@media (hover: hover) and (prefers-reduced-motion: reduce) {
-    .dsh-table tbody td:first-child::before { transform: none !important; opacity: 0; transition: opacity 0.15s ease !important; }
-    .dsh-table tbody tr:hover td:first-child::before,
-    .dsh-table tbody tr:focus-within td:first-child::before { opacity: 1; }
-}
-
-.dsh-table tbody td {
-    padding: 0.5rem 0.75rem;
-    font-size: 0.8rem;
-    color: #374151;
-    white-space: nowrap;
-    border-bottom: 1px solid #e5e7eb96;
-}
-
-/* ---------- TARJETAS ---------- */
-.dsh-card {
-    background-color: white;
-    /* background-color: transparent; */
-    border: 1px solid #e5e7eb;
-    border-radius: 16px;
-    padding: 1.5rem;
-    position: relative;
-    /* overflow: hidden; */
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
-    /* transition: border-color 0.3s ease, box-shadow 0.3s ease; */
-    /* border-top: 3px solid #1e2a44; */
-    /* height: 100vh; */
-}
-
-/* .dsh-card::after {
-    z-index: 0;
-    content: "";
-    position: absolute;
-    inset: auto 0 0 0;
-    width: 100%;
-    height: 80%;
-    max-height: 750px;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300' viewBox='0 0 900 300' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cfilter id='blurSmall' x='-20%25' y='-20%25' width='140%25' height='140%25'%3E%3CfeGaussianBlur stdDeviation='0.7'/%3E%3C/filter%3E%3C/defs%3E%3Cg fill='none' stroke='%23999999' stroke-linecap='round' stroke-linejoin='round' filter='url(%23blurSmall)'%3E%3Cpath d='M0 180 L60 150 L120 175 L180 130 L240 165 L300 145 L360 170 L420 140 L480 175 L540 155 L600 130 L660 165 L720 145 L780 170 L840 155 L900 180' stroke-width='2' opacity='0.2'/%3E%3Cpath d='M0 200 L70 175 L140 195 L210 160 L280 190 L350 170 L420 200 L490 175 L560 195 L630 165 L700 190 L770 175 L840 195 L900 200' stroke-width='3' opacity='0.35'/%3E%3Cpath d='M0 220 L80 200 L160 215 L240 190 L320 210 L400 195 L480 215 L560 195 L640 210 L720 190 L800 210 L900 220' stroke-width='4' opacity='0.55'/%3E%3Cpath d='M0 240 L90 220 L180 235 L270 215 L360 230 L450 220 L540 235 L630 215 L720 230 L810 220 L900 240' stroke-width='5' opacity='0.75'/%3E%3Cpath d='M0 260 L100 245 L200 258 L300 240 L400 255 L500 245 L600 260 L700 245 L800 255 L900 260' stroke-width='6' opacity='0.9'/%3E%3C/g%3E%3C/svg%3E");
-    background-repeat: repeat-x;
-    background-position: bottom;
-    background-size: 900px 300px;
-    opacity: 0.4;
-    pointer-events: none;
-    -webkit-mask-image: linear-gradient(to top, black 0%, transparent 95%);
-    mask-image: linear-gradient(to top, black 0%, transparent 95%);
-} */
-
-.dsh-card > * {
-    position: relative;
-    /* z-index: 1; */
-}
-
-@keyframes gradient-shift {
-    0% {
-        background-position: 0% 50%;
-    }
-
-    50% {
-        background-position: 100% 50%;
-    }
-
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-.dsh-card-header {
-    margin-bottom: 1rem;
-    padding-bottom: 0.75rem;
-    border-bottom: 1px solid #f3f4f6;
-}
-
-.dsh-card-title {
-    font-size: 1.15rem;
-    font-weight: 700;
-    color: #1f2937;
+    background-color: rgb(var(--v-soft) / 0.45);
 }
 
 /* ---------- BOTONES ---------- */
 .dsh-btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 0.4rem;
-    padding: 0.35rem 0.65rem;
-    border-radius: 0.4rem;
-    font-size: 0.75rem;
+    min-height: 34px;
+    padding: 0.35rem 0.9rem;
+    border: 0;
+    border-radius: 9999px;
+    background: rgb(var(--v-soft));
+    color: rgb(var(--v-ink));
+    font-size: 0.875rem;
     font-weight: 500;
-    transition: all 0.2s ease;
+    text-decoration: none;
     cursor: pointer;
-    border: none;
+    transition: filter 0.15s ease, background-color 0.15s ease;
+}
+
+.dsh-btn:hover {
+    filter: brightness(0.95);
+}
+
+.dark .dsh-btn:hover {
+    filter: brightness(1.15);
 }
 
 .dsh-btn:disabled,
@@ -273,182 +122,87 @@ body > .bg-gray-900\/50.fixed.inset-0.z-40 {
     opacity: 0.5;
     cursor: not-allowed;
     pointer-events: none;
-    box-shadow: none;
-    transform: none;
 }
 
-/* Botón primario (más destacado) */
-button.dsh-btn-primary,
-.dsh-btn-primary {
-    background: #1e2a44;
-    color: #ffffff;
-    box-shadow: 0 1px 3px rgba(201, 60, 30, 0.3);
+.dsh-btn.dsh-btn-primary {
+    background: rgb(var(--v-boton));
+    color: #fff;
 }
 
-.dsh-btn-primary:hover {
-    background: #a8321a;
-    box-shadow: 0 2px 4px rgba(201, 60, 30, 0.4);
-    transform: translateY(-1px);
-}
-
-.dsh-btn-primary:disabled,
-.dsh-btn-primary.disabled {
-    background: #f0a691;
-    color: #ffffff;
-    box-shadow: none;
-}
-
-/* Botón secundario (más suave) */
-.dsh-btn.dsh-btn-secondary {
-    background: #e1e7f0;
-    color: #1e2a44;
-}
-
-.dsh-btn.dsh-btn-secondary:hover {
-    background: #f6c9bd;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(201, 60, 30, 0.2);
-}
-
-.dsh-btn.dsh-btn-secondary:disabled,
-.dsh-btn.dsh-btn-secondary.disabled {
-    background: #f3f4f6;
-    color: #9ca3af;
-    box-shadow: none;
-}
-
-/* Botón de editar (azul) */
 .dsh-btn.dsh-btn-edit {
-    background: #dbeafe;
-    color: #1d4ed8;
+    color: rgb(var(--v-azul));
 }
 
-.dsh-btn.dsh-btn-edit:hover {
-    background: #bfdbfe;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(29, 78, 216, 0.2);
-}
-
-/* Botón de contraseña (ámbar/naranja) */
-.dsh-btn-amber {
-    background: #fef3c7;
-    color: #d97706;
-}
-
-.dsh-btn-amber:hover {
-    background: #fde68a;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(217, 119, 6, 0.2);
-}
-
-/* Botón de eliminar (rojo) */
 .dsh-btn.dsh-btn-danger {
-    background: #fee2e2;
-    color: #dc2626;
-    box-shadow: 0 1px 2px rgba(220, 38, 38, 0.1);
+    color: rgb(var(--v-loss));
 }
 
-.dsh-btn.dsh-btn-danger:hover {
-    background: #fecaca;
-    color: #b91c1c;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(220, 38, 38, 0.2);
+/* En el pie de un modal, eliminar o dar de baja es la acción principal: rojo sólido */
+.dsh-btn.dsh-btn-danger[type='submit'].submit-btn {
+    background: #b8352d;
+    color: #fff;
 }
 
-/* Botón de ver (verde) */
 .dsh-btn.dsh-btn-view {
-    background: #d1fae5;
-    color: #047857;
-}
-
-.dsh-btn.dsh-btn-view:hover {
-    background: #a7f3d0;
-    color: #065f46;
-    transform: translateY(-1px);
-    box-shadow: 0 2px 4px rgba(4, 120, 87, 0.2);
+    color: rgb(var(--v-gain));
 }
 
 /* ---------- BADGES ---------- */
 .dsh-badge {
+    --b: var(--v-muted);
     display: inline-block;
-    padding: 0.15rem 0.4rem;
+    padding: 0.15rem 0.55rem;
     border-radius: 9999px;
-    font-size: 0.65rem;
+    font-size: 0.75rem;
     font-weight: 500;
+    background: rgb(var(--b) / 0.13);
+    color: rgb(var(--b));
 }
 
-.dsh-badge-blue {
-    background-color: #dbeafe;
-    color: #1d4ed8;
+.dsh-badge-blue,
+.dsh-badge-indigo {
+    --b: var(--v-azul);
 }
 
 .dsh-badge-green {
-    background-color: #d1fae5;
-    color: #047857;
+    --b: var(--v-gain);
 }
 
 .dsh-badge-red {
-    background-color: #fee2e2;
-    color: #dc2626;
+    --b: var(--v-loss);
 }
 
-.dsh-badge-yellow {
-    background-color: #fef3c7;
-    color: #d97706;
-}
-
-.dsh-badge-indigo {
-    background-color: #f0f5ff;
-    color: #a8321a;
-}
-
+.dsh-badge-yellow,
 .dsh-badge-orange {
-    background-color: #ffedd5;
-    color: #c2410c;
+    --b: 154 91 8;
 }
 
 .dsh-badge-purple {
-    background-color: #f3e8ff;
-    color: #7e22ce;
+    --b: 116 67 190;
 }
 
-.dsh-badge-gray {
-    background-color: #f3f4f6;
-    color: #6b7280;
+.dark .dsh-badge-yellow,
+.dark .dsh-badge-orange {
+    --b: 236 186 96;
 }
 
-/* ---------- FORMULARIOS ---------- */
-.dsh-input {
-    width: 100%;
-    padding: 0.4rem 0.65rem;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.4rem;
-    font-size: 0.8rem;
-    color: #374151;
-    transition: all 0.2s ease;
+.dark .dsh-badge-purple {
+    --b: 196 166 250;
 }
 
-.dsh-input:focus {
-    outline: none;
-    border-color: #e5a93b;
-    box-shadow: 0 0 0 3px rgba(229, 169, 59, 0.25);
-}
-
-.dsh-select {
-    padding: 0.4rem 0.65rem;
-    border: 1px solid #e5e7eb;
-    border-radius: 0.4rem;
-    font-size: 0.8rem;
-    color: #374151;
+/* ---------- TARJETAS ---------- */
+.dsh-card {
+    position: relative;
+    padding: 1.25rem;
+    border-radius: 20px;
+    background: rgb(var(--v-surface));
 }
 
 /* ---------- LABELS ---------- */
 .form-label {
-    font-size: 0.65rem;
     margin-bottom: 0.25rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #6b7280;
+    font-size: 0.8125rem;
+    color: rgb(var(--v-muted));
 }
 
 /* ---------- UTILIDADES ---------- */
@@ -496,9 +250,7 @@ button.dsh-btn-primary,
 }
 
 /* ---------- FILTROS DE CATÁLOGO (x-catalogo.filtros) ----------
-   Mismo estilo que los filtros de reportes (x-molecules.form-filter layout="grid"): etiqueta en texto normal,
-   campos de 36px y el campo con valor resaltado (data-lleno, lo pone el script de x-catalogo.filtros).
-   Solo aplica dentro de .filtros-catalogo: los x-form.* de los formularios de alta no cambian. */
+   Campos de 40px y el campo con valor resaltado (data-lleno, lo pone el script de x-catalogo.filtros). */
 .filtros-catalogo .form-grupo {
     column-gap: 0.75rem;
     row-gap: 0.75rem;
@@ -508,80 +260,37 @@ button.dsh-btn-primary,
     align-items: center;
     gap: 0.375rem;
     margin-bottom: 0.25rem;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 400;
     letter-spacing: normal;
     text-transform: none;
-    color: #4b5563;
+    color: rgb(var(--v-muted));
 }
 .filtros-catalogo label > i {
-    margin-right: 0;
-    color: #9ca3af;
+    display: none;
 }
 .filtros-catalogo input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
 .filtros-catalogo select {
-    height: 2.25rem;
-    border-radius: 0.5rem;
-    border-color: #cbd5e1;
-    background-color: #fff;
-    color: #1f2937;
-    box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    transition: border-color .15s, background-color .15s, box-shadow .15s;
-}
-.filtros-catalogo input:not([type="checkbox"]):not([type="radio"]):hover,
-.filtros-catalogo select:hover {
-    border-color: #94a3b8;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    border-color: transparent;
+    background-color: rgb(var(--v-soft));
+    color: rgb(var(--v-ink));
+    box-shadow: none;
 }
 .filtros-catalogo input:not([type="checkbox"]):not([type="radio"]):focus,
 .filtros-catalogo select:focus {
-    border-color: #6875f5;
-    box-shadow: 0 0 0 3px rgb(104 117 245 / 0.2);
+    border-color: rgb(var(--v-azul));
+    box-shadow: 0 0 0 1px rgb(var(--v-azul));
     outline: none;
 }
 .filtros-catalogo [data-lleno] {
-    border-color: #b4c6fc;
-    background-color: rgb(240 245 255 / 0.6);
+    border-color: rgb(var(--v-azul) / 0.55) !important;
 }
 .filtros-catalogo button[type="submit"],
 .filtros-catalogo .form-grupo > a {
-    height: 2.25rem;
-    border-radius: 0.5rem;
+    height: 2.5rem;
 }
-
-/* ===== Menú lateral (x-navegacion.lateral) =====
-   Aquí y no dentro del componente: en el <head> se aplican antes del primer pintado (sin parpadeo). */
-/* Vitae: riel marino con íconos grises; el módulo elegido se ve en dorado (texto/ícono ink sobre dorado, nunca blanco) */
-.nl-mod { position: relative; display: flex; height: 2.75rem; width: 2.75rem; flex: none; align-items: center; justify-content: center; border-radius: .75rem; color: #98a3b8; transition: background-color .15s; }
-.nl-mod:hover, .nl-mod.nl-on { background: rgb(255 255 255 / .08); }
-.nl-dot { display: flex; height: 2rem; width: 2rem; align-items: center; justify-content: center; border-radius: .6rem; font-size: 1rem;
-    background: transparent; color: #98a3b8; transition: background-color .15s, color .15s, box-shadow .15s; }
-.nl-mod:hover .nl-dot { background: rgb(255 255 255 / .08); color: #fff; }
-.nl-mod.nl-on .nl-dot { background: var(--c); color: #1e2a44; box-shadow: 0 2px 8px color-mix(in srgb, var(--c) 40%, transparent); }
-/* Módulo de la pantalla actual: marca a la izquierda */
-.nl-mod.nl-aqui::before, .nl-mod.nl-on::before { content: ''; position: absolute; left: -.6rem; top: .6rem; bottom: .6rem; width: 4px; border-radius: 0 4px 4px 0; background: var(--c); }
-.nl-tip { pointer-events: none; position: absolute; left: calc(100% + .6rem); top: 50%; z-index: 60; transform: translateY(-50%); white-space: nowrap;
-    border-radius: .5rem; background: #111827; padding: .3rem .6rem; font-size: .75rem; font-weight: 600; color: #fff; opacity: 0; transition: opacity .12s;
-    box-shadow: 0 4px 12px rgb(0 0 0 / .25); }
-.nl-mod:hover .nl-tip { opacity: 1; }
-/* Con el panel asomado, los nombres ya se ven ahí: sin globo encima del panel */
-.nl-con-panel .nl-tip { display: none; }
-.nl-item { position: relative; display: flex; height: 2.5rem; align-items: center; gap: .6rem; border-radius: .65rem; padding: 0 .6rem;
-    font-size: .9rem; font-weight: 600; color: #c5cfdf; text-decoration: none; transition: background-color .12s; }
-.nl-item > i:first-child { width: 1.1rem; flex: none; text-align: center; color: #98a3b8; }
-.nl-item:hover { background: rgb(255 255 255 / .07); color: #fff; }
-/* Pantalla actual: dorado sólido de Vitae con texto ink (diseño híbrido) */
-.nl-item-on { background: #e5a93b; color: #1e2a44; font-weight: 800; }
-.nl-item-on:hover { background: #eab44f; color: #1e2a44; }
-.nl-item-on > i:first-child { color: #1e2a44; }
-/* Estrella de favorito: aparece al pasar el mouse; fija (ámbar) si ya es favorito */
-.nl-estrella { margin-left: auto; display: flex; height: 1.6rem; width: 1.6rem; flex: none; align-items: center; justify-content: center;
-    border-radius: .4rem; font-size: .8rem; color: #9a9a9a; opacity: 0; transition: opacity .12s, background-color .12s; }
-.nl-item:hover .nl-estrella, .nl-estrella:focus-visible { opacity: 1; }
-.nl-estrella:hover { background: rgb(255 255 255 / .1); color: #f5c451; }
-.nl-estrella-on { opacity: 1; color: #f5c451; }
-.nl-item-on .nl-estrella, .nl-item-on .nl-estrella-on { color: #1e2a44; }
-@media (hover: none) { .nl-estrella { opacity: 1; } }
-.nl-item-on::before { content: none; }
 
 /* ===== Íconos (Bootstrap Icons) sin brincos al cargar =====
    La fuente de íconos usa font-display: block: mientras llega, cada ícono es invisible y casi sin ancho, y al
@@ -593,67 +302,20 @@ button.dsh-btn-primary,
     width: 1em;
 }
 
-/* Íconos en SVG en línea (App\Support\IconoSvg): mismo tamaño y alineación que el ícono de fuente */
-.nl-svg { display: inline-block; flex: none; vertical-align: -.125em; }
-
-/* ===== Identidad MTISS =====
-   Cuadrícula fina sobre grafito (x-fondo-mtiss: login, encabezados oscuros, inicio, errores)
-   y cuadrícula clara del área de trabajo (como el prototipo ERP MTISS V1). */
-.mtiss-cuadricula {
-    background-image:
-        linear-gradient(rgb(255 255 255 / .045) 1px, transparent 1px),
-        linear-gradient(90deg, rgb(255 255 255 / .045) 1px, transparent 1px);
-    background-size: 28px 28px;
-}
-.mtiss-cuadricula-clara {
-    background-color: #f2f5f9;
-    background-image:
-        linear-gradient(#e6ebf2 1px, transparent 1px),
-        linear-gradient(90deg, #e6ebf2 1px, transparent 1px);
-    background-size: 24px 24px;
-}
-/* Modo oscuro de Vitae: la cuadrícula del área de trabajo sobre el fondo oscuro */
-.dark .mtiss-cuadricula-clara {
-    background-color: #0e1422;
-    background-image:
-        linear-gradient(#172033 1px, transparent 1px),
-        linear-gradient(90deg, #172033 1px, transparent 1px);
-}
-/* Folios, cuentas contables, RFC: monoespaciada y alineada */
-.mtiss-mono { font-family: "JetBrains Mono Variable", ui-monospace, Consolas, monospace; font-size: .8em; white-space: nowrap; }
-/* Títulos con la letra de la marca */
-h1, h2, h3, .font-titulo { font-family: "Barlow Condensed", "Nunito Sans Variable", ui-sans-serif, system-ui, sans-serif; font-weight: 600; letter-spacing: .005em; }
-
 /* ===== Tabla de un catálogo de orilla a orilla (x-catalogo.listado) =====
-   Sin margen ni esquinas propias: la tarjeta pone el borde redondeado; el encabezado oscuro va pegado a los lados,
-   la primera y última columna se alinean con el título y el paginado queda como pie de la tarjeta. */
-.catalogo-cuerpo .dsh-table-wrap { border-radius: 0 !important; border: 0; margin: 0; }
-.catalogo-cuerpo .dsh-table thead th { border-top: 0; border-bottom: 0; }
-.catalogo-cuerpo .dsh-table thead th:first-child,
-.catalogo-cuerpo .dsh-table thead th:last-child { border-radius: 0; border-left: 0; border-right: 0; }
-.catalogo-cuerpo .dsh-table thead tr { border-bottom: 0; }
+   La primera y la última columna se alinean con el título; el paginado queda como pie de la tarjeta.
+   Botones de la fila: siempre a la derecha, compactos y solo texto (el ícono se queda en .solo-icono, con title). */
 .catalogo-cuerpo .dsh-table th:first-child,
-.catalogo-cuerpo .dsh-table td:first-child { padding-left: 1rem; }
+.catalogo-cuerpo .dsh-table td:first-child { padding-left: 1.25rem; }
 .catalogo-cuerpo .dsh-table th:last-child,
-.catalogo-cuerpo .dsh-table td:last-child { padding-right: 1rem; }
+.catalogo-cuerpo .dsh-table td:last-child { padding-right: 1.25rem; }
 .catalogo-cuerpo .dsh-table tbody tr:last-child td { border-bottom: 0; }
-.catalogo-cuerpo [data-paginacion] { border-top: 1px solid #d9e0e7; padding-left: 1rem; padding-right: 1rem; }
-
-/* ===== Botones de las filas de un catálogo (estilo del prototipo) =====
-   Última columna: siempre pegada a la derecha y tan angosta como sus botones. Botones compactos con borde y solo
-   texto ("Editar", "Eliminar"…); el ícono se oculta aquí y se sigue viendo en otras pantallas. */
+.catalogo-cuerpo [data-paginacion] { border-top: 1px solid rgb(var(--v-linea)); padding-left: 1.25rem; padding-right: 1.25rem; }
 .catalogo-cuerpo .dsh-table td:last-child:not([colspan]) { width: 1%; white-space: nowrap; text-align: right; }
-.catalogo-cuerpo .dsh-table td:last-child > .dsh-flex { justify-content: flex-end; gap: .25rem; flex-wrap: nowrap; }
-.catalogo-cuerpo .dsh-table td:last-child .dsh-btn {
-    background: #fff; color: #14212e; border: 1px solid #d9e0e7; border-radius: .375rem;
-    padding: .2rem .55rem; font-size: .78rem; font-weight: 600; line-height: 1.25; box-shadow: none; transform: none;
-    text-decoration: none;
-}
+.catalogo-cuerpo .dsh-table td:last-child > .dsh-flex { justify-content: flex-end; gap: .35rem; flex-wrap: nowrap; }
+.catalogo-cuerpo .dsh-table td:last-child .dsh-btn { min-height: 32px; padding: .2rem .75rem; font-size: .8125rem; }
 .catalogo-cuerpo .dsh-table td:last-child .dsh-btn:not(.solo-icono) > i:first-child { display: none; }
-/* Acciones secundarias sin texto (p. ej. Contraseña, Afiliaciones): mismo botón, solo ícono; el nombre va en title */
-.catalogo-cuerpo .dsh-table td:last-child .dsh-btn.solo-icono { padding: .2rem .45rem; }
-.catalogo-cuerpo .dsh-table td:last-child .dsh-btn:hover { border-color: #1e2a44; color: #1e2a44; background: #fff; transform: none; box-shadow: none; }
-.catalogo-cuerpo .dsh-table td:last-child .dsh-btn.dsh-btn-danger:hover { border-color: #b93434; color: #b93434; background: #fdf3f3; }
+.catalogo-cuerpo .dsh-table td:last-child .dsh-btn.solo-icono { width: 32px; padding: 0; }
 
 /* ===== Largo máximo visible de las columnas de un catálogo =====
    Las celdas no se parten en renglones (nowrap), así que un texto largo (p. ej. una descripción) estiraba su columna

@@ -19,16 +19,15 @@
 @endphp
 
 {{-- La tabla va de orilla a orilla de la tarjeta (sin margen): encabezado arriba, paginado abajo (.catalogo-cuerpo en dashboard.css) --}}
-<div id="{{ $region }}" data-catalogo-region {{ $attributes->merge(['class' => 'min-w-0 overflow-hidden rounded-xl border border-[#d9e0e7] bg-white shadow-sm']) }}>
-    <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3">
-        <h2 class="m-0 flex items-center gap-2 text-[17px] font-bold text-grafito-900">
-            <i class="bi {{ $icono }} text-base text-mtiss-600"></i>
+<div id="{{ $region }}" data-catalogo-region {{ $attributes->merge(['class' => 'min-w-0 overflow-hidden rounded-[20px] bg-surface']) }}>
+    <div class="flex flex-wrap items-center justify-between gap-2 px-5 pb-2 pt-4">
+        <h2 class="m-0 text-[17px] font-semibold text-ink">
             {{ $titulo }}
         </h2>
         @if ($chips || isset($acciones))
             <div class="flex flex-wrap items-center gap-1.5">
                 @foreach ($chips as $chip)
-                    <span class="rounded-full bg-mtiss-100 px-2.5 py-0.5 text-xs font-semibold text-mtiss-700">{{ $chip }}</span>
+                    <span class="rounded-full bg-soft px-2.5 py-0.5 text-[13px] text-muted">{{ $chip }}</span>
                 @endforeach
                 {{-- Botones opcionales a la derecha del título (<x-slot:acciones>) --}}
                 {{ $acciones ?? '' }}

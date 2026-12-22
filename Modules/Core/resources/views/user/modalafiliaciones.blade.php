@@ -140,20 +140,13 @@
         aria-modal="true"
         aria-labelledby="titulo-afiliaciones"
     >
-        <div class="relative w-full max-w-lg overflow-hidden rounded-2xl bg-transparent shadow-2xl ring-1 ring-black/5" x-show="abierto" x-transition>
-            {{-- Encabezado (mismos toques que x-modal-ajax: círculos y línea de acento índigo → Kowi) --}}
-            <div class="relative overflow-hidden bg-gradient-to-r from-mtiss-600 to-mtiss-700 px-4 pb-4 pt-3">
-                <span class="pointer-events-none absolute -right-8 -top-10 h-28 w-28 rounded-full bg-white/10" aria-hidden="true"></span>
-                <span class="pointer-events-none absolute -bottom-12 right-20 h-20 w-20 rounded-full bg-white/10" aria-hidden="true"></span>
-                <span class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-300/70 via-blue-200/60 to-kowi-400" aria-hidden="true"></span>
-
-                <div class="relative flex items-center gap-3 pr-8 text-white">
-                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/20 shadow-sm ring-1 ring-white/30">
-                        <i class="bi bi-diagram-3"></i>
-                    </span>
+        <div class="relative w-full max-w-lg overflow-hidden rounded-[20px] bg-white shadow-2xl" x-show="abierto" x-transition>
+            <div class="border-b border-gray-100 bg-white px-5 pb-3 pt-4">
+                <div class="relative flex items-center gap-3 pr-8 text-gray-900">
+                    <i class="bi bi-diagram-3 text-lg text-indigo-600"></i>
                     <div class="min-w-0">
                         <h5 id="titulo-afiliaciones" class="m-0 text-lg font-semibold">Afiliaciones</h5>
-                        <p class="m-0 truncate text-xs text-indigo-100" x-text="usuario.nombre"></p>
+                        <p class="m-0 truncate text-xs text-gray-500" x-text="usuario.nombre"></p>
                     </div>
                 </div>
             </div>

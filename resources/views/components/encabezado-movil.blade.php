@@ -2,7 +2,7 @@
     Encabezado del celular (Diseño móvil). En computadora no se ve.
     - Pantalla principal: título grande y, a la derecha, las acciones de la pantalla, el buscador y la cuenta.
     - Detalle (con :regresar): botón Regresar, título al centro y las acciones a la derecha.
-    :botones = los mismos de x-page-header (name, icon bi-*, href, onclick, title).
+    :botones = los mismos de x-encabezado-escritorio (name, icon bi-*, href, onclick, title).
 --}}
 @props(['titulo', 'antetitulo' => null, 'subtitulo' => null, 'botones' => [], 'regresar' => null])
 

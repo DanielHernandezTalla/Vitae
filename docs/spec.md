@@ -790,9 +790,9 @@ pesos de letra hasta 600. Las hojas se abren como ventana al centro.
 
 **Fase E4 — Lo demás y limpieza**
 
-- [ ] Ajustes, Avisos y login de computadora
-- [ ] Pantallas del Core (usuarios, roles, permisos) legibles con el estilo nuevo
-- [ ] Quitar vistas y estilos del diseño híbrido que ya no use nadie
+- [x] Ajustes, Avisos y login de computadora
+- [x] Pantallas del Core (usuarios, roles, permisos) legibles con el estilo nuevo
+- [x] Quitar vistas y estilos del diseño híbrido que ya no use nadie
 
 ## Anexo: tu rutina y tu semana actuales
 

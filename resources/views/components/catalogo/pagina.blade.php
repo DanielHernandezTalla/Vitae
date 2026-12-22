@@ -1,33 +1,56 @@
 {{--
-    Contenedor de una pantalla de catálogo (estilo del rediseño): encabezado oscuro + fondo gris con
-    cuadrícula + columna centrada. Va dentro de x-app-module-layout.
-    Uso:
-        <x-catalogo.pagina titulo="Catálogo de Roles" :boton="[...botón de x-page-header...]">
+    Pantalla de administración: encabezado de Vitae (celular y computadora), selector de pantallas en el celular y la
+    columna de contenido. Va dentro de x-app-module-layout.
+        <x-catalogo.pagina titulo="Catálogo de Roles" :boton="['name' => 'Agregar rol', 'modal' => 'modalCrearRol', 'permission' => '…', 'icon' => 'person-plus']">
             <x-catalogo.filtros ... />
             <x-catalogo.listado ... />
         </x-catalogo.pagina>
-    Los catálogos no llevan KPIs (solo los reportes).
+    - boton: uno o una lista. name, icon (sin bi-), modal (id que abre), url (nombre de ruta) o href, onclick, permission.
+    - regresar: URL de la pantalla de la que cuelga un detalle. subtitulo: si falta, la descripción de la pantalla.
+    - antetitulo: renglón chico arriba del título. ancho: clase del ancho máximo.
 --}}
 @props([
     'titulo',
     'subtitulo' => null,
-    // Un botón (o lista de botones) con el formato de x-page-header
     'boton' => null,
-    // URL del botón Regresar (null = inicio del módulo)
     'regresar' => null,
+    'antetitulo' => 'Administración',
+    'ancho' => 'max-w-[1280px]',
 ])
 
-<div class="relative flex min-h-full flex-col bg-fondo">
-    @if ($boton)
-        <x-page-header variante="oscuro" :title="$titulo" :subtitle="$subtitulo" :button="$boton" :regresar="$regresar" />
-    @else
-        <x-page-header variante="oscuro" :title="$titulo" :subtitle="$subtitulo" :regresar="$regresar" />
-    @endif
+@php
+    $permisos = collect(\App\Helpers\PermissionHelper::getUserPermissions());
+    $botones = collect($boton ? (isset($boton['name']) ? [$boton] : $boton) : [])
+        ->filter(fn ($b) => empty($b['permission']) || $permisos->contains($b['permission']))
+        ->map(fn ($b) => [
+            'name' => $b['name'],
+            'icon' => $b['icon'] ?? 'plus-lg',
+            'href' => ! empty($b['url']) ? route($b['url']) : ($b['href'] ?? 'javascript:void(0)'),
+            'onclick' => $b['onclick'] ?? null,
+            'modal' => $b['modal'] ?? null,
+        ])->values()->all();
 
-    {{-- Contenido: fondo claro con cuadrícula tenue (identidad MTISS, igual que el inicio) --}}
-    <div class="mtiss-cuadricula-clara relative flex-1">
-        <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6">
-            {{ $slot }}
-        </div>
+    // Pantallas de este módulo ($modulo lo comparte CoreServiceProvider): selector del celular y descripción de la actual
+    $pantallas = collect($modulo?->categorias ?? [])->sortBy('orden')
+        ->flatMap(fn ($c) => collect($c->typePermissions ?? [])->sortBy('orden'))
+        ->filter(fn ($p) => $p->route_name && Route::has($p->route_name));
+    $actual = $pantallas->first(fn ($p) => request()->routeIs($p->route_name));
+    $subtitulo ??= $actual?->description;
+@endphp
+
+<x-encabezado-movil :titulo="$regresar ? $titulo : ($actual?->name ?? $titulo)" :antetitulo="$regresar ? null : $antetitulo" :botones="$botones" :regresar="$regresar" />
+<x-encabezado-escritorio :titulo="$titulo" :antetitulo="$antetitulo" :subtitulo="$subtitulo" :botones="$botones" :regresar="$regresar" :ancho="$ancho" />
+
+@if (! $regresar && $actual && $pantallas->count() > 1)
+    <nav x-data x-init="$el.scrollLeft = ($el.querySelector('[aria-current]')?.offsetLeft ?? 0) - 60" class="v-selector relative mx-4 mt-3 lg:hidden" aria-label="Pantallas de administración">
+        @foreach ($pantallas as $p)
+            <a href="{{ route($p->route_name) }}" @if ($p->is($actual)) aria-current="page" @endif>{{ $p->name }}</a>
+        @endforeach
+    </nav>
+@endif
+
+<main class="flex-1 bg-canvas">
+    <div class="{{ $ancho }} mx-auto flex w-full flex-col gap-4 px-4 pb-32 pt-4 lg:px-10 lg:pb-12 lg:pt-0">
+        {{ $slot }}
     </div>
-</div>
+</main>

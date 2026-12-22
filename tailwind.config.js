@@ -30,6 +30,44 @@ const paletasFlowbite = Object.fromEntries(
     Object.entries(tonosFlowbite).map(([nombre, tonos]) => [nombre, { ...defaultColors[nombre], ...tonos }])
 );
 
+const grafito = { 50: "#f3f5f9", 100: "#e1e7f0", 200: "#c5cfdf", 300: "#98a3b8", 400: "#6f7d96", 500: "#4a5875", 600: "#34405a", 700: "#243049", 800: "#1e2a44", 900: "#172033", 950: "#0e1422" };
+
+// ===== Administración (Core) con el estilo de Vitae =====
+// Sus vistas usan tonos fijos (gray, indigo, emerald…). Texto, fondo y borde leen una variable con el tono de siempre como
+// respaldo; dentro de .v-admin (layout de administración, buscador, avisos) el acento es el azul de Vitae y con .dark los
+// tonos se invierten. Fuera de .v-admin no cambia nada.
+const canales = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const mezcla = (hex, parte, base = [28, 28, 30]) => canales(hex).map((c, i) => Math.round(c * parte + base[i] * (1 - parte))).join(" ");
+const paletas = { ...paletasFlowbite, slate: defaultColors.slate, gray: defaultColors.gray, amber: defaultColors.amber, emerald: defaultColors.emerald, cyan: defaultColors.cyan, sky: defaultColors.sky, violet: defaultColors.violet, fuchsia: defaultColors.fuchsia, rose: defaultColors.rose, grafito };
+const ACENTOS = ["indigo", "mtiss", "kowi"];
+const GRISES = ["gray", "slate", "grafito"];
+const COLORES = Object.keys(paletas).filter((c) => !ACENTOS.includes(c) && !GRISES.includes(c));
+const familia = (c) => (ACENTOS.includes(c) ? "acento" : GRISES.includes(c) ? "gris" : c);
+// tipo: t (texto), b (fondo), l (borde y anillo)
+const conVariable = (tipo, tonos) => Object.fromEntries([...ACENTOS, ...GRISES, ...COLORES].map((c) => {
+    const paleta = ACENTOS.includes(c) ? acentoMtiss : paletas[c];
+    return [c, Object.fromEntries(Object.entries(paleta).filter(([n]) => ACENTOS.includes(c) || tonos.includes(Number(n))).map(([n, hex]) => {
+        const fijo = canales(hex).join(" ");
+        const respaldo = ACENTOS.includes(c) ? "var(--a-" + n + ", " + fijo + ")" : fijo;
+        return [n, "rgb(" + (tonos.includes(Number(n)) ? "var(--" + tipo + "-" + familia(c) + "-" + n + ", " + respaldo + ")" : respaldo) + " / <alpha-value>)"];
+    }))];
+}));
+const TONOS_TEXTO = [300, 400, 500, 600, 700, 800, 900], TONOS_FONDO = [50, 100, 200, 300], TONOS_BORDE = [50, 100, 200, 300, 400];
+const AZUL = { 50: "#eef3fc", 100: "#dce7fa", 200: "#bed1f5", 300: "#96b3ec", 400: "#608bdd", 500: "#3e71d3", 600: "#2b62c9", 700: "#2352ac", 800: "#1d438e", 900: "#183672" };
+const adminClaro = Object.fromEntries(Object.entries(AZUL).map(([n, hex]) => ["--a-" + n, canales(hex).join(" ")]));
+const adminOscuro = { "--b-blanco": "28 28 30", "--a-600": "47 107 219", "--a-700": "40 92 190" };
+Object.entries({ 300: "90 90 96", 400: "142 142 150", 500: "174 174 182", 600: "196 196 203", 700: "218 218 223", 800: "232 232 237", 900: "244 244 246" }).forEach(([n, v]) => (adminOscuro["--t-gris-" + n] = v));
+Object.entries({ 50: "36 36 39", 100: "46 46 50", 200: "58 58 63", 300: "72 72 78" }).forEach(([n, v]) => (adminOscuro["--b-gris-" + n] = v));
+Object.entries({ 50: "44 44 48", 100: "50 50 54", 200: "64 64 69", 300: "76 76 82", 400: "110 110 118" }).forEach(([n, v]) => (adminOscuro["--l-gris-" + n] = v));
+["acento", ...COLORES].forEach((c) => {
+    const [claro, medio] = c === "acento" ? ["#82abff", "#608bdd"] : [paletas[c][300] || defaultColors[c][300], paletas[c][500]];
+    [500, 600, 700, 800, 900].forEach((n) => (adminOscuro["--t-" + c + "-" + n] = canales(claro).join(" ")));
+    Object.entries({ 50: 0.14, 100: 0.22, 200: 0.32 }).forEach(([n, parte]) => (adminOscuro["--b-" + c + "-" + n] = mezcla(medio, parte)));
+    Object.entries({ 50: 0.2, 100: 0.28, 200: 0.38, 300: 0.5 }).forEach(([n, parte]) => (adminOscuro["--l-" + c + "-" + n] = mezcla(medio, parte)));
+});
+const bordes = conVariable("l", TONOS_BORDE);
+const blanco = "rgb(var(--b-blanco, 255 255 255) / <alpha-value>)";
+
 module.exports = {
     // Modo oscuro por clase: el layout pone "dark" en <html> según Ajustes (Automático / Claro / Oscuro)
     darkMode: "class",
@@ -340,10 +378,13 @@ module.exports = {
                 mtiss: acentoMtiss,
                 // "kowi" era el naranja de GSK; en MTISS es el mismo acento (las clases kowi-* siguen funcionando)
                 kowi: acentoMtiss,
-                // Superficies oscuras de las pantallas heredadas: ahora el marino profundo de Vitae
-                grafito: { 50: "#f3f5f9", 100: "#e1e7f0", 200: "#c5cfdf", 300: "#98a3b8", 400: "#6f7d96", 500: "#4a5875", 600: "#34405a", 700: "#243049", 800: "#1e2a44", 900: "#172033", 950: "#0e1422" },
-                fondo: "#f2f5f9",
+                grafito,
             },
+            textColor: conVariable("t", TONOS_TEXTO),
+            backgroundColor: { ...conVariable("b", TONOS_FONDO), white: blanco },
+            borderColor: bordes,
+            divideColor: bordes,
+            ringColor: bordes,
             // Tipografías MTISS (desde npm, sin CDN; se importan en resources/css/app.css):
             // Public Sans = texto, Archivo = títulos y marca, JetBrains Mono = folios, cuentas y RFC
             // Tipografías de Vitae desde npm (sin CDN; se importan en resources/css/app.css):
@@ -351,12 +392,21 @@ module.exports = {
             fontFamily: {
                 // Con variables: en el celular las dos son Inter (Diseño móvil, resources/css/app.css)
                 sans: ['var(--fuente-texto)', ...defaultTheme.fontFamily.sans],
-                marca: ['"Barlow Condensed"', ...defaultTheme.fontFamily.sans],
                 titulo: ['var(--fuente-titulo)', ...defaultTheme.fontFamily.sans],
                 mano: ['Caveat', "cursive"],
                 mono: ['"JetBrains Mono Variable"', ...defaultTheme.fontFamily.mono],
             },
         },
     },
-    plugins: [require("flowbite/plugin")],
+    plugins: [
+        require("flowbite/plugin"),
+        ({ addBase }) => addBase({
+            ".v-admin": adminClaro,
+            ".dark .v-admin": adminOscuro,
+            // Los estilos base de Flowbite pintan los campos de blanco con borde gris, y los bordes sin color son gris claro
+            ":where(.dark .v-admin *)": { borderColor: "rgb(64 64 69)" },
+            ":where(.dark .v-admin) :is([type='text'], [type='email'], [type='number'], [type='password'], [type='search'], [type='tel'], [type='date'], select, textarea)": { backgroundColor: "rgb(44 44 48)", borderColor: "rgb(72 72 78)", color: "rgb(244 244 246)" },
+            ":where(.dark .v-admin) :is([type='checkbox'], [type='radio']):where(:not(:checked))": { backgroundColor: "rgb(44 44 48)", borderColor: "rgb(110 110 118)" },
+        }),
+    ],
 };

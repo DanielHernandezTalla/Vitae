@@ -171,26 +171,11 @@ class UserController extends Controller
     }
 
     /**
-     * Mostrar el recurso especificado.
+     * Un usuario se ve y se edita en la ventana del catálogo; la dirección /core/users/{id} lleva ahí.
      */
     public function show(string $id)
     {
-        // Obtener todos los roles disponibles
-        $roles = Role::get();
-        $sistemas = systems::get();
-        $afiliaciones = User::leftjoin('systems_has_users', 'systems_has_users.user_id', 'users.id')
-            ->leftjoin('systems', 'systems_has_users.system_id', 'systems.id')
-            ->where('users.id', $id)
-            ->whereNotNull('systems_has_users.system_id')
-            ->get();
-
-        // Obtener el usuario por ID, junto con sus roles
-        $user = User::with('roles')
-            ->where('id', $id)
-            ->first();
-
-        // Retornar la vista con el usuario y los roles
-        return view('core::user.[id]', compact('user', 'roles', 'sistemas', 'afiliaciones'));
+        return redirect()->route('datos.users.index');
     }
 
     /**

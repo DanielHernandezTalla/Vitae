@@ -6,7 +6,6 @@
         icon="bi bi-person-x"
         :action="route('datos.users.destroy', $user->id)"
         method="DELETE"
-        headerGradient="from-red-600 to-rose-600"
         submitText="Dar de baja"
         submitIcon="bi bi-person-x"
         submitClass="dsh-btn-danger"
@@ -27,7 +26,6 @@
         icon="bi bi-person-check"
         :action="route('datos.users.reactivar', $user->id)"
         method="PUT"
-        headerGradient="from-emerald-600 to-teal-600"
         submitText="Reactivar"
         submitIcon="bi bi-person-check"
     >

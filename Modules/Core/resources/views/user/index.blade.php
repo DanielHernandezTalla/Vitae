@@ -17,9 +17,9 @@
         ->implode('');
 @endphp
 
-<x-app-module-layout title="Catálogo Usuarios">
+<x-app-module-layout title="Usuarios">
     <x-catalogo.pagina
-        titulo="Catálogo de Usuarios"
+        titulo="Usuarios"
         :boton="[
             'name' => 'Agregar usuario',
             'modal' => 'modalCrearUsuario',
@@ -105,7 +105,7 @@
                                 <td>
                                     <div class="flex items-center gap-2.5">
                                         <span
-                                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-mtiss-500 to-mtiss-600 text-[11px] font-bold text-white"
+                                            class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-soft text-[12px] font-medium text-ink"
                                         >
                                             {{ $iniciales($user->name) }}
                                         </span>

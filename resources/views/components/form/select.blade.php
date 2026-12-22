@@ -20,7 +20,7 @@
     @if ($label)
         <label
             for="{{ $id ?? $name }}"
-            class="mb-0.5 block text-xs font-semibold uppercase tracking-wide text-gray-500"
+            class="mb-1 block text-[13px] text-muted"
         >
             @if ($icon)
                 <i class="bi bi-{{ $icon }} mr-1"></i>
@@ -35,7 +35,7 @@
         <select
             id="{{ $id ?? $name }}"
             name="{{ $name }}"
-            {{ $attributes->merge(['class' => 'w-full rounded-md border border-gray-200 py-2 pl-9 pr-8 text-sm text-gray-700 focus:border-indigo-400 focus:outline-none focus:ring-1 focus:ring-indigo-200']) }}
+            {{ $attributes->merge(['class' => 'w-full rounded-xl border border-gray-200 py-2 pl-9 pr-8 text-sm text-gray-700 focus:border-indigo-400 focus:outline-none focus:ring-1 focus:ring-indigo-200']) }}
         >
             <option value="">{{ $placeholder }}</option>
             @foreach ($options as $value => $text)
