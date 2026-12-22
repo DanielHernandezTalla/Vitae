@@ -144,6 +144,7 @@ JOIN type_permissions tp ON tp.id = p.type_permissions_id
 JOIN category_type_permissions ca ON ca.id = tp.category_type_permissions_id AND ca.route_name = 'datos.auth'
 CROSS JOIN roles r
 WHERE r.name = 'Autenticación' AND r.guard_name = 'web'
+  AND p.name <> 'datos.users.password'   -- solo Administrador (07_VITAE_permiso_contrasena.sql)
   AND NOT EXISTS (SELECT 1 FROM role_has_permissions x WHERE x.permission_id = p.id AND x.role_id = r.id);
 
 -- ===================== Usuario administrador =====================

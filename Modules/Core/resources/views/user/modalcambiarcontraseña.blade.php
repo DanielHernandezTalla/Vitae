@@ -1,6 +1,6 @@
 <x-modal-ajax
     id="modalcambiarcontraseña{{ $user->id }}"
-    title="Restablecer Contraseña"
+    :title="'Cambiar contraseña de ' . $user->name"
     icon="bi bi-person-lock"
     action="{{ route('datos.users.password', $user->id) }}"
     method="PUT"
@@ -9,7 +9,7 @@
         <!-- Contraseña -->
         <div class="mb-3">
             <label class="mb-1 block text-xs font-medium text-gray-600">
-                Contraseña <span class="text-red-500">*</span>
+                Contraseña nueva <span class="text-red-500">*</span>
             </label>
             <div class="flex">
                 <span
@@ -18,9 +18,10 @@
                 </span>
                 <input
                     type="password"
+                    autocomplete="new-password"
                     name="password"
                     class="w-full rounded-e-md border border-l-0 border-gray-300 px-3 py-2 text-xs text-gray-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
-                    placeholder="Escribe tu contraseña"
+                    placeholder="Mayúscula, minúscula, número y símbolo"
                 >
             </div>
             @error('password')
@@ -32,7 +33,7 @@
         <!-- Confirmar contraseña -->
         <div class="mb-3">
             <label class="mb-1 block text-xs font-medium text-gray-600">
-                Confirmar Contraseña <span class="text-red-500">*</span>
+                Confirmar contraseña <span class="text-red-500">*</span>
             </label>
             <div class="flex">
                 <span
@@ -41,9 +42,10 @@
                 </span>
                 <input
                     type="password"
+                    autocomplete="new-password"
                     name="password_confirmation"
                     class="w-full rounded-e-md border border-l-0 border-gray-300 px-3 py-2 text-xs text-gray-700 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100"
-                    placeholder="Confirma tu contraseña"
+                    placeholder="Escríbela otra vez"
                 >
             </div>
             @error('password_confirmation')

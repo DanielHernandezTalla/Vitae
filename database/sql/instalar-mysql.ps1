@@ -53,7 +53,8 @@ $scripts = @(
     'database\sql\mysql\03_VITAE_usuarios.sql',
     'database\sql\mysql\04_VITAE_diseno_hibrido.sql',
     'database\sql\mysql\05_VITAE_llaves_acceso.sql',
-    'database\sql\mysql\06_VITAE_avisos.sql'
+    'database\sql\mysql\06_VITAE_avisos.sql',
+    'database\sql\mysql\07_VITAE_permiso_contrasena.sql'
 )
 foreach ($modulo in 'Tareas', 'Rutina', 'Semana', 'Diario', 'Finanzas', 'Metas') {
     $carpeta = Join-Path $raiz "Modules\$modulo\database\sql\mysql"

@@ -411,9 +411,8 @@ class UserController extends Controller
                 ->numbers()
                 ->symbols()
                 ->uncompromised(),],
-            'password_confirmation' => ['required', 'min:5', 'max:50', 'same:password'],
-        ]);
-        // return $request;
+            'password_confirmation' => ['required', 'same:password'],
+        ], [], ['password' => 'contraseña nueva', 'password_confirmation' => 'confirmar contraseña']);
 
         try {
             // Actualizar la contraseña del usuario
@@ -421,12 +420,13 @@ class UserController extends Controller
                 'password' => Hash::make($request['password']),
             ]);
 
-            return back()->with('success', 'Actualizado correctamente.');
+            return $request->wantsJson()
+                ? response()->json(['message' => 'Contraseña actualizada.'])
+                : back()->with('success', 'Contraseña actualizada.');
         } catch (Throwable $e) {
-            return response()->json([
-                'message' => 'Error al actualizar.',
-                'error' => $e->getMessage(),
-            ], 500);
+            report($e);
+
+            return response()->json(['message' => 'No se pudo cambiar la contraseña. Intenta de nuevo.'], 500);
         }
     }
 

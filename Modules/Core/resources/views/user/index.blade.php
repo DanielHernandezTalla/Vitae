@@ -94,7 +94,7 @@
                             @endforeach
                             <th>Verificado</th>
                             <th>Rol</th>
-                            <th>Correo jefes</th>
+                            <th class="hidden 2xl:table-cell">Correo jefes</th>
                             <th></th>
                         </tr>
                     </thead>
@@ -158,7 +158,7 @@
                                         @endif
                                     </div>
                                 </td>
-                                <td class="text-sm text-gray-600">{{ $user->email_heads }}</td>
+                                <td class="hidden text-sm text-gray-600 2xl:table-cell">{{ $user->email_heads }}</td>
                                 <td>
                                     <div class="dsh-flex dsh-gap-2">
                                         @if (in_array('datos.users.show', $permissions->toArray()))

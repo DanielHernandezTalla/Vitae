@@ -287,3 +287,6 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
   `layouts/auth`…), porque no son del diseño híbrido.
 - **Botones de alta del Core:** "Agregar" y los "Nuevo…" de Roles y permisos pedían permisos `datos.*.create` que no
   existen; ahora piden `datos.*.store`, el mismo que protege la ruta. Solo Usuarios tiene un `create` propio.
+- **Contraseña de otro usuario:** el permiso `datos.users.password` faltaba en la base; lo agrega
+  `database/sql/07_VITAE_permiso_contrasena.sql`, solo al rol Administrador (no a Autenticación), porque quien lo tiene
+  puede entrar como cualquier otro usuario. La propia se cambia en Mi perfil sin ese permiso.

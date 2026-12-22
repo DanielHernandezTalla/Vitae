@@ -4,8 +4,12 @@ namespace Tests\Feature;
 
 use App\Models\User;
 use Illuminate\Foundation\Testing\DatabaseTransactions;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\Test;
+use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
 use Tests\TestCase;
 
@@ -93,5 +97,30 @@ class AdministracionTest extends TestCase
 
         $this->actingAs($usuario)->get('/core/users')->assertForbidden();
         $this->actingAs($usuario)->get('/tareas')->assertOk()->assertDontSee('Administración');
+    }
+
+    #[Test]
+    public function cambiar_la_contrasena_de_otro_pide_su_permiso(): void
+    {
+        Http::fake(['api.pwnedpasswords.com/*' => Http::response('')]);
+        $otro = $this->usuarioCon();
+        $clave = Str::password(16);
+        $datos = ['password' => $clave, 'password_confirmation' => $clave];
+        $boton = 'data-abrir-modal="modalcambiarcontraseña';
+
+        $sin = $this->conRol('datos.users.index', 'datos.users.update');
+        $this->actingAs($sin)->putJson("/core/users/password/{$otro->id}", $datos)->assertForbidden();
+        $this->assertFalse(str_contains($this->get('/core/users')->getContent(), $boton));
+
+        $this->actingAs($this->administrador())->putJson("/core/users/password/{$otro->id}", $datos)
+            ->assertOk()->assertJson(['message' => 'Contraseña actualizada.']);
+        $this->assertTrue(Hash::check($clave, $otro->fresh()->password));
+        $this->assertTrue(str_contains($this->get('/core/users')->getContent(), $boton));
+    }
+
+    #[Test]
+    public function el_permiso_de_contrasenas_es_solo_del_administrador(): void
+    {
+        $this->assertSame(['Administrador'], Permission::findByName('datos.users.password')->roles->pluck('name')->all());
     }
 }
