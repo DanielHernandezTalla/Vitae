@@ -25,8 +25,20 @@
         })();
     </script>
 
-    {{-- Letras de Vitae (Nunito Sans, Barlow Condensed y Caveat) desde app.css, sin descargas externas --}}
-    @vite(['resources/css/app.css'])
+    {{-- Cielo del login (x-auth.cielo) según la hora de este aparato, también antes de pintar. El sol recorre el anillo de
+         5:00 a 19:00 y la luna de 19:00 a 5:00, las mismas horas que el saludo. Se detiene antes de tocar los cerros. --}}
+    <script>
+        (window.vitaeCielo = function() {
+            var raiz = document.documentElement, hoy = new Date(), h = hoy.getHours() + hoy.getMinutes() / 60;
+            var noche = h < 5 || h >= 19;
+            var avance = noche ? ((h + 5) % 24) / 10 : (h - 5) / 14;
+            raiz.dataset.cielo = noche ? 'noche' : h < 9 ? 'amanecer' : h < 17 ? 'dia' : 'atardecer';
+            raiz.style.setProperty('--grados', Math.min(154, Math.max(26, avance * 180)).toFixed(1));
+        })();
+    </script>
+
+    {{-- Letras de Vitae desde app.css, sin descargas externas --}}
+    @vite(['resources/css/app.css', 'resources/css/cielo.css'])
 </head>
 <body class="vitae min-h-screen bg-canvas text-ink antialiased">
     <main id="app" class="min-h-screen">

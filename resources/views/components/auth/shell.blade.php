@@ -1,12 +1,11 @@
 {{--
     Pantallas de autenticación de Vitae (login, recuperar contraseña, verificar correo).
-    Escritorio: a la izquierda la escena del amanecer (el sol sale dentro del anillo del día) con el logo, el mensaje de
-    resources/brand/apps.json → login y la frase; a la derecha, el formulario sobre el fondo liso.
-    Celular: la escena arriba y el formulario encima, como hoja que sube.
+    El cielo (<x-auth.cielo>) cambia con la hora y se difumina hacia el formulario, que va sobre el fondo liso.
+    Computadora: cielo a la izquierda con el logo, el título de resources/brand/apps.json → login y la frase.
+    Celular: cielo arriba solo con el logo; el único título es el del formulario.
 
     pwa = clave de apps.json (por defecto la app principal). Slot "vitrina": contenido extra bajo el mensaje (escritorio).
     Slot "encabezado": reemplaza el título y el subtítulo (el login pone ahí el saludo y la cuenta recordada).
-    Celular (Diseño móvil): sin tarjeta, el formulario va directo sobre la hoja gris, con letra más fina.
 --}}
 @props([
     'title',
@@ -20,26 +19,24 @@
 @endphp
 
 <div class="relative flex min-h-screen flex-col bg-canvas lg:flex-row">
-    {{-- Escena --}}
-    <section class="relative h-[300px] shrink-0 overflow-hidden bg-[#1E2A44] text-white lg:h-auto lg:w-[54%]">
-        <img src="{{ asset('images/brand/vitae-amanecer.svg') }}" alt=""
-            class="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom">
-        {{ $fondo ?? '' }}
-        <div class="relative flex flex-col gap-4 px-6 pt-8 sm:px-10 lg:px-16 lg:pt-14">
-            <x-vitae-logo :tam="44" />
+    {{-- Cielo según la hora --}}
+    <section class="relative h-[330px] shrink-0 overflow-hidden lg:absolute lg:inset-y-0 lg:left-0 lg:h-auto lg:w-[62.5%]">
+        <x-auth.cielo />
+        <div class="relative flex flex-col items-center px-6 pt-10 text-[color:var(--cielo-texto)] lg:items-start lg:px-16 lg:pt-14">
+            <span class="v-cielo-logo">
+                <x-vitae-logo :tam="38" tono="oscuro" />
+                <x-vitae-logo :tam="38" />
+            </span>
             @if ($login)
-                <h2 class="m-0 mt-3 max-w-lg font-titulo text-[34px] font-medium leading-none text-white lg:mt-10 lg:text-[60px]">
-                    {{ $login['titulo'][0] }} {{ $login['titulo'][1] }}
-                </h2>
-                <p class="m-0 hidden max-w-md text-lg leading-relaxed text-[#C5CFDF] lg:block">{{ $login['texto'] }}</p>
+                <p class="m-0 mt-[52px] hidden text-[42px] font-medium leading-[1.12] tracking-[-0.026em] lg:block">{{ $login['titulo'][0] }}<br>{{ $login['titulo'][1] }}</p>
             @endif
-            <p class="m-0 hidden font-mano text-[30px] font-bold leading-tight text-[#F0BC55] lg:block">Importa la constancia, no la perfección.</p>
+            <p class="m-0 mt-3.5 hidden text-[17px] lg:block">Importa la constancia, no la perfección.</p>
             {{ $vitrina ?? '' }}
         </div>
     </section>
 
     {{-- Formulario --}}
-    <section class="relative -mt-7 flex flex-1 items-start justify-center rounded-t-[28px] bg-canvas px-5 pb-10 pt-7 lg:mt-0 lg:min-w-0 lg:items-center lg:rounded-none lg:px-10 lg:[&>*]:min-w-0"
+    <section class="relative flex flex-1 items-start justify-center px-5 pb-10 pt-3 lg:ml-auto lg:w-[42%] lg:flex-none lg:items-center lg:px-10 lg:pt-10"
         style="padding-bottom: max(2.5rem, env(safe-area-inset-bottom))">
         <div class="w-full max-w-[420px]">
             @isset($encabezado)

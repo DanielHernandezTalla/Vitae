@@ -25,6 +25,12 @@ function iniciar() {
     const conError = raiz.dataset.error === '1';
 
     raiz.querySelector('[data-saludo]').textContent = saludo();
+    // La app instalada puede quedarse abierta horas: al volver, el saludo y el cielo van con la hora
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) return;
+        raiz.querySelector('[data-saludo]').textContent = saludo();
+        window.vitaeCielo?.();
+    });
 
     // Cuenta recordada: tu nombre y solo la contraseña (si hubo error con otro correo, se respeta lo escrito)
     const cuenta = leer(CUENTA);

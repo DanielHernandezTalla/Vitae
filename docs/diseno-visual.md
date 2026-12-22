@@ -177,7 +177,7 @@ Decidido el 2 de diciembre en el canvas "Logo de Vitae" (https://claude.ai/artif
 | Constelación (destellos y puntos tenues) | Encabezados oscuros (`x-fondo-mtiss`, `x-page-header variante="oscuro"`) | `vitae-constelacion.svg`, mosaico de 140 px |
 | Órbitas (pinceladas alrededor del sol o la luna) | Encabezado de Hoy: sol de 5:00 a 19:00, luna el resto | `vitae-orbitas-manana.svg`, `vitae-orbitas-noche.svg` |
 | Puntos de la semana (7 × 7 con destellos dorados) | Estados vacíos de pantalla completa (`<x-estado-vacio ilustracion>`) | `vitae-puntos.svg`, mosaico de 196 px |
-| Escena de amanecer (el sol sale dentro del anillo) | Login y pantallas de autenticación (`x-auth.shell`) | `vitae-amanecer.svg` |
+| Cielo según la hora: amanecer (5–9), día (9–17), atardecer (17–19) y noche; el sol o la luna recorre el anillo | Login y pantallas de autenticación (`x-auth.shell`) | `<x-auth.cielo>` y `resources/css/cielo.css` |
 | Escena de noche (luna, anillo tenue, destello perdido) | Páginas de error (`x-error-card`) | `vitae-noche.svg` |
 
 Cada lugar tiene su propio fondo para que la app no se vea igual en todos lados; todos salen de las mismas piezas (destello, pincelada del anillo y puntos de la semana). Todo es ilustración propia en SVG, sin imágenes de internet.
@@ -212,8 +212,8 @@ piezas que el Diseño móvil (abajo), sin cortes por media query.
   computadora. Las pantallas de una sola columna (Presupuesto, Ingresos, Gastos fijos, detalles) miden 768 px y van
   alineadas a la izquierda, con el título. Las barras de avance que no son de la rutina son azules (`.v-avance-azul`).
 - **Ajustes, Avisos y login (fase E4):** Ajustes en dos columnas (izquierda Perfil y Categorías; derecha, 380 px, cuenta,
-  huella, avisos y cerrar sesión). Avisos en una columna de 768 px alineada a la izquierda. Login: la escena del amanecer
-  a la izquierda (54 %) y el formulario a la derecha sobre el fondo liso, sin tarjeta.
+  huella, avisos y cerrar sesión). Avisos en una columna de 768 px alineada a la izquierda. Login: el cielo según la
+  hora a la izquierda, difuminado hacia el formulario, que va a la derecha sobre el fondo liso, sin tarjeta.
 - **Administración (fase E4):** misma barra lateral: es la última sección de la lista y abre su inicio (`/core`) con todas
   sus opciones. Cada sección con pantallas lleva una flecha que las enseña sin salir de donde estás. Los catálogos
   miden hasta 1280 px: filtros y tabla en tarjetas de 20 px de radio, encabezados de tabla en gris sin fondo, botones en

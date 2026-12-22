@@ -1,11 +1,11 @@
 @props(['variant' => 'primary', 'href' => null])
 
 @php
-    $base = 'inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[14px] px-4 text-[16px] font-semibold no-underline transition focus:outline-none focus-visible:ring-4 disabled:opacity-60';
+    $base = 'inline-flex h-[50px] w-full items-center justify-center gap-2 rounded-[16px] px-4 text-[16px] font-medium no-underline transition focus:outline-none focus-visible:ring-4 disabled:opacity-60';
     $variants = [
-        // Vitae (rediseño): azul marino, en oscuro blanco; el secundario como fila de lista
-        'primary' => 'bg-[#1E2A44] text-white hover:bg-[#26355A] focus-visible:ring-[#1E2A44]/25 active:scale-[0.99] dark:bg-white dark:text-[#111318] dark:hover:bg-white/90',
-        'secondary' => 'border border-soft bg-surface text-azul hover:bg-soft/60 focus-visible:ring-azul/20 active:scale-[0.99] dark:border-transparent',
+        // El azul de los botones de toda la app; el secundario como fila de lista
+        'primary' => 'bg-boton text-white hover:bg-boton/90 focus-visible:ring-azul/25 active:scale-[0.99]',
+        'secondary' => 'bg-surface text-azul hover:bg-soft/60 focus-visible:ring-azul/20 active:scale-[0.99]',
     ];
     $classes = $base . ' ' . ($variants[$variant] ?? $variants['primary']);
 @endphp

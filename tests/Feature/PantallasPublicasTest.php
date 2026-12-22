@@ -5,15 +5,16 @@ namespace Tests\Feature;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
-/** Login y errores con la marca de Vitae (escenas de amanecer y de noche). */
+/** Login y errores con la marca de Vitae (cielo según la hora y escena de noche). */
 class PantallasPublicasTest extends TestCase
 {
     #[Test]
-    public function el_login_muestra_la_escena_del_amanecer_y_recordarme(): void
+    public function el_login_muestra_el_cielo_segun_la_hora_y_recordarme(): void
     {
         $this->get('/login')
             ->assertOk()
-            ->assertSee('vitae-amanecer.svg', false)
+            ->assertSee('class="v-cielo"', false)
+            ->assertSee('vitaeCielo', false)
             ->assertSee('vitae-isotipo-claro.svg', false)
             ->assertSee('Recordarme')
             ->assertSee('name="remember"', false)

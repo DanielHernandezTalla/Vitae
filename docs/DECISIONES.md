@@ -302,3 +302,7 @@ Si alguna no te convence, se cambia; cada una dice dónde vive.
 - **Ventanas de administración (2026-12-22):** velo negro neutro (antes `gray-900`, azulado) y, en oscuro, la ventana en
   `#2C2C2E`, un nivel más clara que las tarjetas, con campos `#3A3A3D` y borde fino. Todo en `dashboard.css`, "MODALES": aplica
   a cualquier ventana con `id="modal…"` y `tabindex="-1"`.
+- **Login con cielo según la hora (2026-12-22):** sustituye a la escena fija del amanecer (`vitae-amanecer.svg` se borra). Va con la hora
+  del aparato, no con `UserClock`, porque aún no hay sesión, y usa las mismas horas del saludo (noche de 19:00 a 5:00). El
+  sol avanza de verdad con la hora. El cielo no depende del tema: en oscuro solo se atenúan los dos claros. Botón principal
+  azul (`boton`); con huella activada, el azul es "Entrar con huella". Se quitan el texto descriptivo y la frase en Caveat.

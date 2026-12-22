@@ -19,7 +19,7 @@
                 <p data-saludo class="m-0 text-[15px] font-medium text-muted">Hola</p>
                 <h1 class="m-0 mt-1 text-[28px] font-semibold leading-tight tracking-[-0.02em] text-ink [.con-cuenta_&]:hidden">Entra a tu día</h1>
                 <div class="mt-2 hidden items-center gap-3 [.con-cuenta_&]:flex">
-                    <span data-inicial class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-[#1E2A44] text-[20px] font-semibold text-white dark:bg-white dark:text-[#111318]"></span>
+                    <span data-inicial class="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-boton text-[20px] font-medium text-white"></span>
                     <span class="min-w-0 flex-1">
                         <span class="block truncate text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ink">Hola, <span data-nombre></span></span>
                         <button type="button" data-otra-cuenta class="p-0 text-[15px] text-azul">Usar otra cuenta</button>
@@ -29,30 +29,30 @@
 
             {{-- Entrar con huella (solo donde se activó) --}}
             <div class="hidden [.con-huella_&]:block">
-                <x-auth.button type="button" variant="secondary" data-huella
+                <x-auth.button type="button" data-huella
                     data-opciones="{{ route('huella.opciones') }}" data-entrar="{{ route('huella.entrar') }}">
                     <x-lucide-fingerprint class="h-5 w-5" /> Entrar con huella
                 </x-auth.button>
                 <p data-huella-error role="alert" class="m-0 mt-2 text-center text-[13px] text-loss empty:hidden"></p>
-                <p class="m-0 my-4 flex items-center gap-3 text-[13px] text-muted before:h-px before:flex-1 before:bg-linea after:h-px after:flex-1 after:bg-linea">o con tu contraseña</p>
+                <p class="m-0 my-3.5 text-center text-[13px] text-muted">o con tu contraseña</p>
             </div>
 
             <form method="POST" action="{{ route('login') }}" novalidate>
                 @csrf
 
-                <div class="overflow-hidden rounded-[16px] border border-soft bg-surface dark:border-transparent">
+                <div class="overflow-hidden rounded-[16px] bg-surface">
                     <label class="flex min-h-[52px] items-center gap-3 px-4 [.con-cuenta_&]:hidden">
                         <span class="w-[92px] shrink-0 text-[16px] text-ink">Correo</span>
                         <input id="email" name="email" type="email" value="{{ old('email') }}" required autocomplete="username"
                             autocapitalize="none" placeholder="tu@correo.com"
-                            class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[16px] text-ink placeholder:text-muted/70 focus:outline-none focus:ring-0"
+                            class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[16px] text-ink placeholder:text-muted focus:outline-none focus:ring-0"
                             @error('email') aria-invalid="true" aria-describedby="login-error" @enderror>
                     </label>
                     <div class="ml-4 h-px bg-linea [.con-cuenta_&]:hidden"></div>
                     <label class="flex min-h-[52px] items-center gap-3 pl-4 pr-1.5">
                         <span class="w-[92px] shrink-0 text-[16px] text-ink">Contraseña</span>
                         <input id="password" name="password" type="password" required autocomplete="current-password" placeholder="Requerida"
-                            class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[16px] text-ink placeholder:text-muted/70 focus:outline-none focus:ring-0"
+                            class="min-w-0 flex-1 border-0 bg-transparent p-0 text-[16px] text-ink placeholder:text-muted focus:outline-none focus:ring-0"
                             @error('password') aria-invalid="true" aria-describedby="login-error" @enderror>
                         <button type="button" data-toggle-password="password" aria-label="Mostrar contraseña"
                             class="grid h-10 w-10 shrink-0 place-items-center rounded-full text-muted hover:text-ink">
@@ -70,7 +70,7 @@
                     {{-- Recordarme: en el celular no pide la contraseña cada vez --}}
                     <label class="flex cursor-pointer items-center gap-2.5 text-[15px] text-ink">
                         <input type="checkbox" name="remember" value="1" @checked(old('remember', true))
-                            class="h-5 w-5 rounded-[6px] border-borde text-[#1E2A44] focus:ring-azul/30 dark:bg-transparent dark:text-[#2F6BDB]">
+                            class="h-5 w-5 rounded-[6px] border-borde text-boton focus:ring-azul/30 dark:bg-transparent">
                         Recordarme
                     </label>
                     @if (Route::has('password.request'))
@@ -79,7 +79,8 @@
                 </div>
 
                 <div class="mt-4">
-                    <x-auth.button>Iniciar sesión</x-auth.button>
+                    {{-- Con huella, el botón azul es ese y este queda discreto --}}
+                    <x-auth.button class="[.con-huella_&]:bg-surface [.con-huella_&]:text-azul [.con-huella_&]:hover:bg-soft/60">Iniciar sesión</x-auth.button>
                 </div>
             </form>
         </x-auth.shell>

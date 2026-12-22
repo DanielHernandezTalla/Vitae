@@ -7,6 +7,7 @@ export default defineConfig({
             input: [
                 "vendor/twbs/bootstrap-icons/font/bootstrap-icons.css",
                 "resources/css/app.css",
+                "resources/css/cielo.css",
                 "resources/sass/app.scss",
                 "resources/css/layout.css",
                 "resources/css/tables.css",

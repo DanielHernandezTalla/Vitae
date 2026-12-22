@@ -5,8 +5,8 @@
 // - Isotipo: el "Anillo del día" (variante A): una pincelada que empieza delgada y engrosa hasta el destello dorado,
 //   cierra el 75 % de la vuelta, con un destello chico de acompañante.
 // - Logotipo: "Vitae" escrito en Caveat 700 con el destello como punto de la i (componente <x-vitae-logo>).
-// - Patrones: Constelación (encabezados), Órbitas (Hoy), Puntos de la semana (estados vacíos) y Escenas
-//   (amanecer en el login, noche en los errores).
+// - Patrones: Constelación (encabezados), Órbitas (Hoy), Puntos de la semana (estados vacíos) y Escena
+//   de noche (errores).
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -110,29 +110,17 @@ function orbitas(noche) {
     return `<rect width="640" height="220" fill="${fondo}"/>${arcos}${astro}<path d="${oro.d}" fill="${ORO}" fill-opacity=".85"/>` + destello(fin[0], fin[1], 0.6, ORO);
 }
 
-// Escenas (800 × 600): amanecer (login) y noche (errores)
-function escena(noche) {
-    const cielo = noche ? '#1A2440' : MARINO;
+// Escena de noche de las páginas de error (800 × 600). El cielo del login es HTML: resources/views/components/auth/cielo.blade.php
+function escenaNoche() {
+    const cielo = '#1A2440';
     const patron = `<defs><pattern id="cielo" width="140" height="140" patternUnits="userSpaceOnUse">${constelacion()}</pattern></defs>`;
-    let medio;
-    if (noche) {
-        const anillo = pincelada({ cx: 400, cy: 470, R: 170, a0: 300 + (360 - 162) / 2, barrido: 162, w0: 2, w1: 10, N: 120 });
-        medio = `<circle cx="590" cy="150" r="46" fill="${CLARO}"/><circle cx="611" cy="136" r="42" fill="${cielo}"/>`
-            + `<path d="${anillo.d}" fill="${CLARO}" fill-opacity=".28"/>` + destello(205, 160, 0.9, ORO);
-    } else {
-        const barrido = 270;
-        const anillo = pincelada({ cx: 400, cy: 470, R: 160, a0: 28 + (360 - barrido) / 2, barrido, w0: 3, w1: 19, N: 120 });
-        const [x, y] = anillo.pt(28, 160);
-        medio = `<path d="${anillo.d}" fill="${CLARO}" fill-opacity=".92"/>`
-            + `<circle cx="400" cy="470" r="96" fill="${ORO}"/>`
-            + destello(x, y, 1.55, ORO) + destello(x + 44, y - 34, 0.6, ORO);
-    }
-    const cerros = noche ? ['#111A2C', '#0A0F1B'] : ['#172033', '#0E1422'];
+    const anillo = pincelada({ cx: 400, cy: 470, R: 170, a0: 300 + (360 - 162) / 2, barrido: 162, w0: 2, w1: 10, N: 120 });
     return patron
         + `<rect width="800" height="600" fill="${cielo}"/><rect width="800" height="470" fill="url(#cielo)"/>`
-        + medio
-        + `<path d="M0 480 C150 430 290 445 410 480 C550 520 680 470 800 445 V600 H0 Z" fill="${cerros[0]}"/>`
-        + `<path d="M0 540 C170 500 320 525 470 550 C610 575 720 545 800 535 V600 H0 Z" fill="${cerros[1]}"/>`;
+        + `<circle cx="590" cy="150" r="46" fill="${CLARO}"/><circle cx="611" cy="136" r="42" fill="${cielo}"/>`
+        + `<path d="${anillo.d}" fill="${CLARO}" fill-opacity=".28"/>` + destello(205, 160, 0.9, ORO)
+        + '<path d="M0 480 C150 430 290 445 410 480 C550 520 680 470 800 445 V600 H0 Z" fill="#111A2C"/>'
+        + '<path d="M0 540 C170 500 320 525 470 550 C610 575 720 545 800 535 V600 H0 Z" fill="#0A0F1B"/>';
 }
 
 const archivos = {
@@ -153,8 +141,7 @@ const archivos = {
     // Encabezado de Hoy y escenas
     'vitae-orbitas-manana.svg': archivo('0 0 640 220', orbitas(false)),
     'vitae-orbitas-noche.svg': archivo('0 0 640 220', orbitas(true)),
-    'vitae-amanecer.svg': archivo('0 0 800 600', escena(false)),
-    'vitae-noche.svg': archivo('0 0 800 600', escena(true)),
+    'vitae-noche.svg': archivo('0 0 800 600', escenaNoche()),
 };
 
 await mkdir(destino, { recursive: true });
